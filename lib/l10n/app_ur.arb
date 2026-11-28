@@ -85,7 +85,7 @@
   "navInterests": "دلچسپیاں",
   "navMore": "مزید",
   "clientsTitle": "میرے کلائنٹس",
-  "clientsSearchHint": "نام، فون، ای میل تلاش کریں",
+  "clientsSearchHint": "نام، فون یا پروفائل نمبر سے تلاش کریں",
   "clientsFilterStatus": "حالت",
   "clientsAll": "سب",
   "clientsAddNew": "نیا کلائنٹ شامل کریں",
@@ -409,8 +409,8 @@
   "taskRegisterSub": "ابھی رجسٹر نہیں ہوا",
   "taskVerifySub": "کسٹمر سروس کی تصدیق کا انتظار",
   "taskRequirements": "پسند پوچھیں",
-  "taskRequirementsSub": "پوچھیں کیسا رشتہ چاہیے",
-  "taskPackageSub": "تصدیق ہو گئی — پیکج بتائیں",
+  "taskRequirementsSub": "کلائنٹ کو فون کر کے پوچھیں کیسا رشتہ چاہیے",
+  "taskPackageSub": "تصدیق ہو گئی — پیکج بتائیں اور رقم لیں",
   "taskShortlist": "رشتے ڈھونڈیں",
   "taskShortlistSub": "اس کلائنٹ کے لیے رشتے چنیں",
   "taskSend": "رشتے بھیجیں",
@@ -449,5 +449,6 @@
   "srcWalkIn": "خود آیا",
   "srcManual": "دیگر",
   "reqAgePreset": "{min} تا {max} سال",
-  "reqAny": "کوئی بھی"
+  "reqAny": "کوئی بھی",
+  "browseProfileNumber": "پروفائل نمبر سے تلاش کریں"
 }

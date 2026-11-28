@@ -181,20 +181,41 @@ class _TaskCard extends ConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            SizedBox(
-              key: buttonKey,
-              height: 54,
-              child: ElevatedButton.icon(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: buttonColor,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                  textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+            Row(
+              children: [
+                Expanded(
+                  child: SizedBox(
+                    key: buttonKey,
+                    height: 54,
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: buttonColor,
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800),
+                      ),
+                      icon: Icon(buttonIcon, size: 24),
+                      label: Text(buttonLabel),
+                      onPressed: onPressed,
+                    ),
+                  ),
                 ),
-                icon: Icon(buttonIcon, size: 24),
-                label: Text(buttonLabel),
-                onPressed: onPressed,
-              ),
+                // Asking preferences and taking the package payment both
+                // start with a call to the client (owner, 28 Nov 2026).
+                if (phone != null && const ['requirements', 'package'].contains(task['task'])) ...[
+                  const SizedBox(width: 10),
+                  SizedBox(
+                    width: 54,
+                    height: 54,
+                    child: IconButton.filled(
+                      style: IconButton.styleFrom(backgroundColor: Colors.green.shade700, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+                      tooltip: l10n.taskCall,
+                      icon: const Icon(Icons.call_rounded, color: Colors.white),
+                      onPressed: () => launchUrl(Uri.parse('tel:$phone')),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ],
         ),

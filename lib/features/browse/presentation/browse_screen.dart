@@ -144,6 +144,34 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
                 ),
               ),
             ),
+          // Owner (28 Nov 2026): look a profile up directly by its Profile #.
+          // An exact lookup replaces the other filters (the server also
+          // ignores the client's saved preferences for it).
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+            child: TextFormField(
+              key: ValueKey('profile-id-${filters['profile_id']}'),
+              initialValue: filters['profile_id'],
+              keyboardType: TextInputType.number,
+              style: const TextStyle(fontSize: 17),
+              decoration: InputDecoration(
+                labelText: l10n.browseProfileNumber,
+                hintText: '1234',
+                prefixIcon: const Icon(Icons.tag_rounded),
+                isDense: true,
+                suffixIcon: filters['profile_id'] == null
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.close_rounded),
+                        onPressed: () => ref.read(browseFilterProvider.notifier).state = {...filters}..remove('profile_id'),
+                      ),
+              ),
+              onFieldSubmitted: (v) {
+                final id = v.replaceAll(RegExp(r'[^0-9]'), '');
+                ref.read(browseFilterProvider.notifier).state = id.isEmpty ? ({...filters}..remove('profile_id')) : {'profile_id': id};
+              },
+            ),
+          ),
           // The server-side browse filter (Api\V1\Matchmaker\
           // NikahBrowseController::index()) always accepted sect,
           // marital_status, min_age and max_age too — this screen just

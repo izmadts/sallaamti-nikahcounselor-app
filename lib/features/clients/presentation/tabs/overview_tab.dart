@@ -193,7 +193,10 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
                   ],
                 ),
               ),
-              if (isConverted) ...[
+              // Representative's clients arrive ready (login included) —
+              // owner, 28 Nov 2026 — so only the counselor's own clients
+              // get the set-password option here.
+              if (isConverted && (widget.client['is_own_client'] as bool? ?? true)) ...[
                 const Divider(height: 40),
                 Text(l10n.loginPasswordTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
                 const SizedBox(height: 4),

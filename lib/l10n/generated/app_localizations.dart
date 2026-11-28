@@ -569,7 +569,7 @@ abstract class AppLocalizations {
   /// No description provided for @clientsSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search name, phone, email'**
+  /// **'Search name, phone or Profile #'**
   String get clientsSearchHint;
 
   /// No description provided for @clientsFilterStatus.
@@ -2243,13 +2243,13 @@ abstract class AppLocalizations {
   /// No description provided for @taskRequirementsSub.
   ///
   /// In en, this message translates to:
-  /// **'Ask what kind of match they want'**
+  /// **'Call the client and ask what kind of match they want'**
   String get taskRequirementsSub;
 
   /// No description provided for @taskPackageSub.
   ///
   /// In en, this message translates to:
-  /// **'Verified — offer a package'**
+  /// **'Verified — offer a package and take the payment'**
   String get taskPackageSub;
 
   /// No description provided for @taskShortlist.
@@ -2485,6 +2485,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Any'**
   String get reqAny;
+
+  /// No description provided for @browseProfileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by Profile #'**
+  String get browseProfileNumber;
 }
 
 class _AppLocalizationsDelegate

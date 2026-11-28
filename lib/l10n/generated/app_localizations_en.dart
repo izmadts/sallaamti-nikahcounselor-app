@@ -257,7 +257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientsTitle => 'My Clients';
 
   @override
-  String get clientsSearchHint => 'Search name, phone, email';
+  String get clientsSearchHint => 'Search name, phone or Profile #';
 
   @override
   String get clientsFilterStatus => 'Status';
@@ -1161,10 +1161,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskRequirements => 'Ask preferences';
 
   @override
-  String get taskRequirementsSub => 'Ask what kind of match they want';
+  String get taskRequirementsSub =>
+      'Call the client and ask what kind of match they want';
 
   @override
-  String get taskPackageSub => 'Verified — offer a package';
+  String get taskPackageSub =>
+      'Verified — offer a package and take the payment';
 
   @override
   String get taskShortlist => 'Find matches';
@@ -1291,4 +1293,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reqAny => 'Any';
+
+  @override
+  String get browseProfileNumber => 'Search by Profile #';
 }

@@ -258,7 +258,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get clientsTitle => 'میرے کلائنٹس';
 
   @override
-  String get clientsSearchHint => 'نام، فون، ای میل تلاش کریں';
+  String get clientsSearchHint => 'نام، فون یا پروفائل نمبر سے تلاش کریں';
 
   @override
   String get clientsFilterStatus => 'حالت';
@@ -1162,10 +1162,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get taskRequirements => 'پسند پوچھیں';
 
   @override
-  String get taskRequirementsSub => 'پوچھیں کیسا رشتہ چاہیے';
+  String get taskRequirementsSub =>
+      'کلائنٹ کو فون کر کے پوچھیں کیسا رشتہ چاہیے';
 
   @override
-  String get taskPackageSub => 'تصدیق ہو گئی — پیکج بتائیں';
+  String get taskPackageSub => 'تصدیق ہو گئی — پیکج بتائیں اور رقم لیں';
 
   @override
   String get taskShortlist => 'رشتے ڈھونڈیں';
@@ -1293,4 +1294,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get reqAny => 'کوئی بھی';
+
+  @override
+  String get browseProfileNumber => 'پروفائل نمبر سے تلاش کریں';
 }

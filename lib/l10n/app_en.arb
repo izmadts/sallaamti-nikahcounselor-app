@@ -85,7 +85,7 @@
   "navInterests": "Interests",
   "navMore": "More",
   "clientsTitle": "My Clients",
-  "clientsSearchHint": "Search name, phone, email",
+  "clientsSearchHint": "Search name, phone or Profile #",
   "clientsFilterStatus": "Status",
   "clientsAll": "All",
   "clientsAddNew": "Add Client",
@@ -502,8 +502,8 @@
   "taskRegisterSub": "Not registered yet",
   "taskVerifySub": "Waiting for customer service to verify",
   "taskRequirements": "Ask preferences",
-  "taskRequirementsSub": "Ask what kind of match they want",
-  "taskPackageSub": "Verified — offer a package",
+  "taskRequirementsSub": "Call the client and ask what kind of match they want",
+  "taskPackageSub": "Verified — offer a package and take the payment",
   "taskShortlist": "Find matches",
   "taskShortlistSub": "Choose matches for this client",
   "taskSend": "Send matches",
@@ -552,5 +552,6 @@
       }
     }
   },
-  "reqAny": "Any"
+  "reqAny": "Any",
+  "browseProfileNumber": "Search by Profile #"
 }
