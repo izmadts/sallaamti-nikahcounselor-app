@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/state/locale_controller.dart';
+import '../../../core/storage/secure_store.dart';
+import '../../../core/support/representative_contact.dart';
 import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/brand_top_bar.dart';
@@ -31,6 +33,30 @@ class MoreScreen extends ConsumerWidget {
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(user.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             ),
+          // Help first (owner-approved plan): customer service on WhatsApp,
+          // then the guide.
+          Card(
+            color: Colors.green.shade50,
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              leading: CircleAvatar(backgroundColor: Colors.green.shade700, child: const Icon(Icons.support_agent_rounded, color: Colors.white)),
+              title: Text(l10n.moreContactRepresentative, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+              subtitle: Text(l10n.moreContactRepresentativeSub),
+              onTap: () => contactRepresentative(context, ref),
+            ),
+          ),
+          _MoreTile(icon: Icons.menu_book_outlined, label: l10n.guideTitle, onTap: () => context.push('/guide')),
+          _MoreTile(
+            icon: Icons.touch_app_rounded,
+            label: l10n.moreReplayTours,
+            onTap: () async {
+              await SecureStore.resetTours();
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.moreReplayToursDone)));
+              }
+            },
+          ),
+          const Divider(height: 24),
           _MoreTile(
             icon: Icons.language,
             label: currentLocale == 'en' ? l10n.urdu : l10n.english,
@@ -49,7 +75,6 @@ class MoreScreen extends ConsumerWidget {
             onTap: (user?.hasFeature('referral') ?? true) ? () => context.push('/referral') : () => _showLockedMessage(context, l10n),
           ),
           _MoreTile(icon: Icons.verified_outlined, label: l10n.applicationTitle, onTap: () => context.push('/application')),
-          _MoreTile(icon: Icons.menu_book_outlined, label: l10n.guideTitle, onTap: () => context.push('/guide')),
           // Always reachable, at every stage — "re-read the guide and see
           // your score any time" (owner's explicit ask).
           _MoreTile(icon: Icons.school_outlined, label: l10n.moreTrainingGuide, onTap: () => context.push('/training-guide')),

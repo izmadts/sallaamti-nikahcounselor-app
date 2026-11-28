@@ -1,6 +1,6 @@
 // This app's own reference guide — kept in sync with its actual screens
 // (Dashboard/Clients/Browse/Interests/More, and each client's Overview/
-// Requirements/Shortlist/Consent/Proposals/Messages tabs), not with the web
+// Shortlist/Proposals/Messages tabs, Requirements inside Overview), not with the web
 // matchmaker panel's separate "one secure link" workflow (see guide/
 // partials/matchmaker.blade.php on the website — a different system this
 // app doesn't use). **word** renders bold; a paragraph starting with "• "
@@ -43,41 +43,40 @@ class GuideContent {
       'Once they have a linked Nikah profile, their client page\'s Overview tab shows whether they\'re actually **using the member app** — green "Active in Member App" with a last-seen time, or grey "Not using the Member App" if there\'s nothing recent. If they\'re not active in-app, keep relying on WhatsApp/phone — in-app messages won\'t reach them yet.',
     ]),
     GuideSection(title: 'Step 2 — Capture Requirements', paragraphs: [
-      'On a client\'s page, open the **Requirements** tab — the same fields the admin/web profile wizard uses for Partner Preferences: Minimum/Maximum Age, Preferred City, Sect, Education, Marital Status, Income, and Other Preferences. All optional — fill in whatever the client has actually told you.',
+      'On a client\'s Overview, open **Match preferences** — Minimum/Maximum Age, Preferred City, Sect, Education, Marital Status, Income, and Other Preferences. All optional — fill in whatever the client has actually told you.',
       'This isn\'t shown to the client; it\'s what the **Shortlist** tab automatically filters by once you save it.',
     ]),
     GuideSection(title: 'Step 3 — Build a Shortlist', paragraphs: [
       'In the **Shortlist** tab, press **+ Add to Shortlist** to search verified profiles. If you\'ve already saved Requirements, the city/age/sect/etc. filters are pre-applied for you automatically — you can still adjust or clear them.',
       'Each candidate you add appears here with its match score. From here you can:',
       '• **Share on WhatsApp** — copies the candidate\'s details (age, city, sect, education, profession, marital status, height — never anything identity-revealing) so you can paste it straight into your chat with the client.',
-      '• **Mark Final** — once the client confirms they like this candidate (over WhatsApp, a call, in person), this records their consent, moves the candidate straight into **Proposals**, sets a 7-day follow-up automatically, and removes it from the shortlist — one action instead of three separate steps.',
+      '• **Mark Final** — once the client confirms they like this candidate (over WhatsApp, a call, in person), this moves the candidate straight into **Proposals**, sets a 7-day follow-up automatically, and removes it from the shortlist.',
     ]),
-    GuideSection(title: 'Step 4 — Consent (if you need it separately)', paragraphs: [
-      '**Mark Final** already records consent for you automatically the first time you use it for a client. If you need to record or request consent on its own — before finalizing any specific candidate — open the **Consent** tab: **Record Consent** for one you already got verbally/by phone/in person, or **Request via Link** to ask the client to confirm it themselves. To withdraw a consent, open it and revoke — the original record stays, nothing is deleted.',
+    GuideSection(title: 'Verification — Done by Customer Service', paragraphs: [
+      'You don\'t verify clients or collect the verification fee. After you register a client, **customer service** (0339 111 4962) calls them, verifies them and takes the verification payment.',
+      'Until then the client shows an orange **Verification pending** marker and their Shortlist and Proposals stay locked — don\'t work them yet. Press **Tell representative** on their page to ask customer service to verify them quickly.',
+      'Clients that come from Sallaamti itself are verified by customer service first, then assigned to you already green (**Verified**) — call them, ask their preferences and offer a package.',
     ]),
-    GuideSection(title: 'Step 5 — Package Payment', paragraphs: [
-      'A client\'s matchmaking package and its payment status show on their Overview tab — pick one for them if they haven\'t, or submit a payment receipt on their behalf if they paid you directly. Either way, only admin confirms a payment as final.',
+    GuideSection(title: 'Step 4 — Sell a Package', paragraphs: [
+      'Once a client is verified, tell them about the packages and press **Select package** on their Overview. If they paid you directly, attach the payment receipt. Only admin confirms a payment as final.',
+      'Packages are your whole job now — your Quality Score and level are built from the packages you sell.',
     ]),
     GuideSection(title: 'Proposals — Where Finalized Candidates Land', paragraphs: [
       'The **Proposals** tab shows every batch you\'ve sent. Once the client responds **interested** to any candidate (through their own account, or recorded for them via Mark Final), a prominent **💍 Final Match** card appears at the top — that\'s the headline result for this client.',
       'You can still manage batches manually below it: **New Batch**, **Add Candidate** (up to 5 per batch), and **Send Batch** — useful if you\'re proposing more than one candidate before narrowing down.',
     ]),
-    GuideSection(title: 'Step 6 — Registering a New Client', paragraphs: [
+    GuideSection(title: 'Step 5 — Registering a New Client', paragraphs: [
       'If someone\'s ready to register, open their client page and press **Register Nikah Profile** — this opens the walk-in wizard with their name and phone/email already filled in.',
     ]),
     GuideSection(title: 'Staying in Touch', paragraphs: [
       'Each client page has a **Messages** tab — a private, moderated conversation with that client, same as what they see under "My Counselor" in their own member app, if they\'re using it (see the app-activity note in Step 1). If they\'re not, keep using WhatsApp/phone with the number on file for them.',
       'Need a candidate\'s guardian contact shared for an introduction? Open that candidate\'s profile from Browse and press **Request Contact** — admin reviews and approves it, and it\'s tracked against the right client automatically if you opened it from that client\'s pick-a-candidate flow.',
     ]),
-    GuideSection(title: 'Collecting Their Verification Fee Payment', paragraphs: [
-      'If a fee applies and your client pays you directly, get the complete document set — CNIC photos and payment receipt — into the system together. Two ways: during registration (the wizard\'s Payment step), or afterward from the client\'s linked Nikah profile.',
-      'Either way, this only submits proof for admin to confirm — it doesn\'t mark the fee as paid on its own.',
-    ]),
     GuideSection(title: 'Reading the Activity Timeline', paragraphs: [
       'Every meaningful action — lead received, status change, profile linked, requirements saved, candidate shortlisted, candidate finalized, consent recorded, batch sent, client response, payment submitted/confirmed — logs automatically. Use it to pick up a client\'s history at a glance.',
     ]),
     GuideSection(title: 'Your Level & Performance', paragraphs: [
-      'Tap your avatar (or open **My Performance**) to see your Quality Score — built from Verification Rate, Paid Conversion Rate, and Compliance — plus a real progress breakdown toward your next level: exactly how many more verified profiles, how much quality score, and how many more days you need.',
+      'Tap your avatar (or open **My Performance**) to see your Quality Score — the share of your verified clients who bought a package — plus a real progress breakdown toward your next level: how many more packages, how much quality score, and how many more days you need.',
       'Levels are promoted automatically once you clear all three for a level — nothing to request. **Higher levels earn a higher commission rate on every sale** — see the Commission by Level table on your Performance page for the exact current rates.',
     ]),
     GuideSection(title: 'What\'s Outside Your Access', paragraphs: [
@@ -87,7 +86,8 @@ class GuideContent {
       '• New lead comes in → **Add Client**, set a follow-up date.',
       '• Understand what they want → fill in **Requirements**.',
       '• Find candidates → **Shortlist** tab, **+ Add to Shortlist** (auto-filtered from Requirements).',
-      '• Client likes one → **Mark Final** on it — records consent, moves it to Proposals, sets a 7-day follow-up, all at once.',
+      '• Client likes one → **Mark Final** on it — moves it to Proposals and sets a 7-day follow-up.',
+      '• Orange Verification pending? → **Tell representative** — customer service verifies, you don\'t.',
       '• Want to share a profile first? Use **Share on WhatsApp** on the shortlist item.',
       '• Client responded interested → check the **💍 Final Match** card at the top of Proposals.',
       '• Need an intro facilitated? **Request Contact** on the candidate\'s profile from Browse.',
@@ -124,41 +124,40 @@ class GuideContent {
       'جب ان کی نکاح پروفائل منسلک ہو جائے، تو ان کے صفحے کے خلاصہ ٹیب پر نظر آئے گا کہ کیا وہ واقعی **ممبر ایپ استعمال کر رہے ہیں** — سبز "ممبر ایپ میں فعال" آخری وقت کے ساتھ، یا سرمئی "ممبر ایپ استعمال نہیں کر رہے" اگر کچھ حالیہ نہیں۔ اگر وہ ایپ میں فعال نہیں تو واٹس ایپ/فون پر ہی رابطہ رکھیں۔',
     ]),
     GuideSection(title: 'مرحلہ 2 — ضروریات درج کریں', paragraphs: [
-      'کلائنٹ کے صفحے پر **ضروریات** ٹیب کھولیں — وہی فیلڈز جو ایڈمن/ویب پروفائل وزرڈ کی "پارٹنر ترجیحات" میں استعمال ہوتی ہیں: کم سے کم/زیادہ سے زیادہ عمر، ترجیحی شہر، فرقہ، تعلیم، ازدواجی حیثیت، آمدنی، اور دیگر ترجیحات۔ سب اختیاری ہیں — جو کلائنٹ نے بتایا ہو وہی درج کریں۔',
+      'کلائنٹ کے خلاصہ میں **رشتے کی پسند** کھولیں — کم سے کم/زیادہ سے زیادہ عمر، ترجیحی شہر، فرقہ، تعلیم، ازدواجی حیثیت، آمدنی، اور دیگر ترجیحات۔ سب اختیاری ہیں — جو کلائنٹ نے بتایا ہو وہی درج کریں۔',
       'یہ کلائنٹ کو نہیں دکھایا جاتا؛ محفوظ کرتے ہی **شارٹ لسٹ** ٹیب خودکار طور پر اسی کے مطابق فلٹر کرتا ہے۔',
     ]),
     GuideSection(title: 'مرحلہ 3 — شارٹ لسٹ بنائیں', paragraphs: [
       'شارٹ لسٹ ٹیب میں **+ شارٹ لسٹ میں شامل کریں** دبائیں۔ اگر ضروریات پہلے سے محفوظ ہیں تو شہر/عمر/فرقہ وغیرہ کے فلٹرز خودکار طور پر لگ جاتے ہیں — آپ پھر بھی تبدیل یا صاف کر سکتے ہیں۔',
       'ہر شامل کردہ امیدوار یہاں میچ سکور کے ساتھ نظر آتا ہے۔ یہاں سے آپ:',
       '• **واٹس ایپ پر شیئر کریں** — امیدوار کی تفصیلات (عمر، شہر، فرقہ، تعلیم، پیشہ، ازدواجی حیثیت، قد) کاپی کر کے سیدھا کلائنٹ کی چیٹ میں پیسٹ کر سکتے ہیں۔',
-      '• **حتمی قرار دیں** — جب کلائنٹ اس امیدوار کو پسند کرنے کی تصدیق کر دے، یہ رضامندی ریکارڈ کرے گا، امیدوار کو سیدھا **تجاویز** میں منتقل کرے گا، خودکار 7 دن کا فالو اپ مقرر کرے گا، اور شارٹ لسٹ سے ہٹا دے گا — ایک ہی عمل میں تین کام۔',
+      '• **حتمی قرار دیں** — جب کلائنٹ اس امیدوار کو پسند کرنے کی تصدیق کر دے، یہ امیدوار کو سیدھا **تجاویز** میں منتقل کرے گا، خودکار 7 دن کا فالو اپ مقرر کرے گا، اور شارٹ لسٹ سے ہٹا دے گا۔',
     ]),
-    GuideSection(title: 'مرحلہ 4 — رضامندی (اگر الگ سے درکار ہو)', paragraphs: [
-      '**حتمی قرار دیں** پہلی بار استعمال کرنے پر خود رضامندی ریکارڈ کر دیتا ہے۔ اگر کسی خاص امیدوار کو حتمی قرار دینے سے پہلے ہی رضامندی ریکارڈ یا درخواست کرنی ہو، تو **رضامندی** ٹیب کھولیں: پہلے سے موصول رضامندی کے لیے **رضامندی ریکارڈ کریں**، یا خود کلائنٹ سے تصدیق کروانے کے لیے **لنک کے ذریعے درخواست کریں**۔ واپس لینے کے لیے منسوخ کریں — پرانا ریکارڈ محفوظ رہتا ہے۔',
+    GuideSection(title: 'تصدیق — کسٹمر سروس کرتی ہے', paragraphs: [
+      'آپ کلائنٹ کی تصدیق نہیں کرتے اور نہ تصدیقی فیس لیتے ہیں۔ رجسٹریشن کے بعد **کسٹمر سروس** (0339 111 4962) کلائنٹ کو فون کر کے تصدیق کرتی ہے اور فیس لیتی ہے۔',
+      'تب تک کلائنٹ پر نارنجی **تصدیق باقی** کا نشان ہوتا ہے اور اس کی شارٹ لسٹ اور تجاویز بند رہتی ہیں — ابھی اس پر کام نہ کریں۔ جلدی کے لیے اس کے صفحے پر **نمائندے کو بتائیں** دبائیں۔',
+      'جو کلائنٹ سلامتی کی طرف سے آتے ہیں، کسٹمر سروس پہلے ان کی تصدیق کرتی ہے، پھر وہ سبز (**تصدیق شدہ**) حالت میں آپ کو ملتے ہیں — انہیں فون کریں، پسند پوچھیں اور پیکج بتائیں۔',
     ]),
-    GuideSection(title: 'مرحلہ 5 — پیکج کی ادائیگی', paragraphs: [
-      'کلائنٹ کا میچ میکنگ پیکج اور اس کی ادائیگی کی حیثیت ان کے خلاصہ ٹیب پر نظر آتی ہے — اگر ابھی نہیں لیا تو ان کے لیے منتخب کریں، یا اگر انہوں نے آپ کو براہ راست ادا کیا ہو تو رسید جمع کروائیں۔ دونوں صورتوں میں حتمی تصدیق صرف ایڈمن کرتا ہے۔',
+    GuideSection(title: 'مرحلہ 4 — پیکج بیچیں', paragraphs: [
+      'کلائنٹ کی تصدیق ہو جائے تو اسے پیکج بتائیں اور خلاصہ پر **پیکج منتخب کریں** دبائیں۔ اگر ادائیگی آپ کو ملی ہو تو رسید لگائیں۔ حتمی تصدیق صرف ایڈمن کرتا ہے۔',
+      'اب پیکج ہی آپ کا اصل کام ہے — آپ کا کوالٹی سکور اور لیول بکنے والے پیکجز سے بنتا ہے۔',
     ]),
     GuideSection(title: 'تجاویز — حتمی امیدوار کہاں جاتے ہیں', paragraphs: [
       '**تجاویز** ٹیب میں آپ کے بھیجے ہوئے تمام بیچز نظر آتے ہیں۔ جیسے ہی کلائنٹ کسی امیدوار کو "دلچسپی" میں جواب دے (اپنے اکاؤنٹ سے، یا حتمی قرار دیے جانے کے ذریعے)، اوپر ایک نمایاں **💍 حتمی رشتہ** کارڈ نظر آتا ہے — یہی اس کلائنٹ کا اہم نتیجہ ہے۔',
       'نیچے بیچز کا دستی انتظام بھی جاری رہتا ہے: **نیا بیچ**، **امیدوار شامل کریں** (ہر بیچ میں 5 تک)، اور **بیچ بھیجیں**۔',
     ]),
-    GuideSection(title: 'مرحلہ 6 — نئے کلائنٹ کی رجسٹریشن', paragraphs: [
+    GuideSection(title: 'مرحلہ 5 — نئے کلائنٹ کی رجسٹریشن', paragraphs: [
       'اگر کوئی رجسٹریشن کے لیے تیار ہو، تو ان کا صفحہ کھولیں اور **نکاح پروفائل رجسٹر کریں** دبائیں — نام اور فون/ای میل پہلے سے بھرا ہوتا ہے۔',
     ]),
     GuideSection(title: 'رابطہ برقرار رکھنا', paragraphs: [
       'ہر کلائنٹ کے صفحے پر ایک **پیغامات** ٹیب ہوتا ہے — ایک نجی، نگرانی شدہ گفتگو، بالکل ویسی ہی جو وہ اپنے ممبر ایپ میں "میرا مشیر" کے تحت دیکھتے ہیں (اگر وہ ایپ استعمال کر رہے ہوں)۔ اگر نہیں، تو درج شدہ نمبر پر واٹس ایپ/فون استعمال کرتے رہیں۔',
       'کسی امیدوار کا سرپرست رابطہ چاہیے؟ براؤز سے اس کی پروفائل کھولیں اور **رابطے کی درخواست** دبائیں — ایڈمن جائزہ لے کر منظوری دیتا ہے، اور اگر آپ نے یہ کسی کلائنٹ کے لیے امیدوار چننے کے دوران کھولا تھا تو یہ خودکار طور پر اسی کلائنٹ سے منسلک ریکارڈ ہوتی ہے۔',
     ]),
-    GuideSection(title: 'تصدیقی فیس کی ادائیگی وصول کرنا', paragraphs: [
-      'اگر فیس لاگو ہو اور کلائنٹ آپ کو براہ راست ادا کرے، تو CNIC اور رسید ایک ساتھ داخل کریں — رجسٹریشن کے دوران یا بعد میں پروفائل سے۔',
-      'یہ صرف ایڈمن کی تصدیق کے لیے ثبوت جمع کرواتا ہے۔',
-    ]),
     GuideSection(title: 'سرگرمی کی ٹائم لائن', paragraphs: [
       'ہر اہم عمل — لیڈ موصول ہونا، حیثیت کی تبدیلی، پروفائل کا منسلک ہونا، ضروریات محفوظ ہونا، امیدوار کا شارٹ لسٹ ہونا، حتمی قرار پانا، رضامندی ریکارڈ ہونا، بیچ بھیجا جانا، کلائنٹ کا جواب، ادائیگی جمع/تصدیق ہونا — خودکار طور پر ریکارڈ ہوتا ہے۔',
     ]),
     GuideSection(title: 'آپ کی سطح اور کارکردگی', paragraphs: [
-      'اپنی تصویر پر دبائیں (یا **میری کارکردگی** کھولیں) تاکہ کوالٹی سکور اور اگلی سطح کی طرف اصل پیش رفت دیکھ سکیں — کتنی مزید تصدیق شدہ پروفائلز، کتنا سکور، کتنے دن چاہئیں۔',
+      'اپنی تصویر پر دبائیں (یا **میری کارکردگی** کھولیں) تاکہ کوالٹی سکور (آپ کے تصدیق شدہ کلائنٹس میں سے کتنوں نے پیکج لیا) اور اگلی سطح کی طرف پیش رفت دیکھ سکیں — کتنے مزید پیکج، کتنا سکور، کتنے دن چاہئیں۔',
       'تینوں شرائط پوری ہوتے ہی سطح خودکار بڑھ جاتی ہے۔ **اونچی سطحیں ہر فروخت پر زیادہ کمیشن کماتی ہیں** — درست موجودہ شرحوں کے لیے کارکردگی صفحے پر "سطح کے مطابق کمیشن" جدول دیکھیں۔',
     ]),
     GuideSection(title: 'آپ کی رسائی سے باہر کیا ہے', paragraphs: [
@@ -168,7 +167,8 @@ class GuideContent {
       '• نئی لیڈ → **کلائنٹ شامل کریں**، فالو اپ تاریخ مقرر کریں۔',
       '• سمجھیں وہ کیا چاہتے ہیں → **ضروریات** پُر کریں۔',
       '• امیدوار تلاش کریں → **شارٹ لسٹ** ٹیب، **+ شارٹ لسٹ میں شامل کریں** (ضروریات سے خودکار فلٹر)۔',
-      '• کلائنٹ کو پسند آئے → اس پر **حتمی قرار دیں** — رضامندی، تجاویز میں منتقلی، 7 دن فالو اپ، سب ایک ساتھ۔',
+      '• کلائنٹ کو پسند آئے → اس پر **حتمی قرار دیں** — تجاویز میں منتقلی اور 7 دن فالو اپ۔',
+      '• نارنجی تصدیق باقی؟ → **نمائندے کو بتائیں** — تصدیق کسٹمر سروس کرتی ہے، آپ نہیں۔',
       '• پہلے پروفائل شیئر کرنی ہو؟ شارٹ لسٹ آئٹم پر **واٹس ایپ پر شیئر کریں** استعمال کریں۔',
       '• کلائنٹ نے دلچسپی دکھائی → تجاویز کے اوپر **💍 حتمی رشتہ** کارڈ دیکھیں۔',
       '• تعارف کروانا ہو؟ براؤز سے امیدوار کی پروفائل پر **رابطے کی درخواست** دیں۔',

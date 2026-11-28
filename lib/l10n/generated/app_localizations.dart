@@ -1259,7 +1259,7 @@ abstract class AppLocalizations {
   /// No description provided for @performanceCommissionByLevelSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Verified-profile commission rate — set by admin, updates automatically as you level up.'**
+  /// **'Package commission rate — set by admin, updates automatically as you level up.'**
   String get performanceCommissionByLevelSubtitle;
 
   /// No description provided for @performanceCurrentLevelTag.
@@ -1597,6 +1597,894 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retake'**
   String get trainingQuizRetake;
+
+  /// No description provided for @repMessageGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam o Alaikum, I am Nikah Counselor {counselor}. I need some help, please.'**
+  String repMessageGeneral(String counselor);
+
+  /// No description provided for @repMessageVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam o Alaikum, I am Nikah Counselor {counselor}. Please get my client {client} (Profile # {profileId}) verified and complete their payment.'**
+  String repMessageVerify(String counselor, String client, String profileId);
+
+  /// No description provided for @whatsappOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open WhatsApp.'**
+  String get whatsappOpenFailed;
+
+  /// No description provided for @vsNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Not registered'**
+  String get vsNotRegistered;
+
+  /// No description provided for @vsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification pending'**
+  String get vsPending;
+
+  /// No description provided for @vsRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification rejected'**
+  String get vsRejected;
+
+  /// No description provided for @vsVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified — start work'**
+  String get vsVerified;
+
+  /// No description provided for @vsNotRegisteredExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'This client is not registered yet. Register them first — then customer service will verify them.'**
+  String get vsNotRegisteredExplain;
+
+  /// No description provided for @vsRegisterButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Register'**
+  String get vsRegisterButton;
+
+  /// No description provided for @vsPendingExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer service hasn\'t verified this client yet. Don\'t send matches yet — ask customer service to verify them and take the payment.'**
+  String get vsPendingExplain;
+
+  /// No description provided for @vsTellRepresentative.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell representative'**
+  String get vsTellRepresentative;
+
+  /// No description provided for @vsRejectedExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer service rejected this verification. Talk to them to find out why and fix it.'**
+  String get vsRejectedExplain;
+
+  /// No description provided for @vsVerifiedExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified and paid. Ask their preferences, offer a package and find matches.'**
+  String get vsVerifiedExplain;
+
+  /// No description provided for @vsLockedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked until verified'**
+  String get vsLockedTitle;
+
+  /// No description provided for @vsLockedExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches can only be chosen and sent once customer service has verified this client.'**
+  String get vsLockedExplain;
+
+  /// No description provided for @helpWhatToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What to do here'**
+  String get helpWhatToDo;
+
+  /// No description provided for @helpBeCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'Be careful'**
+  String get helpBeCareful;
+
+  /// No description provided for @helpGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get helpGotIt;
+
+  /// No description provided for @helpStripLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'What do I do here? Tap to see'**
+  String get helpStripLabel;
+
+  /// No description provided for @clientTabProposals.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals'**
+  String get clientTabProposals;
+
+  /// No description provided for @clientTabMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get clientTabMessages;
+
+  /// No description provided for @requirementsScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match preferences'**
+  String get requirementsScreenTitle;
+
+  /// No description provided for @reqMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum age'**
+  String get reqMinAge;
+
+  /// No description provided for @reqMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum age'**
+  String get reqMaxAge;
+
+  /// No description provided for @reqCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred city'**
+  String get reqCity;
+
+  /// No description provided for @reqSect.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred sect'**
+  String get reqSect;
+
+  /// No description provided for @reqEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred education'**
+  String get reqEducation;
+
+  /// No description provided for @reqMaritalStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred marital status'**
+  String get reqMaritalStatus;
+
+  /// No description provided for @reqIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred income / business worth'**
+  String get reqIncome;
+
+  /// No description provided for @reqOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other preferences'**
+  String get reqOther;
+
+  /// No description provided for @reqFilledCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} preferences saved'**
+  String reqFilledCount(int count);
+
+  /// No description provided for @reqNotFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Not filled yet — tap to ask the client'**
+  String get reqNotFilled;
+
+  /// No description provided for @maritalNeverMarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Never married'**
+  String get maritalNeverMarried;
+
+  /// No description provided for @maritalDivorced.
+  ///
+  /// In en, this message translates to:
+  /// **'Divorced'**
+  String get maritalDivorced;
+
+  /// No description provided for @maritalWidowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Widowed'**
+  String get maritalWidowed;
+
+  /// No description provided for @maritalSeparated.
+  ///
+  /// In en, this message translates to:
+  /// **'Separated'**
+  String get maritalSeparated;
+
+  /// No description provided for @maritalMarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Married'**
+  String get maritalMarried;
+
+  /// No description provided for @clientDetailsSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s details (name, phone, status)'**
+  String get clientDetailsSection;
+
+  /// No description provided for @genderMale.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get genderMale;
+
+  /// No description provided for @genderFemale.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get genderFemale;
+
+  /// No description provided for @pkgActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Package active'**
+  String get pkgActive;
+
+  /// No description provided for @pkgUnderReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Package payment under review'**
+  String get pkgUnderReview;
+
+  /// No description provided for @pkgUnderReviewSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin will confirm shortly'**
+  String get pkgUnderReviewSub;
+
+  /// No description provided for @pkgRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Package payment rejected'**
+  String get pkgRejected;
+
+  /// No description provided for @pkgRejectedSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit a new payment'**
+  String get pkgRejectedSub;
+
+  /// No description provided for @pkgNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No package yet'**
+  String get pkgNone;
+
+  /// No description provided for @pkgNoneSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell the client about the packages and select one'**
+  String get pkgNoneSub;
+
+  /// No description provided for @pkgRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get pkgRetry;
+
+  /// No description provided for @pkgSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select package'**
+  String get pkgSelect;
+
+  /// No description provided for @appInactiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not using the member app'**
+  String get appInactiveTitle;
+
+  /// No description provided for @appInactiveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk on WhatsApp or by phone for now'**
+  String get appInactiveSub;
+
+  /// No description provided for @appActiveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active in the member app'**
+  String get appActiveTitle;
+
+  /// No description provided for @appActiveSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Last seen {time}'**
+  String appActiveSub(String time);
+
+  /// No description provided for @agoMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String agoMinutes(int count);
+
+  /// No description provided for @agoHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} hr ago'**
+  String agoHours(int count);
+
+  /// No description provided for @agoDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days ago'**
+  String agoDays(int count);
+
+  /// No description provided for @shareCandidateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match profile'**
+  String get shareCandidateTitle;
+
+  /// No description provided for @shareAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get shareAge;
+
+  /// No description provided for @shareCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get shareCity;
+
+  /// No description provided for @shareMaritalStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Marital status'**
+  String get shareMaritalStatus;
+
+  /// No description provided for @shareHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get shareHeight;
+
+  /// No description provided for @shareSect.
+  ///
+  /// In en, this message translates to:
+  /// **'Sect'**
+  String get shareSect;
+
+  /// No description provided for @shareEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get shareEducation;
+
+  /// No description provided for @shareProfession.
+  ///
+  /// In en, this message translates to:
+  /// **'Profession'**
+  String get shareProfession;
+
+  /// No description provided for @shareFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared via Sallaamti Nikah Counselor'**
+  String get shareFooter;
+
+  /// No description provided for @candidateAgeCity.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} yrs, {city}'**
+  String candidateAgeCity(String age, String city);
+
+  /// No description provided for @batchNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch #{number}'**
+  String batchNumber(String number);
+
+  /// No description provided for @proposalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No proposals yet. In Shortlist, press \"Mark final\" on a match the client likes — it will appear here.'**
+  String get proposalsEmpty;
+
+  /// No description provided for @proposalInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Client is interested'**
+  String get proposalInterested;
+
+  /// No description provided for @proposalNotInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Client not interested'**
+  String get proposalNotInterested;
+
+  /// No description provided for @proposalAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for reply'**
+  String get proposalAwaiting;
+
+  /// No description provided for @proposalNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent yet'**
+  String get proposalNotSent;
+
+  /// No description provided for @walkInNeedChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Please say whether the client has children.'**
+  String get walkInNeedChildren;
+
+  /// No description provided for @walkInNeedLivingSituation.
+  ///
+  /// In en, this message translates to:
+  /// **'Please say who the client currently lives with.'**
+  String get walkInNeedLivingSituation;
+
+  /// No description provided for @walkInRegisteredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration complete'**
+  String get walkInRegisteredTitle;
+
+  /// No description provided for @walkInPendingExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer service will now call the client, verify them and take the verification payment. Until then, don\'t send matches. Press the button below to tell customer service.'**
+  String get walkInPendingExplain;
+
+  /// No description provided for @walkInFillPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill match preferences now'**
+  String get walkInFillPreferences;
+
+  /// No description provided for @walkInBackToClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to client\'s page'**
+  String get walkInBackToClient;
+
+  /// No description provided for @walkInCnicNote.
+  ///
+  /// In en, this message translates to:
+  /// **'CNIC and photo aren\'t collected here — customer service collects them when they call the client to verify.'**
+  String get walkInCnicNote;
+
+  /// No description provided for @profileNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile #{id}'**
+  String profileNumber(String id);
+
+  /// No description provided for @leadStatusNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get leadStatusNew;
+
+  /// No description provided for @leadStatusContacted.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacted'**
+  String get leadStatusContacted;
+
+  /// No description provided for @leadStatusInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Interested'**
+  String get leadStatusInterested;
+
+  /// No description provided for @leadStatusRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get leadStatusRegistered;
+
+  /// No description provided for @leadStatusNotInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interested'**
+  String get leadStatusNotInterested;
+
+  /// No description provided for @leadStatusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get leadStatusClosed;
+
+  /// No description provided for @perfPackagesSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Packages sold'**
+  String get perfPackagesSold;
+
+  /// No description provided for @perfVerifiedClients.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified clients'**
+  String get perfVerifiedClients;
+
+  /// No description provided for @perfIntroduced.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients introduced'**
+  String get perfIntroduced;
+
+  /// No description provided for @perfProposals.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposals sent'**
+  String get perfProposals;
+
+  /// No description provided for @perfMutualInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'Mutual interests'**
+  String get perfMutualInterests;
+
+  /// No description provided for @perfReferrals.
+  ///
+  /// In en, this message translates to:
+  /// **'Referrals'**
+  String get perfReferrals;
+
+  /// No description provided for @perfPackageConversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Package conversion'**
+  String get perfPackageConversion;
+
+  /// No description provided for @perfScoreExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Quality Score is the share of your verified clients who bought a package.'**
+  String get perfScoreExplain;
+
+  /// No description provided for @navToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s work'**
+  String get navToday;
+
+  /// No description provided for @navMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches'**
+  String get navMatches;
+
+  /// No description provided for @navHelpMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & more'**
+  String get navHelpMore;
+
+  /// No description provided for @todayGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Assalam o Alaikum, {name}'**
+  String todayGreeting(String name);
+
+  /// No description provided for @todayTaskCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{You have 1 task today} other{You have {count} tasks today}}'**
+  String todayTaskCount(int count);
+
+  /// No description provided for @todayNoTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'No tasks right now'**
+  String get todayNoTasks;
+
+  /// No description provided for @todayAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All done! Add a new client when you get one.'**
+  String get todayAllDone;
+
+  /// No description provided for @todayMyReport.
+  ///
+  /// In en, this message translates to:
+  /// **'My report'**
+  String get todayMyReport;
+
+  /// No description provided for @taskCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Call now'**
+  String get taskCall;
+
+  /// No description provided for @taskCallSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Call today and update their status'**
+  String get taskCallSub;
+
+  /// No description provided for @taskRegisterSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Not registered yet'**
+  String get taskRegisterSub;
+
+  /// No description provided for @taskVerifySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for customer service to verify'**
+  String get taskVerifySub;
+
+  /// No description provided for @taskRequirements.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask preferences'**
+  String get taskRequirements;
+
+  /// No description provided for @taskRequirementsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask what kind of match they want'**
+  String get taskRequirementsSub;
+
+  /// No description provided for @taskPackageSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified — offer a package'**
+  String get taskPackageSub;
+
+  /// No description provided for @taskShortlist.
+  ///
+  /// In en, this message translates to:
+  /// **'Find matches'**
+  String get taskShortlist;
+
+  /// No description provided for @taskShortlistSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose matches for this client'**
+  String get taskShortlistSub;
+
+  /// No description provided for @taskSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send matches'**
+  String get taskSend;
+
+  /// No description provided for @taskSendSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches chosen — send them to the client'**
+  String get taskSendSub;
+
+  /// No description provided for @taskOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get taskOpen;
+
+  /// No description provided for @taskOpenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the client\'s page'**
+  String get taskOpenSub;
+
+  /// No description provided for @browseOpenInterests.
+  ///
+  /// In en, this message translates to:
+  /// **'People interested in your clients'**
+  String get browseOpenInterests;
+
+  /// No description provided for @moreContactRepresentative.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer service (WhatsApp)'**
+  String get moreContactRepresentative;
+
+  /// No description provided for @moreContactRepresentativeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'For verification, payments or any help'**
+  String get moreContactRepresentativeSub;
+
+  /// No description provided for @coachHelpStrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck on any screen? Tap this strip — it tells you what to do there.'**
+  String get coachHelpStrip;
+
+  /// No description provided for @coachTaskButton.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your work for today. Just press the big button on each card.'**
+  String get coachTaskButton;
+
+  /// No description provided for @coachClientsColours.
+  ///
+  /// In en, this message translates to:
+  /// **'The colour on each client tells you what to do: green = start work, orange = wait for verification.'**
+  String get coachClientsColours;
+
+  /// No description provided for @coachAddClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Got a new client? Press here to add them.'**
+  String get coachAddClient;
+
+  /// No description provided for @coachRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the client\'s journey. Green ticks are done; the glowing circle is the step to do now.'**
+  String get coachRoad;
+
+  /// No description provided for @coachBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'This coloured box tells you what to do next. Press its button.'**
+  String get coachBanner;
+
+  /// No description provided for @coachNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get coachNext;
+
+  /// No description provided for @coachDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get coachDone;
+
+  /// No description provided for @moreReplayTours.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the hand guide again'**
+  String get moreReplayTours;
+
+  /// No description provided for @moreReplayToursDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done — the guide will show again on each screen.'**
+  String get moreReplayToursDone;
+
+  /// No description provided for @roadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Client\'s journey'**
+  String get roadTitle;
+
+  /// No description provided for @roadAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get roadAdded;
+
+  /// No description provided for @roadRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered'**
+  String get roadRegistered;
+
+  /// No description provided for @roadVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get roadVerified;
+
+  /// No description provided for @roadPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get roadPreferences;
+
+  /// No description provided for @roadPackage.
+  ///
+  /// In en, this message translates to:
+  /// **'Package'**
+  String get roadPackage;
+
+  /// No description provided for @roadSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Matches sent'**
+  String get roadSent;
+
+  /// No description provided for @createNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write the client\'s name'**
+  String get createNameRequired;
+
+  /// No description provided for @createWhereFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Where did this client come from?'**
+  String get createWhereFrom;
+
+  /// No description provided for @createMoreDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'More details (optional)'**
+  String get createMoreDetails;
+
+  /// No description provided for @srcWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp'**
+  String get srcWhatsapp;
+
+  /// No description provided for @srcFacebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Facebook'**
+  String get srcFacebook;
+
+  /// No description provided for @srcInstagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Instagram'**
+  String get srcInstagram;
+
+  /// No description provided for @srcReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'Referral'**
+  String get srcReferral;
+
+  /// No description provided for @srcWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get srcWebsite;
+
+  /// No description provided for @srcPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone call'**
+  String get srcPhone;
+
+  /// No description provided for @srcWalkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk-in'**
+  String get srcWalkIn;
+
+  /// No description provided for @srcManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get srcManual;
+
+  /// No description provided for @reqAgePreset.
+  ///
+  /// In en, this message translates to:
+  /// **'{min}–{max} yrs'**
+  String reqAgePreset(int min, int max);
+
+  /// No description provided for @reqAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Any'**
+  String get reqAny;
 }
 
 class _AppLocalizationsDelegate

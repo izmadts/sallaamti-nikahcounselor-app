@@ -37,4 +37,17 @@ class SecureStore {
 
   static Future<void> saveLocale(String code) => _storage.write(key: _localeKey, value: code);
   static Future<String?> readLocale() => _storage.read(key: _localeKey);
+
+  // First-visit hand-pointer tours (FirstVisitCoach): one flag per screen.
+  // Kept across logout on purpose — it's about this phone's user having
+  // seen the tour, not about the account.
+  static const _tourPrefix = 'tour_seen_';
+  static const tourKeys = ['today', 'clients', 'client_page'];
+  static Future<bool> hasSeenTour(String key) async => (await _storage.read(key: '$_tourPrefix$key')) == '1';
+  static Future<void> markTourSeen(String key) => _storage.write(key: '$_tourPrefix$key', value: '1');
+  static Future<void> resetTours() async {
+    for (final key in tourKeys) {
+      await _storage.delete(key: '$_tourPrefix$key');
+    }
+  }
 }

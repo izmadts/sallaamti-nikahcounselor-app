@@ -8,9 +8,11 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/brand_top_bar.dart';
 import '../../../shared/widgets/match_score_badge.dart';
+import '../../../shared/widgets/step_help.dart';
 import '../../auth/state/auth_controller.dart';
 import '../../clients/presentation/client_list_screen.dart';
 import '../../clients/state/client_detail_provider.dart';
+import '../../guide/domain/step_help_content.dart';
 import '../data/browse_repository.dart';
 
 final browseRepositoryProvider = Provider((ref) => BrowseRepository(ref.watch(apiClientProvider)));
@@ -126,6 +128,22 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
       appBar: isPickMode ? AppBar(title: Text(l10n.browseTitle)) : const BrandTopBar(),
       body: Column(
         children: [
+          const StepHelpStrip(step: HelpStep.browse),
+          // Interests moved under "Matches" (4-tab bar, 28 Nov 2026) —
+          // one big tap away from the matches list itself.
+          if (!isPickMode)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+              child: SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: OutlinedButton.icon(
+                  icon: const Icon(Icons.favorite_rounded),
+                  label: Text(l10n.browseOpenInterests, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  onPressed: () => context.go('/interests'),
+                ),
+              ),
+            ),
           // The server-side browse filter (Api\V1\Matchmaker\
           // NikahBrowseController::index()) always accepted sect,
           // marital_status, min_age and max_age too — this screen just

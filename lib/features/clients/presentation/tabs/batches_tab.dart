@@ -59,7 +59,12 @@ class BatchesTab extends ConsumerWidget {
         backgroundColor: MatchmakerTheme.plum,
       ),
       body: batches.isEmpty
-          ? Center(child: Text(l10n.batchesTitle, style: TextStyle(color: Colors.grey.shade600)))
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Text(l10n.proposalsEmpty, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey.shade700, fontSize: 15)),
+              ),
+            )
           : Column(
               children: [
                 if (finalMatch != null) _FinalMatchCard(candidate: finalMatch['candidate'] as Map?),
@@ -86,7 +91,7 @@ class BatchesTab extends ConsumerWidget {
                       children: [
                         Row(
                           children: [
-                            Text('Batch #${batch['batch_number']}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                            Text(l10n.batchNumber(batch['batch_number'].toString()), style: const TextStyle(fontWeight: FontWeight.w700)),
                             const Spacer(),
                             StatusChip(
                               label: isDraft
@@ -101,8 +106,8 @@ class BatchesTab extends ConsumerWidget {
                           ListTile(
                             dense: true,
                             contentPadding: EdgeInsets.zero,
-                            title: Text(p['candidate'] != null ? '${p['candidate']['age']} yrs, ${p['candidate']['city'] ?? '—'}' : '—'),
-                            subtitle: Text((p['response'] as String?) ?? (p['status'] as String? ?? '—')),
+                            title: Text(p['candidate'] != null ? l10n.candidateAgeCity(p['candidate']['age'].toString(), (p['candidate']['city'] as String?) ?? '—') : '—'),
+                            subtitle: Text(proposalStatusLabel(l10n, (p['response'] as String?) ?? (p['status'] as String?))),
                           ),
                         if (isDraft) ...[
                           const SizedBox(height: 4),
@@ -162,7 +167,7 @@ class _FinalMatchCard extends StatelessWidget {
                 Text(l10n.batchFinalMatchTitle, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 15)),
                 const SizedBox(height: 2),
                 Text(
-                  candidate != null ? '${candidate!['age']} yrs, ${candidate!['city'] ?? '—'}' : '—',
+                  candidate != null ? l10n.candidateAgeCity(candidate!['age'].toString(), (candidate!['city'] as String?) ?? '—') : '—',
                   style: const TextStyle(color: Colors.white, fontSize: 13),
                 ),
               ],
@@ -173,3 +178,12 @@ class _FinalMatchCard extends StatelessWidget {
     );
   }
 }
+
+String proposalStatusLabel(AppLocalizations l10n, String? value) => switch (value) {
+      'interested' => l10n.proposalInterested,
+      'not_interested' => l10n.proposalNotInterested,
+      'sent' => l10n.proposalAwaiting,
+      'draft' || 'pending' => l10n.proposalNotSent,
+      null => '—',
+      _ => value,
+    };

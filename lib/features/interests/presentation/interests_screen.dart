@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
-import '../../../shared/widgets/brand_top_bar.dart';
+import '../../../shared/widgets/step_help.dart';
 import '../../auth/state/auth_controller.dart';
+import '../../guide/domain/step_help_content.dart';
 import '../data/interest_repository.dart';
 
 final interestRepositoryProvider = Provider((ref) => InterestRepository(ref.watch(apiClientProvider)));
@@ -34,7 +36,11 @@ class InterestsScreen extends ConsumerWidget {
     final async = ref.watch(interestsProvider);
 
     return Scaffold(
-      appBar: const BrandTopBar(),
+      appBar: AppBar(
+        title: Text(AppLocalizations.of(context)!.navInterests),
+        leading: BackButton(onPressed: () => context.go('/browse')),
+        actions: const [StepHelpButton(step: HelpStep.interests)],
+      ),
       body: AsyncValueView(
         loading: async.isLoading,
         error: async.error,

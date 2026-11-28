@@ -8,8 +8,11 @@ import '../../../../core/data/enum_repository.dart';
 import '../../../../core/theme/matchmaker_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/widgets/async_value_view.dart';
+import '../../../../shared/widgets/first_visit_coach.dart';
 import '../../../../shared/widgets/set_login_password_flow.dart';
 import '../../../../shared/widgets/picker_field.dart';
+import '../../../../shared/widgets/journey_road.dart';
+import '../../../../shared/widgets/verification_status.dart';
 import '../../state/client_detail_provider.dart';
 import '../client_list_screen.dart';
 
@@ -92,9 +95,9 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
     final l10n = AppLocalizations.of(context)!;
     final enumsAsync = ref.watch(enumsProvider);
     final isConverted = widget.client['is_converted'] as bool? ?? false;
-    final profilePaymentStatus = widget.client['profile_payment_status'] as String?;
-    final profilePaymentAmount = widget.client['profile_payment_amount'];
-    final profilePaymentRejectionReason = widget.client['profile_payment_rejection_reason'] as String?;
+    final verification = VerificationState.of(widget.client);
+    final requirement = widget.client['requirement'] as Map?;
+    final requirementCount = (requirement?['items'] as List?)?.length ?? 0;
     final packageId = widget.client['nikah_package_id'];
     final packageName = widget.client['package_name'] as String?;
     final packagePaymentStatus = widget.client['package_payment_status'] as String?;
@@ -106,7 +109,10 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
       loading: enumsAsync.isLoading,
       error: enumsAsync.error,
       data: enumsAsync.value,
-      builder: (enums) => SingleChildScrollView(
+      builder: (enums) => CoachTrigger(
+        tourKey: 'client_page',
+        texts: (l10n) => [l10n.coachRoad, l10n.coachBanner],
+        builder: (context, keys) => SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
@@ -114,53 +120,43 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               InlineErrorBanner(message: _error),
-              if (!isConverted)
+              // Owner (28 Nov 2026): the coloured state card leads the page —
+              // register, wait for customer service to verify, then work.
+              KeyedSubtree(key: keys[0], child: JourneyRoad(client: widget.client)),
+              KeyedSubtree(key: keys[1], child: VerificationBanner(leadId: widget.leadId, client: widget.client)),
+              if (isConverted)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 16),
                   child: OutlinedButton.icon(
-                    icon: const Icon(Icons.person_add_alt),
-                    label: Text(l10n.convertToProfile),
+                    icon: const Icon(Icons.edit_note_rounded),
+                    label: Text(l10n.viewProfile),
                     onPressed: () => context.push('/clients/${widget.leadId}/profile'),
                   ),
-                )
-              else
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(color: Colors.green.shade50, borderRadius: BorderRadius.circular(12)),
-                    child: Row(
-                      children: [
-                        const Icon(Icons.check_circle, color: Colors.green),
-                        const SizedBox(width: 8),
-                        Expanded(child: Text(l10n.profileAlreadyLinked)),
-                        TextButton(onPressed: () => context.push('/clients/${widget.leadId}/profile'), child: Text(l10n.viewProfile)),
-                      ],
-                    ),
-                  ),
                 ),
-              if (isConverted)
-                _VerificationPaymentStatusCard(
+              _RequirementsCard(leadId: widget.leadId, filledCount: requirementCount),
+              const SizedBox(height: 16),
+              // Packages are the counselor's whole job now — offered once
+              // customer service has verified the client.
+              if (verification.canWork)
+                _PackageStatusCard(
                   leadId: widget.leadId,
-                  paymentStatus: profilePaymentStatus,
-                  amount: profilePaymentAmount,
-                  rejectionReason: profilePaymentRejectionReason,
+                  packageId: packageId,
+                  packageName: packageName,
+                  paymentStatus: packagePaymentStatus,
+                  rejectionReason: packageRejectionReason,
                 ),
-              if (isConverted) const SizedBox(height: 16),
               // Answers "is this client even reachable in the member app,
               // or am I only ever going to reach them on WhatsApp?" — only
-              // meaningful once an account exists at all (isConverted);
-              // before that there's nothing to check.
+              // meaningful once an account exists at all.
               if (memberHasAccount) _AppActivityCard(lastSeenAt: memberAppLastSeenAt),
               if (memberHasAccount) const SizedBox(height: 16),
-              _PackageStatusCard(
-                leadId: widget.leadId,
-                packageId: packageId,
-                packageName: packageName,
-                paymentStatus: packagePaymentStatus,
-                rejectionReason: packageRejectionReason,
-              ),
-              const SizedBox(height: 16),
+              Card(
+                margin: EdgeInsets.zero,
+                child: ExpansionTile(
+                  leading: const Icon(Icons.badge_rounded),
+                  title: Text(l10n.clientDetailsSection, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  children: [
               TextFormField(
                 controller: _nameController,
                 decoration: InputDecoration(labelText: l10n.clientNameLabel),
@@ -174,7 +170,7 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
               PickerField(
                 label: l10n.clientGenderLabel,
                 value: _gender,
-                options: const {'male': 'Male', 'female': 'Female'},
+                options: {'male': l10n.genderMale, 'female': l10n.genderFemale},
                 onChanged: (v) => setState(() => _gender = v),
               ),
               const SizedBox(height: 12),
@@ -194,6 +190,9 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
                     ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
                     : Text(l10n.clientSave),
               ),
+                  ],
+                ),
+              ),
               if (isConverted) ...[
                 const Divider(height: 40),
                 Text(l10n.loginPasswordTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -209,6 +208,7 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
             ],
           ),
         ),
+      ),
       ),
     );
   }
@@ -235,16 +235,17 @@ class _PackageStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final (icon, color, title, subtitle) = switch ((packageId, paymentStatus)) {
       (final id, _) when id != null => (
           Icons.workspace_premium,
           Colors.green,
-          packageName ?? 'Matchmaking package active',
-          'Active package',
+          packageName ?? l10n.pkgActive,
+          l10n.pkgActive,
         ),
-      (_, 'submitted') => (Icons.hourglass_top, Colors.amber, 'Package payment under review', 'Admin will confirm shortly'),
-      (_, 'rejected') => (Icons.error_outline, Colors.red, 'Package payment rejected', rejectionReason ?? 'Submit a new payment'),
-      _ => (Icons.add_shopping_cart, Colors.grey, 'No matchmaking package yet', 'Select a package for this client'),
+      (_, 'submitted') => (Icons.hourglass_top, Colors.amber, l10n.pkgUnderReview, l10n.pkgUnderReviewSub),
+      (_, 'rejected') => (Icons.error_outline, Colors.red, l10n.pkgRejected, rejectionReason ?? l10n.pkgRejectedSub),
+      _ => (Icons.add_shopping_cart, MatchmakerTheme.plum, l10n.pkgNone, l10n.pkgNoneSub),
     };
 
     return Padding(
@@ -266,9 +267,9 @@ class _PackageStatusCard extends StatelessWidget {
               ),
             ),
             if (packageId == null && paymentStatus != 'submitted')
-              TextButton(
+              ElevatedButton(
                 onPressed: () => context.push('/clients/$leadId/package-payment'),
-                child: Text(paymentStatus == 'rejected' ? 'Retry' : 'Select'),
+                child: Text(paymentStatus == 'rejected' ? l10n.pkgRetry : l10n.pkgSelect),
               ),
           ],
         ),
@@ -289,9 +290,10 @@ class _AppActivityCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final lastSeen = lastSeenAt != null ? DateTime.tryParse(lastSeenAt!) : null;
 
+    final l10n = AppLocalizations.of(context)!;
     final (icon, color, title, subtitle) = lastSeen == null
-        ? (Icons.phonelink_erase, Colors.grey, 'Not using the Member App', 'Not seen in the app — use WhatsApp/phone for now')
-        : (Icons.phone_iphone, Colors.green, 'Active in Member App', 'Last seen ${_timeAgo(lastSeen)}');
+        ? (Icons.phonelink_erase, Colors.grey, l10n.appInactiveTitle, l10n.appInactiveSub)
+        : (Icons.phone_iphone, Colors.green, l10n.appActiveTitle, l10n.appActiveSub(_timeAgo(l10n, lastSeen)));
 
     return Container(
       padding: const EdgeInsets.all(12),
@@ -314,65 +316,40 @@ class _AppActivityCard extends StatelessWidget {
     );
   }
 
-  String _timeAgo(DateTime dateTime) {
+  String _timeAgo(AppLocalizations l10n, DateTime dateTime) {
     final diff = DateTime.now().difference(dateTime.toLocal());
-    if (diff.inMinutes < 60) return '${diff.inMinutes} min ago';
-    if (diff.inHours < 24) return '${diff.inHours} hr ago';
-    if (diff.inDays < 7) return '${diff.inDays} days ago';
+    if (diff.inMinutes < 60) return l10n.agoMinutes(diff.inMinutes);
+    if (diff.inHours < 24) return l10n.agoHours(diff.inHours);
+    if (diff.inDays < 7) return l10n.agoDays(diff.inDays);
     return DateFormat('d MMM yyyy').format(dateTime.toLocal());
   }
 }
 
-// The one-time verification fee — distinct from the matchmaking package
-// above. Many clients only agree to pay once a contact request is about to
-// be shared, not at registration (see the walk-in wizard's own "Skip for
-// now" on its payment step) — this is the only way back to submit it once
-// they're ready, since the wizard's payment step isn't otherwise reachable
-// again after the initial registration.
-class _VerificationPaymentStatusCard extends StatelessWidget {
+// "Rishte ki pasand" — opens the requirements screen. Shows at a glance
+// whether anything has been captured yet (it drives the Shortlist filters).
+class _RequirementsCard extends StatelessWidget {
   final int leadId;
-  final String? paymentStatus;
-  final dynamic amount;
-  final String? rejectionReason;
-
-  const _VerificationPaymentStatusCard({
-    required this.leadId,
-    required this.paymentStatus,
-    required this.amount,
-    required this.rejectionReason,
-  });
+  final int filledCount;
+  const _RequirementsCard({required this.leadId, required this.filledCount});
 
   @override
   Widget build(BuildContext context) {
-    final (icon, color, title, subtitle) = switch (paymentStatus) {
-      'confirmed' => (Icons.verified, Colors.green, 'Verification fee paid', 'Confirmed'),
-      'submitted' => (Icons.hourglass_top, Colors.amber, 'Verification payment under review', 'Admin will confirm shortly'),
-      'rejected' => (Icons.error_outline, Colors.red, 'Verification payment rejected', rejectionReason ?? 'Submit a new payment'),
-      _ => (Icons.payments_outlined, Colors.grey, 'Verification fee not submitted', amount != null ? 'Rs. $amount — can be submitted anytime' : 'Can be submitted anytime'),
-    };
+    final l10n = AppLocalizations.of(context)!;
+    final done = filledCount > 0;
+    final color = done ? Colors.green.shade700 : Colors.orange.shade800;
 
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
-      child: Row(
-        children: [
-          Icon(icon, color: color),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: TextStyle(fontWeight: FontWeight.w700, color: color.withValues(alpha: 0.9))),
-                Text(subtitle, style: TextStyle(fontSize: 11, color: Colors.grey.shade600)),
-              ],
-            ),
-          ),
-          if (paymentStatus != 'confirmed' && paymentStatus != 'submitted')
-            TextButton(
-              onPressed: () => context.push('/clients/$leadId/verification-payment'),
-              child: Text(paymentStatus == 'rejected' ? 'Retry' : 'Submit'),
-            ),
-        ],
+    return Card(
+      margin: EdgeInsets.zero,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        leading: CircleAvatar(
+          backgroundColor: color.withValues(alpha: 0.15),
+          child: Icon(done ? Icons.checklist_rounded : Icons.edit_note_rounded, color: color),
+        ),
+        title: Text(l10n.requirementsScreenTitle, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+        subtitle: Text(done ? l10n.reqFilledCount(filledCount) : l10n.reqNotFilled),
+        trailing: const Icon(Icons.chevron_right_rounded),
+        onTap: () => context.push('/clients/$leadId/requirements'),
       ),
     );
   }

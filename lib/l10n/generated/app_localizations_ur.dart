@@ -611,7 +611,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get performanceCommissionByLevelSubtitle =>
-      'تصدیق شدہ پروفائل کی کمیشن شرح — ایڈمن مقرر کرتا ہے، سطح بڑھنے پر خودکار اپ ڈیٹ ہوتی ہے۔';
+      'پیکج کی کمیشن شرح — ایڈمن مقرر کرتا ہے، لیول بڑھنے پر خود بڑھ جاتی ہے۔';
 
   @override
   String get performanceCurrentLevelTag => 'آپ کی سطح';
@@ -799,4 +799,498 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get trainingQuizRetake => 'دوبارہ دیں';
+
+  @override
+  String repMessageGeneral(String counselor) {
+    return 'السلام علیکم، میں نکاح کاؤنسلر $counselor ہوں۔ مجھے کچھ مدد چاہیے۔';
+  }
+
+  @override
+  String repMessageVerify(String counselor, String client, String profileId) {
+    return 'السلام علیکم، میں نکاح کاؤنسلر $counselor ہوں۔ میرے کلائنٹ $client (پروفائل نمبر $profileId) کی تصدیق اور ادائیگی کروا دیں۔';
+  }
+
+  @override
+  String get whatsappOpenFailed => 'واٹس ایپ نہیں کھل سکا۔';
+
+  @override
+  String get vsNotRegistered => 'رجسٹر نہیں ہوا';
+
+  @override
+  String get vsPending => 'تصدیق باقی';
+
+  @override
+  String get vsRejected => 'تصدیق رد ہو گئی';
+
+  @override
+  String get vsVerified => 'تصدیق شدہ — کام شروع کریں';
+
+  @override
+  String get vsNotRegisteredExplain =>
+      'یہ کلائنٹ ابھی رجسٹر نہیں ہوا۔ پہلے رجسٹر کریں — پھر کسٹمر سروس تصدیق کرے گی۔';
+
+  @override
+  String get vsRegisterButton => 'رجسٹر کریں';
+
+  @override
+  String get vsPendingExplain =>
+      'کسٹمر سروس نے ابھی اس کلائنٹ کی تصدیق نہیں کی۔ ابھی رشتے نہ بھیجیں — کسٹمر سروس سے تصدیق اور ادائیگی کروائیں۔';
+
+  @override
+  String get vsTellRepresentative => 'نمائندے کو بتائیں';
+
+  @override
+  String get vsRejectedExplain =>
+      'کسٹمر سروس نے تصدیق رد کر دی ہے۔ وجہ جاننے اور ٹھیک کرنے کے لیے ان سے بات کریں۔';
+
+  @override
+  String get vsVerifiedExplain =>
+      'تصدیق اور ادائیگی مکمل۔ پسند پوچھیں، پیکج بتائیں اور رشتے ڈھونڈیں۔';
+
+  @override
+  String get vsLockedTitle => 'تصدیق تک بند ہے';
+
+  @override
+  String get vsLockedExplain =>
+      'رشتے صرف تب چنے اور بھیجے جا سکتے ہیں جب کسٹمر سروس اس کلائنٹ کی تصدیق کر دے۔';
+
+  @override
+  String get helpWhatToDo => 'یہاں کیا کرنا ہے';
+
+  @override
+  String get helpBeCareful => 'احتیاط';
+
+  @override
+  String get helpGotIt => 'سمجھ گیا';
+
+  @override
+  String get helpStripLabel => 'یہاں کیا کرنا ہے؟ دیکھنے کے لیے دبائیں';
+
+  @override
+  String get clientTabProposals => 'تجاویز';
+
+  @override
+  String get clientTabMessages => 'پیغامات';
+
+  @override
+  String get requirementsScreenTitle => 'رشتے کی پسند';
+
+  @override
+  String get reqMinAge => 'کم سے کم عمر';
+
+  @override
+  String get reqMaxAge => 'زیادہ سے زیادہ عمر';
+
+  @override
+  String get reqCity => 'پسندیدہ شہر';
+
+  @override
+  String get reqSect => 'پسندیدہ مسلک';
+
+  @override
+  String get reqEducation => 'پسندیدہ تعلیم';
+
+  @override
+  String get reqMaritalStatus => 'پسندیدہ ازدواجی حیثیت';
+
+  @override
+  String get reqIncome => 'پسندیدہ آمدنی / کاروبار';
+
+  @override
+  String get reqOther => 'دیگر پسند';
+
+  @override
+  String reqFilledCount(int count) {
+    return '$count پسند محفوظ ہیں';
+  }
+
+  @override
+  String get reqNotFilled => 'ابھی نہیں بھری — کلائنٹ سے پوچھ کر بھریں';
+
+  @override
+  String get maritalNeverMarried => 'غیر شادی شدہ';
+
+  @override
+  String get maritalDivorced => 'طلاق یافتہ';
+
+  @override
+  String get maritalWidowed => 'بیوہ / رنڈوا';
+
+  @override
+  String get maritalSeparated => 'علیحدہ';
+
+  @override
+  String get maritalMarried => 'شادی شدہ';
+
+  @override
+  String get clientDetailsSection => 'کلائنٹ کی معلومات (نام، فون، حیثیت)';
+
+  @override
+  String get genderMale => 'مرد';
+
+  @override
+  String get genderFemale => 'عورت';
+
+  @override
+  String get pkgActive => 'پیکج فعال ہے';
+
+  @override
+  String get pkgUnderReview => 'پیکج کی ادائیگی زیرِ جائزہ';
+
+  @override
+  String get pkgUnderReviewSub => 'ایڈمن جلد تصدیق کرے گا';
+
+  @override
+  String get pkgRejected => 'پیکج کی ادائیگی رد ہو گئی';
+
+  @override
+  String get pkgRejectedSub => 'نئی ادائیگی جمع کروائیں';
+
+  @override
+  String get pkgNone => 'ابھی کوئی پیکج نہیں';
+
+  @override
+  String get pkgNoneSub => 'کلائنٹ کو پیکج بتائیں اور ایک منتخب کریں';
+
+  @override
+  String get pkgRetry => 'دوبارہ';
+
+  @override
+  String get pkgSelect => 'پیکج منتخب کریں';
+
+  @override
+  String get appInactiveTitle => 'ممبر ایپ استعمال نہیں کر رہے';
+
+  @override
+  String get appInactiveSub => 'فی الحال واٹس ایپ یا فون پر بات کریں';
+
+  @override
+  String get appActiveTitle => 'ممبر ایپ میں فعال';
+
+  @override
+  String appActiveSub(String time) {
+    return 'آخری بار $time';
+  }
+
+  @override
+  String agoMinutes(int count) {
+    return '$count منٹ پہلے';
+  }
+
+  @override
+  String agoHours(int count) {
+    return '$count گھنٹے پہلے';
+  }
+
+  @override
+  String agoDays(int count) {
+    return '$count دن پہلے';
+  }
+
+  @override
+  String get shareCandidateTitle => 'رشتے کی تفصیل';
+
+  @override
+  String get shareAge => 'عمر';
+
+  @override
+  String get shareCity => 'شہر';
+
+  @override
+  String get shareMaritalStatus => 'ازدواجی حیثیت';
+
+  @override
+  String get shareHeight => 'قد';
+
+  @override
+  String get shareSect => 'مسلک';
+
+  @override
+  String get shareEducation => 'تعلیم';
+
+  @override
+  String get shareProfession => 'پیشہ';
+
+  @override
+  String get shareFooter => 'سلامتی نکاح کاؤنسلر کے ذریعے بھیجا گیا';
+
+  @override
+  String candidateAgeCity(String age, String city) {
+    return '$age سال، $city';
+  }
+
+  @override
+  String batchNumber(String number) {
+    return 'گروپ نمبر $number';
+  }
+
+  @override
+  String get proposalsEmpty =>
+      'ابھی کوئی تجویز نہیں۔ شارٹ لسٹ میں کلائنٹ کی پسند کے رشتے پر \"حتمی قرار دیں\" دبائیں — وہ یہاں آ جائے گا۔';
+
+  @override
+  String get proposalInterested => 'کلائنٹ کو پسند ہے';
+
+  @override
+  String get proposalNotInterested => 'کلائنٹ کو پسند نہیں';
+
+  @override
+  String get proposalAwaiting => 'جواب کا انتظار';
+
+  @override
+  String get proposalNotSent => 'ابھی نہیں بھیجا';
+
+  @override
+  String get walkInNeedChildren => 'بتائیں کہ کلائنٹ کے بچے ہیں یا نہیں۔';
+
+  @override
+  String get walkInNeedLivingSituation =>
+      'بتائیں کہ کلائنٹ اس وقت کس کے ساتھ رہتا ہے۔';
+
+  @override
+  String get walkInRegisteredTitle => 'رجسٹریشن مکمل';
+
+  @override
+  String get walkInPendingExplain =>
+      'اب کسٹمر سروس کلائنٹ کو فون کر کے تصدیق کرے گی اور تصدیقی فیس لے گی۔ تب تک رشتے نہ بھیجیں۔ کسٹمر سروس کو بتانے کے لیے نیچے بٹن دبائیں۔';
+
+  @override
+  String get walkInFillPreferences => 'ابھی رشتے کی پسند بھریں';
+
+  @override
+  String get walkInBackToClient => 'کلائنٹ کے صفحے پر واپس';
+
+  @override
+  String get walkInCnicNote =>
+      'شناختی کارڈ اور تصویر یہاں نہیں لی جاتی — کسٹمر سروس تصدیق کے لیے فون کرتے وقت خود لیتی ہے۔';
+
+  @override
+  String profileNumber(String id) {
+    return 'پروفائل نمبر $id';
+  }
+
+  @override
+  String get leadStatusNew => 'نیا';
+
+  @override
+  String get leadStatusContacted => 'رابطہ ہو گیا';
+
+  @override
+  String get leadStatusInterested => 'دلچسپی ہے';
+
+  @override
+  String get leadStatusRegistered => 'رجسٹرڈ';
+
+  @override
+  String get leadStatusNotInterested => 'دلچسپی نہیں';
+
+  @override
+  String get leadStatusClosed => 'بند';
+
+  @override
+  String get perfPackagesSold => 'بکے ہوئے پیکج';
+
+  @override
+  String get perfVerifiedClients => 'تصدیق شدہ کلائنٹ';
+
+  @override
+  String get perfIntroduced => 'متعارف کروائے گئے کلائنٹ';
+
+  @override
+  String get perfProposals => 'بھیجی گئی تجاویز';
+
+  @override
+  String get perfMutualInterests => 'دونوں طرف دلچسپی';
+
+  @override
+  String get perfReferrals => 'ریفرل';
+
+  @override
+  String get perfPackageConversion => 'پیکج کی شرح';
+
+  @override
+  String get perfScoreExplain =>
+      'آپ کا کوالٹی سکور یہ ہے کہ آپ کے تصدیق شدہ کلائنٹس میں سے کتنوں نے پیکج لیا۔';
+
+  @override
+  String get navToday => 'آج کا کام';
+
+  @override
+  String get navMatches => 'رشتے';
+
+  @override
+  String get navHelpMore => 'مدد اور مزید';
+
+  @override
+  String todayGreeting(String name) {
+    return 'السلام علیکم، $name';
+  }
+
+  @override
+  String todayTaskCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آج آپ کے $count کام ہیں',
+      one: 'آج آپ کا 1 کام ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayNoTasks => 'ابھی کوئی کام نہیں';
+
+  @override
+  String get todayAllDone => 'سب کام ہو گئے! نیا کلائنٹ ملے تو یہاں شامل کریں۔';
+
+  @override
+  String get todayMyReport => 'میری رپورٹ';
+
+  @override
+  String get taskCall => 'فون کریں';
+
+  @override
+  String get taskCallSub => 'آج فون کر کے حیثیت بدلیں';
+
+  @override
+  String get taskRegisterSub => 'ابھی رجسٹر نہیں ہوا';
+
+  @override
+  String get taskVerifySub => 'کسٹمر سروس کی تصدیق کا انتظار';
+
+  @override
+  String get taskRequirements => 'پسند پوچھیں';
+
+  @override
+  String get taskRequirementsSub => 'پوچھیں کیسا رشتہ چاہیے';
+
+  @override
+  String get taskPackageSub => 'تصدیق ہو گئی — پیکج بتائیں';
+
+  @override
+  String get taskShortlist => 'رشتے ڈھونڈیں';
+
+  @override
+  String get taskShortlistSub => 'اس کلائنٹ کے لیے رشتے چنیں';
+
+  @override
+  String get taskSend => 'رشتے بھیجیں';
+
+  @override
+  String get taskSendSub => 'رشتے چن لیے — کلائنٹ کو بھیجیں';
+
+  @override
+  String get taskOpen => 'کھولیں';
+
+  @override
+  String get taskOpenSub => 'کلائنٹ کا صفحہ کھولیں';
+
+  @override
+  String get browseOpenInterests => 'آپ کے کلائنٹس میں دلچسپی رکھنے والے';
+
+  @override
+  String get moreContactRepresentative => 'کسٹمر سروس (واٹس ایپ)';
+
+  @override
+  String get moreContactRepresentativeSub =>
+      'تصدیق، ادائیگی یا کسی بھی مدد کے لیے';
+
+  @override
+  String get coachHelpStrip =>
+      'کسی بھی سکرین پر سمجھ نہ آئے تو یہ پٹی دبائیں — یہ بتاتی ہے کہ وہاں کیا کرنا ہے۔';
+
+  @override
+  String get coachTaskButton =>
+      'یہ آپ کا آج کا کام ہے۔ ہر کارڈ پر بس بڑا بٹن دبائیں۔';
+
+  @override
+  String get coachClientsColours =>
+      'ہر کلائنٹ کا رنگ بتاتا ہے کیا کرنا ہے: سبز = کام شروع کریں، نارنجی = تصدیق کا انتظار۔';
+
+  @override
+  String get coachAddClient =>
+      'نیا کلائنٹ ملا؟ اسے شامل کرنے کے لیے یہاں دبائیں۔';
+
+  @override
+  String get coachRoad =>
+      'یہ کلائنٹ کا سفر ہے۔ سبز نشان ہو چکے؛ چمکتا دائرہ وہ قدم ہے جو ابھی کرنا ہے۔';
+
+  @override
+  String get coachBanner =>
+      'یہ رنگین خانہ بتاتا ہے کہ اب کیا کرنا ہے۔ اس کا بٹن دبائیں۔';
+
+  @override
+  String get coachNext => 'آگے';
+
+  @override
+  String get coachDone => 'سمجھ گیا';
+
+  @override
+  String get moreReplayTours => 'ہاتھ والی رہنمائی دوبارہ دکھائیں';
+
+  @override
+  String get moreReplayToursDone =>
+      'ہو گیا — رہنمائی ہر سکرین پر دوبارہ نظر آئے گی۔';
+
+  @override
+  String get roadTitle => 'رشتے کا سفر';
+
+  @override
+  String get roadAdded => 'شامل';
+
+  @override
+  String get roadRegistered => 'رجسٹر';
+
+  @override
+  String get roadVerified => 'تصدیق';
+
+  @override
+  String get roadPreferences => 'پسند';
+
+  @override
+  String get roadPackage => 'پیکج';
+
+  @override
+  String get roadSent => 'رشتے بھیجے';
+
+  @override
+  String get createNameRequired => 'کلائنٹ کا نام لکھیں';
+
+  @override
+  String get createWhereFrom => 'یہ کلائنٹ کہاں سے آیا؟';
+
+  @override
+  String get createMoreDetails => 'مزید معلومات (اختیاری)';
+
+  @override
+  String get srcWhatsapp => 'واٹس ایپ';
+
+  @override
+  String get srcFacebook => 'فیس بک';
+
+  @override
+  String get srcInstagram => 'انسٹاگرام';
+
+  @override
+  String get srcReferral => 'کسی کے ذریعے';
+
+  @override
+  String get srcWebsite => 'ویب سائٹ';
+
+  @override
+  String get srcPhone => 'فون کال';
+
+  @override
+  String get srcWalkIn => 'خود آیا';
+
+  @override
+  String get srcManual => 'دیگر';
+
+  @override
+  String reqAgePreset(int min, int max) {
+    return '$min تا $max سال';
+  }
+
+  @override
+  String get reqAny => 'کوئی بھی';
 }

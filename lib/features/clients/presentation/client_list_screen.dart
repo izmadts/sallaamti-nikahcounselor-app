@@ -7,7 +7,11 @@ import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/brand_top_bar.dart';
+import '../../../shared/widgets/first_visit_coach.dart';
 import '../../../shared/widgets/status_chip.dart';
+import '../../../shared/widgets/step_help.dart';
+import '../../../shared/widgets/verification_status.dart';
+import '../../guide/domain/step_help_content.dart';
 import '../../auth/state/auth_controller.dart';
 import '../data/client_repository.dart';
 
@@ -151,15 +155,20 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
     final async = ref.watch(clientListProvider);
     final filter = ref.watch(clientListFilterProvider);
 
-    return Scaffold(
+    return CoachTrigger(
+      tourKey: 'clients',
+      texts: (l10n) => [l10n.coachClientsColours, l10n.coachAddClient],
+      builder: (context, keys) => Scaffold(
       appBar: const BrandTopBar(),
       floatingActionButton: FloatingActionButton.extended(
+        key: keys[1],
         onPressed: () => context.push('/clients/new'),
         icon: const Icon(Icons.add),
         label: Text(l10n.clientsAddNew),
       ),
       body: Column(
         children: [
+          KeyedSubtree(key: keys[0], child: const StepHelpStrip(step: HelpStep.clients)),
           Padding(
             padding: const EdgeInsets.all(12),
             child: TextField(
@@ -180,7 +189,7 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
               children: [
                 _StatusFilterChip(label: l10n.clientsAll, value: '', selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
                 for (final s in ['new', 'contacted', 'interested', 'registered', 'not_interested', 'closed'])
-                  _StatusFilterChip(label: s, value: s, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
+                  _StatusFilterChip(label: StatusChip.leadStatusLabel(l10n, s), value: s, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
               ],
             ),
           ),
@@ -219,10 +228,20 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
                         child: ListTile(
                           leading: GenderBadge(gender: c['gender'] as String?),
                           title: Text(c['name'] as String, style: const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Text([
-                            (c['phone'] as String?) ?? (c['email'] as String?) ?? '—',
-                            if (profileId != null) 'Profile #$profileId',
-                          ].join(' · ')),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text([
+                                (c['phone'] as String?) ?? (c['email'] as String?) ?? '—',
+                                if (profileId != null) l10n.profileNumber(profileId.toString()),
+                              ].join(' · ')),
+                              const SizedBox(height: 4),
+                              // Owner (28 Nov 2026): a strong colour marker
+                              // so a pending client is never worked by mistake.
+                              VerificationChip(state: VerificationState.of(c)),
+                            ],
+                          ),
                           trailing: Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -234,7 +253,7 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
                                 ),
                                 const SizedBox(width: 6),
                               ],
-                              StatusChip.forLeadStatus(c['status'] as String),
+                              StatusChip.forLeadStatus(c['status'] as String, l10n),
                             ],
                           ),
                           onTap: () => context.push('/clients/${c['id']}'),
@@ -248,6 +267,7 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
           ),
         ],
       ),
+    ),
     );
   }
 }

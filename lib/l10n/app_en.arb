@@ -1,12 +1,10 @@
 {
   "@@locale": "en",
-
   "appName": "Sallaamti Nikah Counselor",
   "chooseLanguage": "Choose your language",
   "english": "English",
   "urdu": "اردو",
   "continueLabel": "Continue",
-
   "loginTitle": "Nikah Counselor Login",
   "loginSubtitle": "Sign in with the credentials you were given when you were certified.",
   "emailOrPhone": "Email or Phone",
@@ -19,14 +17,17 @@
   "pendingApprovalTitle": "Application Under Review",
   "pendingApprovalMessage": "Your application is still being reviewed by our team. You'll get full access to the app as soon as you're certified.",
   "pendingApprovalContactWhatsapp": "Contact Support on WhatsApp",
-
   "forgotPassword": "Forgot your password?",
   "forgotPasswordTitle": "Reset Password",
   "forgotPasswordIntro": "Enter the email address on your counselor account and we'll send you a 6-digit reset code.",
   "sendResetCode": "Send Reset Code",
   "resetCodeSentTo": "We've sent a 6-digit code to {email}, if that address is registered. It expires in 10 minutes.",
   "@resetCodeSentTo": {
-    "placeholders": { "email": { "type": "String" } }
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   },
   "resetCode": "Reset Code",
   "newPassword": "New Password",
@@ -39,7 +40,6 @@
   "fieldRequired": "This field is required",
   "backToLogin": "Back to log in",
   "useADifferentEmail": "Use a different email",
-
   "applyTitle": "Become a Nikah Counselor",
   "applySubtitle": "Fill this out and our team will review your application. Once approved and certified, you'll be able to log in and start working.",
   "applyWhatsappLabel": "WhatsApp Number (if different)",
@@ -68,7 +68,6 @@
   "applyInvalidNumber": "Enter a valid number.",
   "applySubmit": "Submit Application",
   "applySubmitted": "Thank you! Your application has been received — our team will review it and be in touch soon.",
-
   "dashboardTitle": "Dashboard",
   "statNewLeads": "New Leads",
   "statFollowUpsDue": "Follow-ups Due",
@@ -80,13 +79,11 @@
   "recentActivityTitle": "Recent Activity",
   "noFollowUpsDue": "No follow-ups due right now.",
   "noRecentActivity": "No activity yet.",
-
   "navDashboard": "Dashboard",
   "navClients": "Clients",
   "navBrowse": "Browse",
   "navInterests": "Interests",
   "navMore": "More",
-
   "clientsTitle": "My Clients",
   "clientsSearchHint": "Search name, phone, email",
   "clientsFilterStatus": "Status",
@@ -104,19 +101,15 @@
   "clientFollowUpLabel": "Next Follow-up",
   "clientSave": "Save",
   "clientSaved": "Client saved.",
-
   "clientTabOverview": "Overview",
   "clientTabRequirements": "Requirements",
   "clientTabShortlist": "Shortlist",
   "clientTabConsent": "Consent",
   "clientTabBatches": "Proposals",
-
   "convertToProfile": "Register Nikah Profile",
   "profileAlreadyLinked": "Nikah profile linked",
   "viewProfile": "View Profile",
-
   "requirementsSaved": "Requirements saved.",
-
   "shortlistTitle": "Shortlist",
   "shortlistEmpty": "No candidates shortlisted yet.",
   "shortlistAdd": "Add to Shortlist",
@@ -126,7 +119,6 @@
   "shortlistMarkFinalExplain": "Records the client's consent and moves this candidate straight into Proposals.",
   "shortlistFinalized": "Candidate finalized — moved to Proposals.",
   "shortlistNoteLabel": "Note (optional)",
-
   "consentTitle": "Consent",
   "consentRecord": "Record Consent",
   "consentRequest": "Request via Link",
@@ -136,7 +128,6 @@
   "consentActive": "Active",
   "consentRevoked": "Revoked",
   "consentPending": "Waiting on client",
-
   "loginPasswordTitle": "Client Login Password",
   "loginPasswordExplain": "Set a temporary password so this client can log into the Sallaamti app themselves. They'll be prompted to choose their own on first login.",
   "loginPasswordSet": "Set Login Password",
@@ -151,7 +142,6 @@
   "newCredentialsCopy": "Copy Credentials",
   "newCredentialsCopied": "Copied — paste it into WhatsApp now",
   "newCredentialsOpenStore": "Open Play Store Link",
-
   "batchesTitle": "Proposal Batches",
   "batchesNew": "New Batch",
   "batchAddCandidate": "Add Candidate",
@@ -162,7 +152,6 @@
   "batchFinalMatchTitle": "Final Match — Client Interested",
   "shareLink": "Share Link",
   "regenerateLink": "Regenerate Link",
-
   "walkInWizardTitle": "Register Nikah Profile",
   "walkInStepAccount": "Account",
   "walkInStepBasic": "Basic Details",
@@ -182,7 +171,6 @@
   "walkInPaymentReferenceLabel": "Reference (optional)",
   "walkInPaymentScreenshotLabel": "Payment Screenshot",
   "walkInSubmitPayment": "Submit Payment",
-
   "browseTitle": "Browse Profiles",
   "browseFilterGender": "Gender",
   "browseFilterCity": "City",
@@ -191,19 +179,16 @@
   "browseRequestContact": "Request Contact Details",
   "browseRequestSent": "Contact request sent to admin for review.",
   "browseEmpty": "No profiles match these filters.",
-
   "interestsTitle": "Mutual Interest Inbox",
   "interestsEmpty": "No pending interests right now.",
   "interestAccept": "Accept",
   "interestDecline": "Decline",
-
   "commissionTitle": "My Commission",
   "commissionPending": "Pending",
   "commissionApproved": "Approved",
   "commissionPaid": "Paid",
   "commissionEmpty": "No commission entries yet.",
   "commissionFlagged": "Flagged",
-
   "performanceTitle": "My Performance",
   "performanceQualityScore": "Quality Score",
   "performanceVerificationRate": "Verification Rate",
@@ -211,69 +196,87 @@
   "performanceCompliance": "Compliance",
   "performanceCommissionEarned": "Total Commission Earned",
   "performanceNextLevel": "Next Level: {level}",
-  "@performanceNextLevel": {"placeholders": {"level": {"type": "String"}}},
+  "@performanceNextLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "performanceMaxLevel": "You've reached the top level 🎉",
   "performanceVerifiedProfiles": "Verified profiles",
   "performanceDaysAsCounselor": "Days as counselor",
   "performanceCommissionByLevel": "Commission by Level",
-  "performanceCommissionByLevelSubtitle": "Verified-profile commission rate — set by admin, updates automatically as you level up.",
+  "performanceCommissionByLevelSubtitle": "Package commission rate — set by admin, updates automatically as you level up.",
   "performanceCurrentLevelTag": "Your level",
   "performanceNotCertifiedYet": "Your Nikah Counselor certification isn't on file yet — contact your admin if this looks wrong.",
-
   "referralTitle": "My Referral",
   "referralCode": "Counselor Code",
   "referralLink": "Referral Link",
   "referralCopy": "Copy Link",
   "referralShare": "Share",
   "referralCount": "Referred Registrations",
-
   "applicationTitle": "My Certification",
   "applicationLevel": "Level",
   "applicationCounselorCode": "Counselor ID",
   "applicationAgreementAccepted": "Agreement & NDA Accepted",
   "applicationNotAccepted": "Not yet accepted",
-
   "certificateTitle": "Nikah Counselor ID Card",
   "certificateDownload": "Download Certificate PDF",
   "certificateCardSectionTitle": "Physical Card",
   "certificateCardRequested": "Requested {date} — admin will print and mail it",
-  "@certificateCardRequested": {"placeholders": {"date": {"type": "String"}}},
+  "@certificateCardRequested": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "certificateCardDispatched": "Dispatched {date}",
-  "@certificateCardDispatched": {"placeholders": {"date": {"type": "String"}}},
+  "@certificateCardDispatched": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "certificateRequestCard": "Request Card Dispatch",
-
   "paymentAccountsTitle": "Sallaamti Bank Accounts",
   "paymentAccountsSubtitle": "Share these with a client paying by JazzCash, EasyPaisa, or bank transfer.",
   "paymentAccountsCopied": "Copied to clipboard",
   "paymentAccountsEmpty": "No payment accounts are configured yet.",
-
   "packagesTitle": "Nikah Packages",
   "packagesSubtitle": "The current packages and what each one includes — same details a client sees when choosing one.",
   "packagesEmpty": "No packages are configured yet.",
   "packagesOneTime": "One-time",
   "packagesDays": "{count} days",
   "@packagesDays": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "packagesUnlimitedProposals": "Unlimited proposals",
   "packagesProposalLimit": "{count} proposals",
   "@packagesProposalLimit": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-
   "errorGeneric": "Something went wrong. Please try again.",
   "errorNetwork": "Couldn't connect. Check your internet connection.",
   "retry": "Retry",
   "cancel": "Cancel",
   "confirm": "Confirm",
   "loading": "Loading…",
-
   "notificationsTitle": "Notifications",
   "notificationsEmpty": "You're all caught up — nothing needs your attention right now.",
   "notificationsFollowUpsSection": "Follow-ups Due",
   "notificationsActivitySection": "Recent Activity",
   "guideTitle": "Nikah Counselor Guide",
-
   "featureLockedTitle": "Not unlocked yet",
   "featureLockedMessage": "This feature unlocks at your next stage.",
   "moreTrainingGuide": "Training Guide & Quiz",
@@ -284,12 +287,270 @@
   "trainingQuizSubmit": "Submit",
   "trainingQuizScoreResult": "You scored {score}/{total}",
   "@trainingQuizScoreResult": {
-    "placeholders": { "score": { "type": "int" }, "total": { "type": "int" } }
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "trainingQuizPassed": "Passed!",
   "trainingQuizFailed": "Not passed yet — read the guide again and retake the assessment any time.",
   "trainingQuizPromoted": "🎉 You're now Assessed — more features just unlocked!",
   "trainingQuizViewAttempts": "My past attempts",
   "trainingQuizNoAttempts": "No attempts yet.",
-  "trainingQuizRetake": "Retake"
+  "trainingQuizRetake": "Retake",
+  "repMessageGeneral": "Assalam o Alaikum, I am Nikah Counselor {counselor}. I need some help, please.",
+  "@repMessageGeneral": {
+    "placeholders": {
+      "counselor": {
+        "type": "String"
+      }
+    }
+  },
+  "repMessageVerify": "Assalam o Alaikum, I am Nikah Counselor {counselor}. Please get my client {client} (Profile # {profileId}) verified and complete their payment.",
+  "@repMessageVerify": {
+    "placeholders": {
+      "counselor": {
+        "type": "String"
+      },
+      "client": {
+        "type": "String"
+      },
+      "profileId": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappOpenFailed": "Could not open WhatsApp.",
+  "vsNotRegistered": "Not registered",
+  "vsPending": "Verification pending",
+  "vsRejected": "Verification rejected",
+  "vsVerified": "Verified — start work",
+  "vsNotRegisteredExplain": "This client is not registered yet. Register them first — then customer service will verify them.",
+  "vsRegisterButton": "Register",
+  "vsPendingExplain": "Customer service hasn't verified this client yet. Don't send matches yet — ask customer service to verify them and take the payment.",
+  "vsTellRepresentative": "Tell representative",
+  "vsRejectedExplain": "Customer service rejected this verification. Talk to them to find out why and fix it.",
+  "vsVerifiedExplain": "Verified and paid. Ask their preferences, offer a package and find matches.",
+  "vsLockedTitle": "Locked until verified",
+  "vsLockedExplain": "Matches can only be chosen and sent once customer service has verified this client.",
+  "helpWhatToDo": "What to do here",
+  "helpBeCareful": "Be careful",
+  "helpGotIt": "Got it",
+  "helpStripLabel": "What do I do here? Tap to see",
+  "clientTabProposals": "Proposals",
+  "clientTabMessages": "Messages",
+  "requirementsScreenTitle": "Match preferences",
+  "reqMinAge": "Minimum age",
+  "reqMaxAge": "Maximum age",
+  "reqCity": "Preferred city",
+  "reqSect": "Preferred sect",
+  "reqEducation": "Preferred education",
+  "reqMaritalStatus": "Preferred marital status",
+  "reqIncome": "Preferred income / business worth",
+  "reqOther": "Other preferences",
+  "reqFilledCount": "{count} preferences saved",
+  "@reqFilledCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reqNotFilled": "Not filled yet — tap to ask the client",
+  "maritalNeverMarried": "Never married",
+  "maritalDivorced": "Divorced",
+  "maritalWidowed": "Widowed",
+  "maritalSeparated": "Separated",
+  "maritalMarried": "Married",
+  "clientDetailsSection": "Client's details (name, phone, status)",
+  "genderMale": "Male",
+  "genderFemale": "Female",
+  "pkgActive": "Package active",
+  "pkgUnderReview": "Package payment under review",
+  "pkgUnderReviewSub": "Admin will confirm shortly",
+  "pkgRejected": "Package payment rejected",
+  "pkgRejectedSub": "Submit a new payment",
+  "pkgNone": "No package yet",
+  "pkgNoneSub": "Tell the client about the packages and select one",
+  "pkgRetry": "Try again",
+  "pkgSelect": "Select package",
+  "appInactiveTitle": "Not using the member app",
+  "appInactiveSub": "Talk on WhatsApp or by phone for now",
+  "appActiveTitle": "Active in the member app",
+  "appActiveSub": "Last seen {time}",
+  "@appActiveSub": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "agoMinutes": "{count} min ago",
+  "@agoMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agoHours": "{count} hr ago",
+  "@agoHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "agoDays": "{count} days ago",
+  "@agoDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shareCandidateTitle": "Match profile",
+  "shareAge": "Age",
+  "shareCity": "City",
+  "shareMaritalStatus": "Marital status",
+  "shareHeight": "Height",
+  "shareSect": "Sect",
+  "shareEducation": "Education",
+  "shareProfession": "Profession",
+  "shareFooter": "Shared via Sallaamti Nikah Counselor",
+  "candidateAgeCity": "{age} yrs, {city}",
+  "@candidateAgeCity": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "batchNumber": "Batch #{number}",
+  "@batchNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "proposalsEmpty": "No proposals yet. In Shortlist, press \"Mark final\" on a match the client likes — it will appear here.",
+  "proposalInterested": "Client is interested",
+  "proposalNotInterested": "Client not interested",
+  "proposalAwaiting": "Waiting for reply",
+  "proposalNotSent": "Not sent yet",
+  "walkInNeedChildren": "Please say whether the client has children.",
+  "walkInNeedLivingSituation": "Please say who the client currently lives with.",
+  "walkInRegisteredTitle": "Registration complete",
+  "walkInPendingExplain": "Customer service will now call the client, verify them and take the verification payment. Until then, don't send matches. Press the button below to tell customer service.",
+  "walkInFillPreferences": "Fill match preferences now",
+  "walkInBackToClient": "Back to client's page",
+  "walkInCnicNote": "CNIC and photo aren't collected here — customer service collects them when they call the client to verify.",
+  "profileNumber": "Profile #{id}",
+  "@profileNumber": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "leadStatusNew": "New",
+  "leadStatusContacted": "Contacted",
+  "leadStatusInterested": "Interested",
+  "leadStatusRegistered": "Registered",
+  "leadStatusNotInterested": "Not interested",
+  "leadStatusClosed": "Closed",
+  "perfPackagesSold": "Packages sold",
+  "perfVerifiedClients": "Verified clients",
+  "perfIntroduced": "Clients introduced",
+  "perfProposals": "Proposals sent",
+  "perfMutualInterests": "Mutual interests",
+  "perfReferrals": "Referrals",
+  "perfPackageConversion": "Package conversion",
+  "perfScoreExplain": "Your Quality Score is the share of your verified clients who bought a package.",
+  "navToday": "Today's work",
+  "navMatches": "Matches",
+  "navHelpMore": "Help & more",
+  "todayGreeting": "Assalam o Alaikum, {name}",
+  "@todayGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "todayTaskCount": "{count, plural, =1{You have 1 task today} other{You have {count} tasks today}}",
+  "@todayTaskCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todayNoTasks": "No tasks right now",
+  "todayAllDone": "All done! Add a new client when you get one.",
+  "todayMyReport": "My report",
+  "taskCall": "Call now",
+  "taskCallSub": "Call today and update their status",
+  "taskRegisterSub": "Not registered yet",
+  "taskVerifySub": "Waiting for customer service to verify",
+  "taskRequirements": "Ask preferences",
+  "taskRequirementsSub": "Ask what kind of match they want",
+  "taskPackageSub": "Verified — offer a package",
+  "taskShortlist": "Find matches",
+  "taskShortlistSub": "Choose matches for this client",
+  "taskSend": "Send matches",
+  "taskSendSub": "Matches chosen — send them to the client",
+  "taskOpen": "Open",
+  "taskOpenSub": "Open the client's page",
+  "browseOpenInterests": "People interested in your clients",
+  "moreContactRepresentative": "Customer service (WhatsApp)",
+  "moreContactRepresentativeSub": "For verification, payments or any help",
+  "coachHelpStrip": "Stuck on any screen? Tap this strip — it tells you what to do there.",
+  "coachTaskButton": "This is your work for today. Just press the big button on each card.",
+  "coachClientsColours": "The colour on each client tells you what to do: green = start work, orange = wait for verification.",
+  "coachAddClient": "Got a new client? Press here to add them.",
+  "coachRoad": "This is the client's journey. Green ticks are done; the glowing circle is the step to do now.",
+  "coachBanner": "This coloured box tells you what to do next. Press its button.",
+  "coachNext": "Next",
+  "coachDone": "Got it",
+  "moreReplayTours": "Show the hand guide again",
+  "moreReplayToursDone": "Done — the guide will show again on each screen.",
+  "roadTitle": "Client's journey",
+  "roadAdded": "Added",
+  "roadRegistered": "Registered",
+  "roadVerified": "Verified",
+  "roadPreferences": "Preferences",
+  "roadPackage": "Package",
+  "roadSent": "Matches sent",
+  "createNameRequired": "Please write the client's name",
+  "createWhereFrom": "Where did this client come from?",
+  "createMoreDetails": "More details (optional)",
+  "srcWhatsapp": "WhatsApp",
+  "srcFacebook": "Facebook",
+  "srcInstagram": "Instagram",
+  "srcReferral": "Referral",
+  "srcWebsite": "Website",
+  "srcPhone": "Phone call",
+  "srcWalkIn": "Walk-in",
+  "srcManual": "Other",
+  "reqAgePreset": "{min}–{max} yrs",
+  "@reqAgePreset": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "reqAny": "Any"
 }

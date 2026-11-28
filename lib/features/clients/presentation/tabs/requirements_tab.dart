@@ -46,6 +46,21 @@ class _RequirementsTabState extends ConsumerState<RequirementsTab> {
     'PhD': 'PhD',
     'Madrassah / Islamic Education': 'Madrassah / Islamic Education',
   };
+  // One-tap presets (owner-approved plan, phase 3): fewer keystrokes for
+  // counselors who don't type well. Stored values stay plain English text
+  // exactly as before; only the chip labels follow the language.
+  static const _agePresets = [(20, 25), (25, 30), (30, 35), (35, 40), (40, 50)];
+  static const _cities = <String, String>{
+    'Lahore': 'لاہور',
+    'Karachi': 'کراچی',
+    'Islamabad': 'اسلام آباد',
+    'Rawalpindi': 'راولپنڈی',
+    'Faisalabad': 'فیصل آباد',
+    'Multan': 'ملتان',
+    'Peshawar': 'پشاور',
+    'Gujranwala': 'گوجرانوالہ',
+  };
+
   static const _maritalStatuses = {
     'never_married': 'Never Married',
     'divorced': 'Divorced',
@@ -85,6 +100,15 @@ class _RequirementsTabState extends ConsumerState<RequirementsTab> {
     if (numbers.length == 1) return (numbers[0], null);
     return (numbers[0] < numbers[1] ? numbers[0] : numbers[1], numbers[0] < numbers[1] ? numbers[1] : numbers[0]);
   }
+
+  // Display labels only — the stored values stay the backend's own keys.
+  Map<String, String> _maritalStatusLabels(AppLocalizations l10n) => {
+        'never_married': l10n.maritalNeverMarried,
+        'divorced': l10n.maritalDivorced,
+        'widowed': l10n.maritalWidowed,
+        'separated': l10n.maritalSeparated,
+        'married': l10n.maritalMarried,
+      };
 
   @override
   void dispose() {
@@ -158,7 +182,7 @@ class _RequirementsTabState extends ConsumerState<RequirementsTab> {
                     child: TextFormField(
                       controller: _minAgeController,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Minimum Age'),
+                      decoration: InputDecoration(labelText: l10n.reqMinAge),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -166,23 +190,54 @@ class _RequirementsTabState extends ConsumerState<RequirementsTab> {
                     child: TextFormField(
                       controller: _maxAgeController,
                       keyboardType: TextInputType.number,
-                      decoration: const InputDecoration(labelText: 'Maximum Age'),
+                      decoration: InputDecoration(labelText: l10n.reqMaxAge),
                     ),
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final (min, max) in _agePresets)
+                    ActionChip(
+                      label: Text(l10n.reqAgePreset(min, max), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600)),
+                      onPressed: () => setState(() {
+                        _minAgeController.text = '$min';
+                        _maxAgeController.text = '$max';
+                      }),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              TextFormField(controller: _cityController, decoration: InputDecoration(labelText: l10n.reqCity)),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                children: [
+                  for (final entry in _cities.entries)
+                    ChoiceChip(
+                      label: Text(
+                        Localizations.localeOf(context).languageCode == 'ur' ? entry.value : entry.key,
+                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                      ),
+                      selected: _cityController.text.trim().toLowerCase() == entry.key.toLowerCase(),
+                      onSelected: (_) => setState(() => _cityController.text = entry.key),
+                    ),
+                ],
+              ),
               const SizedBox(height: 12),
-              TextFormField(controller: _cityController, decoration: const InputDecoration(labelText: 'Preferred City')),
+              PickerField(label: l10n.reqSect, value: _sect, options: _sects, allowClear: true, clearLabel: l10n.reqAny, onChanged: (v) => setState(() => _sect = v)),
               const SizedBox(height: 12),
-              PickerField(label: 'Preferred Sect', value: _sect, options: _sects, allowClear: true, onChanged: (v) => setState(() => _sect = v)),
+              PickerField(label: l10n.reqEducation, value: _education, options: _educationLevels, allowClear: true, clearLabel: l10n.reqAny, onChanged: (v) => setState(() => _education = v)),
               const SizedBox(height: 12),
-              PickerField(label: 'Preferred Education', value: _education, options: _educationLevels, allowClear: true, onChanged: (v) => setState(() => _education = v)),
+              PickerField(label: l10n.reqMaritalStatus, value: _maritalStatus, options: _maritalStatusLabels(l10n), allowClear: true, clearLabel: l10n.reqAny, onChanged: (v) => setState(() => _maritalStatus = v)),
               const SizedBox(height: 12),
-              PickerField(label: 'Preferred Marital Status', value: _maritalStatus, options: _maritalStatuses, allowClear: true, onChanged: (v) => setState(() => _maritalStatus = v)),
+              TextFormField(controller: _incomeController, decoration: InputDecoration(labelText: l10n.reqIncome)),
               const SizedBox(height: 12),
-              TextFormField(controller: _incomeController, decoration: const InputDecoration(labelText: 'Preferred Income / Business Worth')),
-              const SizedBox(height: 12),
-              TextFormField(controller: _otherController, maxLines: 2, decoration: const InputDecoration(labelText: 'Other Preferences')),
+              TextFormField(controller: _otherController, maxLines: 2, decoration: InputDecoration(labelText: l10n.reqOther)),
             ],
           ),
         ),

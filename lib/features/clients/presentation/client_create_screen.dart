@@ -4,11 +4,18 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/data/enum_repository.dart';
+import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/picker_field.dart';
+import '../../../shared/widgets/step_help.dart';
+import '../../guide/domain/step_help_content.dart';
 import 'client_list_screen.dart';
 
+// Simplified for low-literacy counselors (owner-approved plan, phase 3,
+// 28 Nov 2026): name and phone, then big tap targets for gender and source
+// instead of dropdowns; email, "looking for" and notes fold away under
+// "More details". Same fields and API call as before.
 class ClientCreateScreen extends ConsumerStatefulWidget {
   const ClientCreateScreen({super.key});
 
@@ -66,13 +73,30 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
     }
   }
 
+  // Local labels + icons for the sources counselors actually use; anything
+  // else the server sends keeps the server's own label.
+  (String, IconData) _sourceLook(AppLocalizations l10n, String key, String serverLabel) => switch (key) {
+        'whatsapp' => (l10n.srcWhatsapp, Icons.chat_rounded),
+        'facebook' => (l10n.srcFacebook, Icons.facebook_rounded),
+        'instagram' => (l10n.srcInstagram, Icons.camera_alt_rounded),
+        'referral' => (l10n.srcReferral, Icons.group_rounded),
+        'website' => (l10n.srcWebsite, Icons.language_rounded),
+        'phone' || 'phone_call' || 'call' => (l10n.srcPhone, Icons.call_rounded),
+        'walk_in' => (l10n.srcWalkIn, Icons.directions_walk_rounded),
+        'manual' => (l10n.srcManual, Icons.edit_rounded),
+        _ => (serverLabel, Icons.label_rounded),
+      };
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final enumsAsync = ref.watch(enumsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.clientsAddNew)),
+      appBar: AppBar(
+        title: Text(l10n.clientsAddNew),
+        actions: const [StepHelpButton(step: HelpStep.addClient)],
+      ),
       body: AsyncValueView(
         loading: enumsAsync.isLoading,
         error: enumsAsync.error,
@@ -88,58 +112,143 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
                 InlineErrorBanner(message: _error),
                 TextFormField(
                   controller: _nameController,
-                  decoration: InputDecoration(labelText: l10n.clientNameLabel),
-                  validator: (v) => (v == null || v.trim().isEmpty) ? l10n.errorGeneric : null,
+                  style: const TextStyle(fontSize: 18),
+                  decoration: InputDecoration(labelText: l10n.clientNameLabel, prefixIcon: const Icon(Icons.person_rounded)),
+                  validator: (v) => (v == null || v.trim().isEmpty) ? l10n.createNameRequired : null,
                 ),
-                const SizedBox(height: 12),
-                PickerField(
-                  label: l10n.clientGenderLabel,
-                  value: _gender,
-                  options: const {'male': 'Male', 'female': 'Female'},
-                  onChanged: (v) => setState(() => _gender = v),
-                ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 14),
                 TextFormField(
                   controller: _phoneController,
-                  decoration: InputDecoration(labelText: l10n.clientPhoneLabel),
+                  style: const TextStyle(fontSize: 18, letterSpacing: 1),
+                  decoration: InputDecoration(labelText: l10n.clientPhoneLabel, hintText: '03XX XXXXXXX', prefixIcon: const Icon(Icons.call_rounded)),
                   keyboardType: TextInputType.phone,
                 ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _emailController,
-                  decoration: InputDecoration(labelText: l10n.clientEmailLabel),
-                  keyboardType: TextInputType.emailAddress,
+                const SizedBox(height: 20),
+                Text(l10n.clientGenderLabel, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    Expanded(
+                      child: _BigChoice(
+                        icon: Icons.male_rounded,
+                        label: l10n.genderMale,
+                        color: Colors.blue.shade700,
+                        selected: _gender == 'male',
+                        onTap: () => setState(() => _gender = 'male'),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: _BigChoice(
+                        icon: Icons.female_rounded,
+                        label: l10n.genderFemale,
+                        color: MatchmakerTheme.plum,
+                        selected: _gender == 'female',
+                        onTap: () => setState(() => _gender = 'female'),
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                PickerField(
-                  label: l10n.clientLookingForLabel,
-                  value: _lookingFor,
-                  options: enums.lookingFor,
-                  onChanged: (v) => setState(() => _lookingFor = v),
+                const SizedBox(height: 20),
+                Text(l10n.createWhereFrom, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final entry in enums.leadSources.entries)
+                      Builder(builder: (context) {
+                        final (label, icon) = _sourceLook(l10n, entry.key, entry.value);
+                        final selected = _source == entry.key;
+                        return ChoiceChip(
+                          avatar: Icon(icon, size: 20, color: selected ? Colors.white : MatchmakerTheme.plum),
+                          label: Text(label),
+                          labelStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: selected ? Colors.white : null),
+                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+                          selected: selected,
+                          selectedColor: MatchmakerTheme.plum,
+                          showCheckmark: false,
+                          onSelected: (_) => setState(() => _source = entry.key),
+                        );
+                      }),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                PickerField(
-                  label: l10n.clientSourceLabel,
-                  value: _source,
-                  options: enums.leadSources,
-                  required: true,
-                  onChanged: (v) => setState(() => _source = v ?? 'manual'),
-                ),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: _notesController,
-                  decoration: InputDecoration(labelText: l10n.clientNotesLabel),
-                  maxLines: 3,
+                const SizedBox(height: 16),
+                Card(
+                  margin: EdgeInsets.zero,
+                  child: ExpansionTile(
+                    leading: const Icon(Icons.more_horiz_rounded),
+                    title: Text(l10n.createMoreDetails, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                    children: [
+                      TextFormField(
+                        controller: _emailController,
+                        decoration: InputDecoration(labelText: l10n.clientEmailLabel),
+                        keyboardType: TextInputType.emailAddress,
+                      ),
+                      const SizedBox(height: 12),
+                      PickerField(
+                        label: l10n.clientLookingForLabel,
+                        value: _lookingFor,
+                        options: enums.lookingFor,
+                        onChanged: (v) => setState(() => _lookingFor = v),
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _notesController,
+                        decoration: InputDecoration(labelText: l10n.clientNotesLabel),
+                        maxLines: 3,
+                      ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 24),
-                ElevatedButton(
-                  onPressed: _submitting ? null : _submit,
-                  child: _submitting
-                      ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                      : Text(l10n.clientSave),
+                SizedBox(
+                  height: 56,
+                  child: ElevatedButton.icon(
+                    icon: const Icon(Icons.check_rounded),
+                    style: ElevatedButton.styleFrom(textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                    onPressed: _submitting ? null : _submit,
+                    label: _submitting
+                        ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
+                        : Text(l10n.clientSave),
+                  ),
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BigChoice extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final Color color;
+  final bool selected;
+  final VoidCallback onTap;
+  const _BigChoice({required this.icon, required this.label, required this.color, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? color : color.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(16),
+        onTap: onTap,
+        child: Container(
+          height: 92,
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), border: Border.all(color: color, width: 2)),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 38, color: selected ? Colors.white : color),
+              const SizedBox(height: 4),
+              Text(label, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: selected ? Colors.white : color)),
+            ],
           ),
         ),
       ),

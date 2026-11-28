@@ -27,8 +27,10 @@ class ClientRepository {
 
   Future<void> removeFromShortlist(int leadId, int itemId) => _client.delete('/matchmaker/clients/$leadId/shortlist/$itemId');
 
-  Future<Map<String, dynamic>> finalizeShortlistItem(int leadId, int itemId, {required String method, String? notes}) =>
-      _client.post('/matchmaker/clients/$leadId/shortlist/$itemId/finalize', data: {'method': method, 'notes': notes});
+  // The consent method is optional since the Consent step was removed
+  // (28 Nov 2026) — the backend records it as 'other' when omitted.
+  Future<Map<String, dynamic>> finalizeShortlistItem(int leadId, int itemId, {String? method, String? notes}) =>
+      _client.post('/matchmaker/clients/$leadId/shortlist/$itemId/finalize', data: {if (method != null) 'method': method, 'notes': notes});
 
   Future<Map<String, dynamic>> recordConsent(int leadId, {required String consentType, required String method, String? notes}) =>
       _client.post('/matchmaker/clients/$leadId/consents', data: {'consent_type': consentType, 'method': method, 'notes': notes});

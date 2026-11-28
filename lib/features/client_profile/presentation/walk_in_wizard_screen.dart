@@ -1,17 +1,18 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../../core/api/api_exception.dart';
+import '../../../core/support/representative_contact.dart';
 import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/picker_field.dart';
 import '../../../shared/widgets/set_login_password_flow.dart';
+import '../../../shared/widgets/step_help.dart';
+import '../../../shared/widgets/verification_status.dart';
+import '../../guide/domain/step_help_content.dart';
 import '../../auth/state/auth_controller.dart';
 import '../../clients/state/client_detail_provider.dart';
 import '../data/client_profile_repository.dart';
@@ -138,7 +139,10 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
     final async = ref.watch(clientProfileProvider(widget.leadId));
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.walkInWizardTitle)),
+      appBar: AppBar(
+        title: Text(l10n.walkInWizardTitle),
+        actions: const [StepHelpButton(step: HelpStep.register)],
+      ),
       // The Save & Continue button lives directly in `body`, not
       // `bottomNavigationBar` — Scaffold only insets that latter slot from
       // the system nav bar automatically, so without SafeArea here the
@@ -163,7 +167,7 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
                     _FamilyStep(fields: _fields),
                     _DeenStep(fields: _fields),
                     _AboutStep(fields: _fields),
-                    _PaymentStep(leadId: widget.leadId, newCredentials: _newCredentials),
+                    _FinishStep(leadId: widget.leadId, newCredentials: _newCredentials),
                   ],
                 ),
               ),
@@ -227,8 +231,9 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
 
   String? _validateStep(int page) {
     if (page == 1 && _needsFamilyDetails) {
-      if (_fields['has_children'] == null) return 'Please let us know if the client has children.';
-      if (_fields['living_situation'] == null) return 'Please let us know who the client currently lives with.';
+      final l10n = AppLocalizations.of(context)!;
+      if (_fields['has_children'] == null) return l10n.walkInNeedChildren;
+      if (_fields['living_situation'] == null) return l10n.walkInNeedLivingSituation;
     }
     return null;
   }
@@ -703,8 +708,8 @@ class _AboutStepState extends State<_AboutStep> {
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(12)),
           child: Text(
-            "🔗 CNIC and photo aren't collected here — after payment, you'll land on the client's page where you can set their login password and share their secure self-upload link.",
-            style: TextStyle(color: Colors.blue.shade900, fontSize: 12),
+            AppLocalizations.of(context)!.walkInCnicNote,
+            style: TextStyle(color: Colors.blue.shade900, fontSize: 13),
           ),
         ),
       ],
@@ -712,178 +717,96 @@ class _AboutStepState extends State<_AboutStep> {
   }
 }
 
-class _ImagePickerTile extends StatelessWidget {
-  final String label;
-  final bool hasImage;
-  final VoidCallback onTap;
-  const _ImagePickerTile({required this.label, required this.hasImage, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return ListTile(
-      tileColor: hasImage ? Colors.green.shade50 : Colors.grey.shade100,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      leading: Icon(hasImage ? Icons.check_circle : Icons.camera_alt_outlined, color: hasImage ? Colors.green : MatchmakerTheme.plum),
-      title: Text(label),
-      trailing: const Icon(Icons.chevron_right),
-      onTap: onTap,
-    );
-  }
-}
-
-// Reached only after the wizard's Verification step; the profile must
-// already exist by then (payment/store() requires it). Kept as the
-// wizard's final page for a linear flow, but posts to a separate endpoint.
-class _PaymentStep extends ConsumerStatefulWidget {
+// The wizard's last page (owner decision, 28 Nov 2026): counselors no longer
+// collect the verification fee — customer service calls the client, verifies
+// them and takes the payment. So registration ends here: show the client's
+// login, make it plain the client is now waiting on verification (orange,
+// "don't work them yet"), and offer the two useful next steps — tell the
+// representative, and capture the client's match preferences meanwhile.
+class _FinishStep extends ConsumerWidget {
   final int leadId;
   final Map<String, dynamic>? newCredentials;
-  const _PaymentStep({required this.leadId, this.newCredentials});
+  const _FinishStep({required this.leadId, this.newCredentials});
 
   @override
-  ConsumerState<_PaymentStep> createState() => _PaymentStepState();
-}
-
-class _PaymentStepState extends ConsumerState<_PaymentStep> {
-  String _method = 'jazzcash';
-  final _referenceController = TextEditingController();
-  File? _screenshot;
-  bool _submitting = false;
-  String? _error;
-  bool _submitted = false;
-  final _picker = ImagePicker();
-
-  // Gallery, not camera — a payment screenshot already exists as an image
-  // (from JazzCash/the bank app), it's never something to photograph live.
-  // Camera-only stays reserved for genuine identity verification (a selfie,
-  // or a physical document photographed on the spot) — see apply_screen.dart.
-  Future<void> _pickScreenshot() async {
-    try {
-      final picked = await _picker.pickImage(source: ImageSource.gallery, imageQuality: 85);
-      if (picked != null && mounted) setState(() => _screenshot = File(picked.path));
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open the photo gallery — check this app\'s photo permission in your phone\'s Settings, then try again.')),
-        );
-      }
-    }
-  }
-
-  Future<void> _submit() async {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
-    if (_screenshot == null) {
-      setState(() => _error = l10n.errorGeneric);
-      return;
-    }
-    setState(() {
-      _submitting = true;
-      _error = null;
-    });
-    try {
-      await ref.read(clientProfileRepositoryProvider).submitPayment(
-            widget.leadId,
-            {'payment_method': _method, 'payment_reference': _referenceController.text.trim()},
-            _screenshot!,
-          );
-      setState(() => _submitted = true);
-    } on ApiException catch (e) {
-      setState(() => _error = e.displayMessage);
-    } finally {
-      if (mounted) setState(() => _submitting = false);
-    }
-  }
+    final client = ref.watch(clientDetailProvider(leadId)).valueOrNull;
+    final creds = newCredentials;
+    const pending = VerificationState.pending;
 
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-
-    if (_submitted) {
-      final creds = widget.newCredentials;
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.check_circle, color: Colors.green, size: 56),
-              const SizedBox(height: 12),
-              Text(l10n.walkInFinish, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 20),
-              if (creds != null) _NewCredentialsCard(credentials: creds, l10n: l10n),
-              if (creds == null) ...[
-                Text(
-                  l10n.loginPasswordExplain,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: Colors.grey.shade600, fontSize: 12),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Icon(Icons.check_circle_rounded, color: Colors.green, size: 64),
+          const SizedBox(height: 8),
+          Text(l10n.walkInRegisteredTitle, textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+          const SizedBox(height: 20),
+          if (creds != null) _NewCredentialsCard(credentials: creds, l10n: l10n),
+          if (creds == null)
+            OutlinedButton.icon(
+              icon: const Icon(Icons.password),
+              label: Text(l10n.loginPasswordSet),
+              onPressed: () => showSetLoginPasswordFlow(context, ref, leadId),
+            ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: pending.color.withValues(alpha: 0.1),
+              border: Border.all(color: pending.color, width: 2),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Icon(pending.icon, color: pending.color, size: 28),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(pending.label(l10n), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: pending.color)),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 20),
-                ElevatedButton.icon(
-                  icon: const Icon(Icons.password),
-                  label: Text(l10n.loginPasswordSet),
-                  onPressed: () => showSetLoginPasswordFlow(context, ref, widget.leadId),
+                const SizedBox(height: 8),
+                Text(l10n.walkInPendingExplain, style: const TextStyle(fontSize: 15, height: 1.4)),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 52,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green.shade700, foregroundColor: Colors.white),
+                    icon: const Icon(Icons.chat_rounded),
+                    label: Text(l10n.vsTellRepresentative, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    onPressed: () => contactRepresentative(
+                      context,
+                      ref,
+                      clientName: client?['name'] as String?,
+                      profileId: client?['nikah_profile_id'] as int?,
+                    ),
+                  ),
                 ),
               ],
-              const SizedBox(height: 8),
-              TextButton(
-                onPressed: () => context.pop(),
-                child: Text(MaterialLocalizations.of(context).okButtonLabel),
-              ),
-            ],
+            ),
           ),
-        ),
-      );
-    }
-
-    return _StepScaffold(
-      title: l10n.walkInStepPayment,
-      children: [
-        if (_error != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(_error!, style: const TextStyle(color: Colors.redAccent))),
-        // Many clients only agree to actually pay once contact sharing is
-        // about to happen, not at registration — the profile itself is
-        // already saved (every earlier step already persisted via store()),
-        // so this is never "finish registration or lose it," just "collect
-        // payment now or later." A counselor-registered profile is also
-        // exempt from the self-service 7-day payment deadline, so there's
-        // no clock running either way.
-        Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(12)),
-          margin: const EdgeInsets.only(bottom: 16),
-          child: Text(
-            'The client\'s profile is already saved. If they\'d rather pay later — e.g. once a contact request is ready to share — skip this for now and submit it anytime from the client\'s page.',
-            style: TextStyle(fontSize: 12, color: Colors.blue.shade900),
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 52,
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.checklist_rounded),
+              label: Text(l10n.walkInFillPreferences, style: const TextStyle(fontSize: 16)),
+              onPressed: () => context.pushReplacement('/clients/$leadId/requirements'),
+            ),
           ),
-        ),
-        PickerField(
-          label: l10n.walkInPaymentMethodLabel,
-          value: _method,
-          options: const {'jazzcash': 'JazzCash', 'bank_transfer': 'Bank Transfer', 'cash': 'Cash', 'whatsapp': 'WhatsApp'},
-          onChanged: (v) => setState(() => _method = v ?? 'jazzcash'),
-        ),
-        const SizedBox(height: 12),
-        TextFormField(controller: _referenceController, decoration: InputDecoration(labelText: l10n.walkInPaymentReferenceLabel)),
-        const SizedBox(height: 12),
-        _ImagePickerTile(label: l10n.walkInPaymentScreenshotLabel, hasImage: _screenshot != null, onTap: _pickScreenshot),
-        const SizedBox(height: 20),
-        ElevatedButton(
-          onPressed: _submitting ? null : _submit,
-          child: _submitting
-              ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-              : Text(l10n.walkInSubmitPayment),
-        ),
-        const SizedBox(height: 10),
-        TextButton(
-          onPressed: _submitting
-              ? null
-              : () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Profile saved — submit payment anytime from the client\'s page.')),
-                  );
-                  context.pop();
-                },
-          child: const Text('Skip for now — collect payment later'),
-        ),
-      ],
+          const SizedBox(height: 8),
+          TextButton(
+            onPressed: () => context.pop(),
+            child: Text(l10n.walkInBackToClient, style: const TextStyle(fontSize: 15)),
+          ),
+        ],
+      ),
     );
   }
 }

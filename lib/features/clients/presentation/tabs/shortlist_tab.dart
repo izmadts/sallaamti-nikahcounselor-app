@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/api/api_exception.dart';
-import '../../../../core/data/enum_repository.dart';
 import '../../../../core/theme/matchmaker_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/widgets/match_score_badge.dart';
@@ -32,31 +31,32 @@ class ShortlistTab extends ConsumerWidget {
   // open. Only matchmaker-visible, non-identity fields (no CNIC/photo/
   // contact info), same redaction NikahBrowseController applies.
   Future<void> _share(BuildContext context, Map candidate) async {
+    final l10n = AppLocalizations.of(context)!;
     final lines = [
-      'Candidate Profile',
-      if (candidate['age'] != null) 'Age: ${candidate['age']}',
-      if (candidate['city'] != null) 'City: ${candidate['city']}',
-      if (candidate['marital_status'] != null) 'Marital Status: ${candidate['marital_status']}',
-      if (candidate['height'] != null) 'Height: ${candidate['height']}',
-      if (candidate['sect'] != null) 'Sect: ${candidate['sect']}',
-      if (candidate['education'] != null) 'Education: ${candidate['education']}',
-      if (candidate['profession'] != null) 'Profession: ${candidate['profession']}',
+      l10n.shareCandidateTitle,
+      if (candidate['age'] != null) '${l10n.shareAge}: ${candidate['age']}',
+      if (candidate['city'] != null) '${l10n.shareCity}: ${candidate['city']}',
+      if (candidate['marital_status'] != null) '${l10n.shareMaritalStatus}: ${candidate['marital_status']}',
+      if (candidate['height'] != null) '${l10n.shareHeight}: ${candidate['height']}',
+      if (candidate['sect'] != null) '${l10n.shareSect}: ${candidate['sect']}',
+      if (candidate['education'] != null) '${l10n.shareEducation}: ${candidate['education']}',
+      if (candidate['profession'] != null) '${l10n.shareProfession}: ${candidate['profession']}',
       '',
-      'Shared via Sallaamti Nikah Counselor',
+      l10n.shareFooter,
     ];
     await SharePlus.instance.share(ShareParams(text: lines.join('\n')));
   }
 
-  Future<void> _markFinal(BuildContext context, WidgetRef ref, int itemId, Map<String, String> methods) async {
+  Future<void> _markFinal(BuildContext context, WidgetRef ref, int itemId) async {
     final l10n = AppLocalizations.of(context)!;
-    final result = await showDialog<(String, String?)>(
+    final result = await showDialog<(bool, String?)>(
       context: context,
-      builder: (context) => _MarkFinalDialog(methods: methods),
+      builder: (context) => const _MarkFinalDialog(),
     );
     if (result == null) return;
 
     try {
-      await ref.read(clientRepositoryProvider).finalizeShortlistItem(leadId, itemId, method: result.$1, notes: result.$2);
+      await ref.read(clientRepositoryProvider).finalizeShortlistItem(leadId, itemId, notes: result.$2);
       ref.invalidate(clientDetailProvider(leadId));
       if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.shortlistFinalized)));
     } on ApiException catch (e) {
@@ -68,7 +68,6 @@ class ShortlistTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final shortlist = List<Map<String, dynamic>>.from((client['shortlist'] as List? ?? []).map((e) => Map<String, dynamic>.from(e as Map)));
-    final enumsAsync = ref.watch(enumsProvider);
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -91,7 +90,8 @@ class ShortlistTab extends ConsumerWidget {
                   child: Column(
                     children: [
                       ListTile(
-                        title: Text(candidate != null ? '${candidate['age']} yrs, ${candidate['city'] ?? '—'}' : '—'),
+                        title: Text(candidate != null ? l10n.candidateAgeCity(candidate['age'].toString(), (candidate['city'] as String?) ?? '—') : '—',
+                            style: const TextStyle(fontWeight: FontWeight.w700)),
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisSize: MainAxisSize.min,
@@ -126,9 +126,7 @@ class ShortlistTab extends ConsumerWidget {
                                 icon: const Icon(Icons.check_circle_outline, size: 18),
                                 label: Text(l10n.shortlistMarkFinal),
                                 style: ElevatedButton.styleFrom(backgroundColor: MatchmakerTheme.plum),
-                                onPressed: enumsAsync.valueOrNull == null
-                                    ? null
-                                    : () => _markFinal(context, ref, item['id'] as int, enumsAsync.valueOrNull!.consentMethods),
+                                onPressed: () => _markFinal(context, ref, item['id'] as int),
                               ),
                             ),
                           ],
@@ -143,16 +141,16 @@ class ShortlistTab extends ConsumerWidget {
   }
 }
 
+// Just "did the client agree?" plus an optional note — no consent-method
+// picker any more (the Consent step was removed, 28 Nov 2026).
 class _MarkFinalDialog extends StatefulWidget {
-  final Map<String, String> methods;
-  const _MarkFinalDialog({required this.methods});
+  const _MarkFinalDialog();
 
   @override
   State<_MarkFinalDialog> createState() => _MarkFinalDialogState();
 }
 
 class _MarkFinalDialogState extends State<_MarkFinalDialog> {
-  String? _method;
   final _notesController = TextEditingController();
 
   @override
@@ -172,20 +170,13 @@ class _MarkFinalDialogState extends State<_MarkFinalDialog> {
         children: [
           Text(l10n.shortlistMarkFinalExplain, style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
           const SizedBox(height: 16),
-          DropdownButtonFormField<String>(
-            initialValue: _method,
-            decoration: InputDecoration(labelText: l10n.consentMethodLabel),
-            items: widget.methods.entries.map((e) => DropdownMenuItem(value: e.key, child: Text(e.value))).toList(),
-            onChanged: (v) => setState(() => _method = v),
-          ),
-          const SizedBox(height: 12),
           TextField(controller: _notesController, decoration: InputDecoration(labelText: l10n.clientNotesLabel), maxLines: 2),
         ],
       ),
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
         ElevatedButton(
-          onPressed: _method == null ? null : () => Navigator.pop(context, (_method!, _notesController.text.trim().isEmpty ? null : _notesController.text.trim())),
+          onPressed: () => Navigator.pop(context, (true, _notesController.text.trim().isEmpty ? null : _notesController.text.trim())),
           child: Text(l10n.confirm),
         ),
       ],

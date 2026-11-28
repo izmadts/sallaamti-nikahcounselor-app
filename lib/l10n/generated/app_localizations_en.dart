@@ -610,7 +610,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get performanceCommissionByLevelSubtitle =>
-      'Verified-profile commission rate — set by admin, updates automatically as you level up.';
+      'Package commission rate — set by admin, updates automatically as you level up.';
 
   @override
   String get performanceCurrentLevelTag => 'Your level';
@@ -797,4 +797,498 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainingQuizRetake => 'Retake';
+
+  @override
+  String repMessageGeneral(String counselor) {
+    return 'Assalam o Alaikum, I am Nikah Counselor $counselor. I need some help, please.';
+  }
+
+  @override
+  String repMessageVerify(String counselor, String client, String profileId) {
+    return 'Assalam o Alaikum, I am Nikah Counselor $counselor. Please get my client $client (Profile # $profileId) verified and complete their payment.';
+  }
+
+  @override
+  String get whatsappOpenFailed => 'Could not open WhatsApp.';
+
+  @override
+  String get vsNotRegistered => 'Not registered';
+
+  @override
+  String get vsPending => 'Verification pending';
+
+  @override
+  String get vsRejected => 'Verification rejected';
+
+  @override
+  String get vsVerified => 'Verified — start work';
+
+  @override
+  String get vsNotRegisteredExplain =>
+      'This client is not registered yet. Register them first — then customer service will verify them.';
+
+  @override
+  String get vsRegisterButton => 'Register';
+
+  @override
+  String get vsPendingExplain =>
+      'Customer service hasn\'t verified this client yet. Don\'t send matches yet — ask customer service to verify them and take the payment.';
+
+  @override
+  String get vsTellRepresentative => 'Tell representative';
+
+  @override
+  String get vsRejectedExplain =>
+      'Customer service rejected this verification. Talk to them to find out why and fix it.';
+
+  @override
+  String get vsVerifiedExplain =>
+      'Verified and paid. Ask their preferences, offer a package and find matches.';
+
+  @override
+  String get vsLockedTitle => 'Locked until verified';
+
+  @override
+  String get vsLockedExplain =>
+      'Matches can only be chosen and sent once customer service has verified this client.';
+
+  @override
+  String get helpWhatToDo => 'What to do here';
+
+  @override
+  String get helpBeCareful => 'Be careful';
+
+  @override
+  String get helpGotIt => 'Got it';
+
+  @override
+  String get helpStripLabel => 'What do I do here? Tap to see';
+
+  @override
+  String get clientTabProposals => 'Proposals';
+
+  @override
+  String get clientTabMessages => 'Messages';
+
+  @override
+  String get requirementsScreenTitle => 'Match preferences';
+
+  @override
+  String get reqMinAge => 'Minimum age';
+
+  @override
+  String get reqMaxAge => 'Maximum age';
+
+  @override
+  String get reqCity => 'Preferred city';
+
+  @override
+  String get reqSect => 'Preferred sect';
+
+  @override
+  String get reqEducation => 'Preferred education';
+
+  @override
+  String get reqMaritalStatus => 'Preferred marital status';
+
+  @override
+  String get reqIncome => 'Preferred income / business worth';
+
+  @override
+  String get reqOther => 'Other preferences';
+
+  @override
+  String reqFilledCount(int count) {
+    return '$count preferences saved';
+  }
+
+  @override
+  String get reqNotFilled => 'Not filled yet — tap to ask the client';
+
+  @override
+  String get maritalNeverMarried => 'Never married';
+
+  @override
+  String get maritalDivorced => 'Divorced';
+
+  @override
+  String get maritalWidowed => 'Widowed';
+
+  @override
+  String get maritalSeparated => 'Separated';
+
+  @override
+  String get maritalMarried => 'Married';
+
+  @override
+  String get clientDetailsSection => 'Client\'s details (name, phone, status)';
+
+  @override
+  String get genderMale => 'Male';
+
+  @override
+  String get genderFemale => 'Female';
+
+  @override
+  String get pkgActive => 'Package active';
+
+  @override
+  String get pkgUnderReview => 'Package payment under review';
+
+  @override
+  String get pkgUnderReviewSub => 'Admin will confirm shortly';
+
+  @override
+  String get pkgRejected => 'Package payment rejected';
+
+  @override
+  String get pkgRejectedSub => 'Submit a new payment';
+
+  @override
+  String get pkgNone => 'No package yet';
+
+  @override
+  String get pkgNoneSub => 'Tell the client about the packages and select one';
+
+  @override
+  String get pkgRetry => 'Try again';
+
+  @override
+  String get pkgSelect => 'Select package';
+
+  @override
+  String get appInactiveTitle => 'Not using the member app';
+
+  @override
+  String get appInactiveSub => 'Talk on WhatsApp or by phone for now';
+
+  @override
+  String get appActiveTitle => 'Active in the member app';
+
+  @override
+  String appActiveSub(String time) {
+    return 'Last seen $time';
+  }
+
+  @override
+  String agoMinutes(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String agoHours(int count) {
+    return '$count hr ago';
+  }
+
+  @override
+  String agoDays(int count) {
+    return '$count days ago';
+  }
+
+  @override
+  String get shareCandidateTitle => 'Match profile';
+
+  @override
+  String get shareAge => 'Age';
+
+  @override
+  String get shareCity => 'City';
+
+  @override
+  String get shareMaritalStatus => 'Marital status';
+
+  @override
+  String get shareHeight => 'Height';
+
+  @override
+  String get shareSect => 'Sect';
+
+  @override
+  String get shareEducation => 'Education';
+
+  @override
+  String get shareProfession => 'Profession';
+
+  @override
+  String get shareFooter => 'Shared via Sallaamti Nikah Counselor';
+
+  @override
+  String candidateAgeCity(String age, String city) {
+    return '$age yrs, $city';
+  }
+
+  @override
+  String batchNumber(String number) {
+    return 'Batch #$number';
+  }
+
+  @override
+  String get proposalsEmpty =>
+      'No proposals yet. In Shortlist, press \"Mark final\" on a match the client likes — it will appear here.';
+
+  @override
+  String get proposalInterested => 'Client is interested';
+
+  @override
+  String get proposalNotInterested => 'Client not interested';
+
+  @override
+  String get proposalAwaiting => 'Waiting for reply';
+
+  @override
+  String get proposalNotSent => 'Not sent yet';
+
+  @override
+  String get walkInNeedChildren =>
+      'Please say whether the client has children.';
+
+  @override
+  String get walkInNeedLivingSituation =>
+      'Please say who the client currently lives with.';
+
+  @override
+  String get walkInRegisteredTitle => 'Registration complete';
+
+  @override
+  String get walkInPendingExplain =>
+      'Customer service will now call the client, verify them and take the verification payment. Until then, don\'t send matches. Press the button below to tell customer service.';
+
+  @override
+  String get walkInFillPreferences => 'Fill match preferences now';
+
+  @override
+  String get walkInBackToClient => 'Back to client\'s page';
+
+  @override
+  String get walkInCnicNote =>
+      'CNIC and photo aren\'t collected here — customer service collects them when they call the client to verify.';
+
+  @override
+  String profileNumber(String id) {
+    return 'Profile #$id';
+  }
+
+  @override
+  String get leadStatusNew => 'New';
+
+  @override
+  String get leadStatusContacted => 'Contacted';
+
+  @override
+  String get leadStatusInterested => 'Interested';
+
+  @override
+  String get leadStatusRegistered => 'Registered';
+
+  @override
+  String get leadStatusNotInterested => 'Not interested';
+
+  @override
+  String get leadStatusClosed => 'Closed';
+
+  @override
+  String get perfPackagesSold => 'Packages sold';
+
+  @override
+  String get perfVerifiedClients => 'Verified clients';
+
+  @override
+  String get perfIntroduced => 'Clients introduced';
+
+  @override
+  String get perfProposals => 'Proposals sent';
+
+  @override
+  String get perfMutualInterests => 'Mutual interests';
+
+  @override
+  String get perfReferrals => 'Referrals';
+
+  @override
+  String get perfPackageConversion => 'Package conversion';
+
+  @override
+  String get perfScoreExplain =>
+      'Your Quality Score is the share of your verified clients who bought a package.';
+
+  @override
+  String get navToday => 'Today\'s work';
+
+  @override
+  String get navMatches => 'Matches';
+
+  @override
+  String get navHelpMore => 'Help & more';
+
+  @override
+  String todayGreeting(String name) {
+    return 'Assalam o Alaikum, $name';
+  }
+
+  @override
+  String todayTaskCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'You have $count tasks today',
+      one: 'You have 1 task today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get todayNoTasks => 'No tasks right now';
+
+  @override
+  String get todayAllDone => 'All done! Add a new client when you get one.';
+
+  @override
+  String get todayMyReport => 'My report';
+
+  @override
+  String get taskCall => 'Call now';
+
+  @override
+  String get taskCallSub => 'Call today and update their status';
+
+  @override
+  String get taskRegisterSub => 'Not registered yet';
+
+  @override
+  String get taskVerifySub => 'Waiting for customer service to verify';
+
+  @override
+  String get taskRequirements => 'Ask preferences';
+
+  @override
+  String get taskRequirementsSub => 'Ask what kind of match they want';
+
+  @override
+  String get taskPackageSub => 'Verified — offer a package';
+
+  @override
+  String get taskShortlist => 'Find matches';
+
+  @override
+  String get taskShortlistSub => 'Choose matches for this client';
+
+  @override
+  String get taskSend => 'Send matches';
+
+  @override
+  String get taskSendSub => 'Matches chosen — send them to the client';
+
+  @override
+  String get taskOpen => 'Open';
+
+  @override
+  String get taskOpenSub => 'Open the client\'s page';
+
+  @override
+  String get browseOpenInterests => 'People interested in your clients';
+
+  @override
+  String get moreContactRepresentative => 'Customer service (WhatsApp)';
+
+  @override
+  String get moreContactRepresentativeSub =>
+      'For verification, payments or any help';
+
+  @override
+  String get coachHelpStrip =>
+      'Stuck on any screen? Tap this strip — it tells you what to do there.';
+
+  @override
+  String get coachTaskButton =>
+      'This is your work for today. Just press the big button on each card.';
+
+  @override
+  String get coachClientsColours =>
+      'The colour on each client tells you what to do: green = start work, orange = wait for verification.';
+
+  @override
+  String get coachAddClient => 'Got a new client? Press here to add them.';
+
+  @override
+  String get coachRoad =>
+      'This is the client\'s journey. Green ticks are done; the glowing circle is the step to do now.';
+
+  @override
+  String get coachBanner =>
+      'This coloured box tells you what to do next. Press its button.';
+
+  @override
+  String get coachNext => 'Next';
+
+  @override
+  String get coachDone => 'Got it';
+
+  @override
+  String get moreReplayTours => 'Show the hand guide again';
+
+  @override
+  String get moreReplayToursDone =>
+      'Done — the guide will show again on each screen.';
+
+  @override
+  String get roadTitle => 'Client\'s journey';
+
+  @override
+  String get roadAdded => 'Added';
+
+  @override
+  String get roadRegistered => 'Registered';
+
+  @override
+  String get roadVerified => 'Verified';
+
+  @override
+  String get roadPreferences => 'Preferences';
+
+  @override
+  String get roadPackage => 'Package';
+
+  @override
+  String get roadSent => 'Matches sent';
+
+  @override
+  String get createNameRequired => 'Please write the client\'s name';
+
+  @override
+  String get createWhereFrom => 'Where did this client come from?';
+
+  @override
+  String get createMoreDetails => 'More details (optional)';
+
+  @override
+  String get srcWhatsapp => 'WhatsApp';
+
+  @override
+  String get srcFacebook => 'Facebook';
+
+  @override
+  String get srcInstagram => 'Instagram';
+
+  @override
+  String get srcReferral => 'Referral';
+
+  @override
+  String get srcWebsite => 'Website';
+
+  @override
+  String get srcPhone => 'Phone call';
+
+  @override
+  String get srcWalkIn => 'Walk-in';
+
+  @override
+  String get srcManual => 'Other';
+
+  @override
+  String reqAgePreset(int min, int max) {
+    return '$min–$max yrs';
+  }
+
+  @override
+  String get reqAny => 'Any';
 }

@@ -67,13 +67,16 @@ class PerformanceScreen extends ConsumerWidget {
                   crossAxisSpacing: 12,
                   childAspectRatio: 1.8,
                   children: [
+                    // Packages lead (owner, 28 Nov 2026): a counselor is
+                    // measured on packages sold; verification is customer
+                    // service's job now. Falls back for an older backend.
                     for (final entry in {
-                      'Introduced': stats['introduced'],
-                      'Verified': stats['verified'],
-                      'Paid': stats['paid'],
-                      'Clients': stats['matchmaking_clients'],
-                      'Proposals': stats['proposals'],
-                      'Mutual Interests': stats['mutual_interests'],
+                      l10n.perfPackagesSold: stats['packages_sold'] ?? stats['matchmaking_clients'],
+                      l10n.perfVerifiedClients: stats['eligible_clients'] ?? stats['verified'],
+                      l10n.perfIntroduced: stats['introduced'],
+                      l10n.perfProposals: stats['proposals'],
+                      l10n.perfMutualInterests: stats['mutual_interests'],
+                      l10n.perfReferrals: stats['referrals'],
                     }.entries)
                       Card(
                         child: Padding(
@@ -83,7 +86,7 @@ class PerformanceScreen extends ConsumerWidget {
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Text('${entry.value}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
-                              Text(entry.key, style: TextStyle(fontSize: 11, color: Colors.grey.shade600)),
+                              Text(entry.key, style: TextStyle(fontSize: 13, color: Colors.grey.shade700)),
                             ],
                           ),
                         ),
@@ -92,9 +95,11 @@ class PerformanceScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 20),
                 if (score['overall'] != null) ...[
-                  _ScoreBar(label: l10n.performanceVerificationRate, value: score['verification_rate'] as int?, color: accent),
-                  _ScoreBar(label: l10n.performancePaidConversion, value: score['paid_conversion_rate'] as int?, color: accent),
-                  _ScoreBar(label: l10n.performanceCompliance, value: score['compliance_rate'] as int?, color: accent),
+                  _ScoreBar(label: l10n.perfPackageConversion, value: (score['package_conversion_rate'] ?? score['overall']) as int?, color: accent),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(l10n.perfScoreExplain, style: TextStyle(fontSize: 13, color: Colors.grey.shade700)),
+                  ),
                 ],
                 const SizedBox(height: 20),
                 Card(
@@ -177,10 +182,10 @@ class _LevelProgressCard extends StatelessWidget {
             Text('$badge ${l10n.performanceNextLevel(nextLevelLabel)}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
             const SizedBox(height: 12),
             _RequirementRow(
-              label: l10n.performanceVerifiedProfiles,
-              current: progress['verified']['current'] as int,
-              needed: progress['verified']['needed'] as int,
-              met: progress['verified']['met'] as bool,
+              label: l10n.perfPackagesSold,
+              current: (progress['packages'] ?? progress['verified'])['current'] as int,
+              needed: (progress['packages'] ?? progress['verified'])['needed'] as int,
+              met: (progress['packages'] ?? progress['verified'])['met'] as bool,
               accent: accent,
             ),
             _RequirementRow(

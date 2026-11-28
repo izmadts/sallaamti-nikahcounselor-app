@@ -1,12 +1,10 @@
 {
   "@@locale": "ur",
-
   "appName": "سلامتی نکاح کاؤنسلر",
   "chooseLanguage": "اپنی زبان منتخب کریں",
   "english": "English",
   "urdu": "اردو",
   "continueLabel": "آگے بڑھیں",
-
   "loginTitle": "نکاح کاؤنسلر لاگ ان",
   "loginSubtitle": "وہی ای میل/فون اور پاسورڈ درج کریں جو آپ کو سرٹیفیکیشن کے وقت دیا گیا تھا۔",
   "emailOrPhone": "ای میل یا فون نمبر",
@@ -19,14 +17,17 @@
   "pendingApprovalTitle": "درخواست زیرِ جائزہ ہے",
   "pendingApprovalMessage": "آپ کی درخواست ابھی ہماری ٹیم کے زیرِ جائزہ ہے۔ سرٹیفائیڈ ہوتے ہی آپ کو ایپ تک مکمل رسائی مل جائے گی۔",
   "pendingApprovalContactWhatsapp": "واٹس ایپ پر سپورٹ سے رابطہ کریں",
-
   "forgotPassword": "پاسورڈ بھول گئے؟",
   "forgotPasswordTitle": "پاسورڈ دوبارہ ترتیب دیں",
   "forgotPasswordIntro": "اپنے کاؤنسلر اکاؤنٹ کا ای میل پتہ درج کریں، ہم آپ کو 6 ہندسوں کا کوڈ بھیجیں گے۔",
   "sendResetCode": "کوڈ بھیجیں",
   "resetCodeSentTo": "اگر یہ پتہ رجسٹرڈ ہے تو ہم نے {email} پر 6 ہندسوں کا کوڈ بھیج دیا ہے۔ یہ 10 منٹ میں ختم ہو جائے گا۔",
   "@resetCodeSentTo": {
-    "placeholders": { "email": { "type": "String" } }
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
   },
   "resetCode": "ری سیٹ کوڈ",
   "newPassword": "نیا پاسورڈ",
@@ -39,7 +40,6 @@
   "fieldRequired": "یہ خانہ ضروری ہے",
   "backToLogin": "لاگ ان پر واپس جائیں",
   "useADifferentEmail": "کوئی اور ای میل استعمال کریں",
-
   "applyTitle": "نکاح کاؤنسلر بنیں",
   "applySubtitle": "یہ فارم مکمل کریں، ہماری ٹیم آپ کی درخواست کا جائزہ لے گی۔ منظوری اور سرٹیفیکیشن کے بعد آپ لاگ ان کر کے کام شروع کر سکیں گے۔",
   "applyWhatsappLabel": "واٹس ایپ نمبر (اگر مختلف ہو)",
@@ -68,7 +68,6 @@
   "applyInvalidNumber": "ایک درست نمبر درج کریں۔",
   "applySubmit": "درخواست جمع کروائیں",
   "applySubmitted": "شکریہ! آپ کی درخواست موصول ہو گئی ہے — ہماری ٹیم جائزہ لے کر جلد رابطہ کرے گی۔",
-
   "dashboardTitle": "ڈیش بورڈ",
   "statNewLeads": "نئے کلائنٹس",
   "statFollowUpsDue": "فالو اپ باقی",
@@ -80,13 +79,11 @@
   "recentActivityTitle": "حالیہ سرگرمی",
   "noFollowUpsDue": "ابھی کوئی فالو اپ باقی نہیں۔",
   "noRecentActivity": "ابھی کوئی سرگرمی نہیں۔",
-
   "navDashboard": "ڈیش بورڈ",
   "navClients": "کلائنٹس",
   "navBrowse": "پروفائلز دیکھیں",
   "navInterests": "دلچسپیاں",
   "navMore": "مزید",
-
   "clientsTitle": "میرے کلائنٹس",
   "clientsSearchHint": "نام، فون، ای میل تلاش کریں",
   "clientsFilterStatus": "حالت",
@@ -104,19 +101,15 @@
   "clientFollowUpLabel": "اگلا فالو اپ",
   "clientSave": "محفوظ کریں",
   "clientSaved": "کلائنٹ محفوظ ہو گیا۔",
-
   "clientTabOverview": "خلاصہ",
   "clientTabRequirements": "ضروریات",
   "clientTabShortlist": "شارٹ لسٹ",
   "clientTabConsent": "رضامندی",
   "clientTabBatches": "تجاویز",
-
   "convertToProfile": "نکاح پروفائل رجسٹر کریں",
   "profileAlreadyLinked": "نکاح پروفائل جڑا ہوا ہے",
   "viewProfile": "پروفائل دیکھیں",
-
   "requirementsSaved": "ضروریات محفوظ ہو گئیں۔",
-
   "shortlistTitle": "شارٹ لسٹ",
   "shortlistEmpty": "ابھی کوئی پروفائل شارٹ لسٹ نہیں کی گئی۔",
   "shortlistAdd": "شارٹ لسٹ میں شامل کریں",
@@ -126,7 +119,6 @@
   "shortlistMarkFinalExplain": "کلائنٹ کی رضامندی ریکارڈ کرے گا اور یہ امیدوار براہِ راست تجاویز میں منتقل ہو جائے گا۔",
   "shortlistFinalized": "امیدوار حتمی قرار دیا گیا — تجاویز میں منتقل ہو گیا۔",
   "shortlistNoteLabel": "نوٹ (اختیاری)",
-
   "consentTitle": "رضامندی",
   "consentRecord": "رضامندی درج کریں",
   "consentRequest": "لنک کے ذریعے پوچھیں",
@@ -136,7 +128,6 @@
   "consentActive": "فعال",
   "consentRevoked": "منسوخ شدہ",
   "consentPending": "کلائنٹ کے جواب کا انتظار",
-
   "loginPasswordTitle": "کلائنٹ لاگ ان پاس ورڈ",
   "loginPasswordExplain": "کلائنٹ کے خود سیلامتی ایپ میں لاگ ان کرنے کے لیے ایک عارضی پاس ورڈ سیٹ کریں۔ پہلی بار لاگ ان پر انہیں اپنا پاس ورڈ چننے کو کہا جائے گا۔",
   "loginPasswordSet": "لاگ ان پاس ورڈ سیٹ کریں",
@@ -151,7 +142,6 @@
   "newCredentialsCopy": "لاگ ان کاپی کریں",
   "newCredentialsCopied": "کاپی ہو گیا — اب واٹس ایپ میں پیسٹ کریں",
   "newCredentialsOpenStore": "پلے اسٹور لنک کھولیں",
-
   "batchesTitle": "تجاویز کے گروپ",
   "batchesNew": "نیا گروپ",
   "batchAddCandidate": "امیدوار شامل کریں",
@@ -162,7 +152,6 @@
   "batchFinalMatchTitle": "حتمی رشتہ — کلائنٹ کو پسند آیا",
   "shareLink": "لنک بھیجیں",
   "regenerateLink": "نیا لنک بنائیں",
-
   "walkInWizardTitle": "نکاح پروفائل رجسٹر کریں",
   "walkInStepAccount": "اکاؤنٹ",
   "walkInStepBasic": "بنیادی تفصیلات",
@@ -182,7 +171,6 @@
   "walkInPaymentReferenceLabel": "حوالہ نمبر (اختیاری)",
   "walkInPaymentScreenshotLabel": "ادائیگی کی رسید کی تصویر",
   "walkInSubmitPayment": "ادائیگی جمع کروائیں",
-
   "browseTitle": "پروفائلز دیکھیں",
   "browseFilterGender": "جنس",
   "browseFilterCity": "شہر",
@@ -191,19 +179,16 @@
   "browseRequestContact": "رابطہ نمبر کی درخواست دیں",
   "browseRequestSent": "درخواست ایڈمن کو بھیج دی گئی۔",
   "browseEmpty": "ان فلٹرز سے کوئی پروفائل نہیں ملی۔",
-
   "interestsTitle": "باہمی دلچسپی کا انباکس",
   "interestsEmpty": "ابھی کوئی زیرِ التوا دلچسپی نہیں۔",
   "interestAccept": "قبول کریں",
   "interestDecline": "مسترد کریں",
-
   "commissionTitle": "میرا کمیشن",
   "commissionPending": "زیرِ التوا",
   "commissionApproved": "منظور شدہ",
   "commissionPaid": "ادا شدہ",
   "commissionEmpty": "ابھی کوئی کمیشن انٹری نہیں۔",
   "commissionFlagged": "نشان زد",
-
   "performanceTitle": "میری کارکردگی",
   "performanceQualityScore": "کوالٹی سکور",
   "performanceVerificationRate": "تصدیق کی شرح",
@@ -211,69 +196,87 @@
   "performanceCompliance": "شفافیت",
   "performanceCommissionEarned": "کل کمائی گئی کمیشن",
   "performanceNextLevel": "اگلی سطح: {level}",
-  "@performanceNextLevel": {"placeholders": {"level": {"type": "String"}}},
+  "@performanceNextLevel": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
   "performanceMaxLevel": "آپ سب سے اونچی سطح پر پہنچ چکے ہیں 🎉",
   "performanceVerifiedProfiles": "تصدیق شدہ پروفائلز",
   "performanceDaysAsCounselor": "کاؤنسلر کے طور پر دن",
   "performanceCommissionByLevel": "سطح کے مطابق کمیشن",
-  "performanceCommissionByLevelSubtitle": "تصدیق شدہ پروفائل کی کمیشن شرح — ایڈمن مقرر کرتا ہے، سطح بڑھنے پر خودکار اپ ڈیٹ ہوتی ہے۔",
+  "performanceCommissionByLevelSubtitle": "پیکج کی کمیشن شرح — ایڈمن مقرر کرتا ہے، لیول بڑھنے پر خود بڑھ جاتی ہے۔",
   "performanceCurrentLevelTag": "آپ کی سطح",
   "performanceNotCertifiedYet": "آپ کی نکاح مشیر سرٹیفیکیشن ابھی ریکارڈ میں نہیں ہے — اگر یہ غلط لگے تو ایڈمن سے رابطہ کریں۔",
-
   "referralTitle": "میرا ریفرل",
   "referralCode": "کاؤنسلر کوڈ",
   "referralLink": "ریفرل لنک",
   "referralCopy": "لنک کاپی کریں",
   "referralShare": "بھیجیں",
   "referralCount": "ریفرل سے رجسٹریشن",
-
   "applicationTitle": "میری سرٹیفیکیشن",
   "applicationLevel": "درجہ",
   "applicationCounselorCode": "کاؤنسلر آئی ڈی",
   "applicationAgreementAccepted": "معاہدہ اور رازداری قبول شدہ",
   "applicationNotAccepted": "ابھی قبول نہیں کیا گیا",
-
   "certificateTitle": "نکاح مشیر آئی ڈی کارڈ",
   "certificateDownload": "سرٹیفکیٹ پی ڈی ایف ڈاؤن لوڈ کریں",
   "certificateCardSectionTitle": "فزیکل کارڈ",
   "certificateCardRequested": "درخواست {date} کو دی گئی — ایڈمن پرنٹ کر کے بھیجے گا",
-  "@certificateCardRequested": {"placeholders": {"date": {"type": "String"}}},
+  "@certificateCardRequested": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "certificateCardDispatched": "{date} کو بھیج دیا گیا",
-  "@certificateCardDispatched": {"placeholders": {"date": {"type": "String"}}},
+  "@certificateCardDispatched": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "certificateRequestCard": "کارڈ بھیجنے کی درخواست کریں",
-
   "paymentAccountsTitle": "سلامتی بینک اکاؤنٹس",
   "paymentAccountsSubtitle": "یہ تفصیلات کسی ایسے کلائنٹ کے ساتھ شیئر کریں جو جاز کیش، ایزی پیسہ، یا بینک ٹرانسفر سے ادائیگی کر رہا ہو۔",
   "paymentAccountsCopied": "کلپ بورڈ پر کاپی ہو گیا",
   "paymentAccountsEmpty": "ابھی تک کوئی ادائیگی اکاؤنٹ مقرر نہیں کیا گیا۔",
-
   "packagesTitle": "نکاح پیکجز",
   "packagesSubtitle": "موجودہ پیکجز اور ہر ایک میں کیا شامل ہے — وہی تفصیلات جو کلائنٹ کو پیکج منتخب کرتے وقت نظر آتی ہیں۔",
   "packagesEmpty": "ابھی تک کوئی پیکج مقرر نہیں کیا گیا۔",
   "packagesOneTime": "یک وقتی",
   "packagesDays": "{count} دن",
   "@packagesDays": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
   "packagesUnlimitedProposals": "لامحدود تجاویز",
   "packagesProposalLimit": "{count} تجاویز",
   "@packagesProposalLimit": {
-    "placeholders": { "count": { "type": "int" } }
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   },
-
   "errorGeneric": "کچھ غلط ہو گیا۔ دوبارہ کوشش کریں۔",
   "errorNetwork": "انٹرنیٹ سے رابطہ نہیں ہو سکا۔ اپنا انٹرنیٹ چیک کریں۔",
   "retry": "دوبارہ کوشش کریں",
   "cancel": "منسوخ کریں",
   "confirm": "تصدیق کریں",
   "loading": "لوڈ ہو رہا ہے…",
-
   "notificationsTitle": "اطلاعات",
   "notificationsEmpty": "آپ کا سب کچھ مکمل ہے — ابھی کچھ بھی توجہ طلب نہیں۔",
   "notificationsFollowUpsSection": "فالو اپ باقی",
   "notificationsActivitySection": "حالیہ سرگرمی",
   "guideTitle": "نکاح مشیر گائیڈ",
-
   "featureLockedTitle": "ابھی نہیں کھلا",
   "featureLockedMessage": "یہ سہولت اگلے مرحلے میں کھلے گی",
   "moreTrainingGuide": "ٹریننگ گائیڈ اور کوئز",
@@ -284,12 +287,167 @@
   "trainingQuizSubmit": "جمع کروائیں",
   "trainingQuizScoreResult": "آپ نے {score}/{total} اسکور کیا",
   "@trainingQuizScoreResult": {
-    "placeholders": { "score": { "type": "int" }, "total": { "type": "int" } }
+    "placeholders": {
+      "score": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "trainingQuizPassed": "کامیاب!",
   "trainingQuizFailed": "ابھی پاس نہیں ہوا — گائیڈ دوبارہ پڑھیں اور کسی بھی وقت اسیسمنٹ دوبارہ دیں۔",
   "trainingQuizPromoted": "🎉 اب آپ Assessed ہیں — مزید سہولیات کھل گئی ہیں!",
   "trainingQuizViewAttempts": "میری پچھلی کوششیں",
   "trainingQuizNoAttempts": "ابھی تک کوئی کوشش نہیں۔",
-  "trainingQuizRetake": "دوبارہ دیں"
+  "trainingQuizRetake": "دوبارہ دیں",
+  "repMessageGeneral": "السلام علیکم، میں نکاح کاؤنسلر {counselor} ہوں۔ مجھے کچھ مدد چاہیے۔",
+  "repMessageVerify": "السلام علیکم، میں نکاح کاؤنسلر {counselor} ہوں۔ میرے کلائنٹ {client} (پروفائل نمبر {profileId}) کی تصدیق اور ادائیگی کروا دیں۔",
+  "whatsappOpenFailed": "واٹس ایپ نہیں کھل سکا۔",
+  "vsNotRegistered": "رجسٹر نہیں ہوا",
+  "vsPending": "تصدیق باقی",
+  "vsRejected": "تصدیق رد ہو گئی",
+  "vsVerified": "تصدیق شدہ — کام شروع کریں",
+  "vsNotRegisteredExplain": "یہ کلائنٹ ابھی رجسٹر نہیں ہوا۔ پہلے رجسٹر کریں — پھر کسٹمر سروس تصدیق کرے گی۔",
+  "vsRegisterButton": "رجسٹر کریں",
+  "vsPendingExplain": "کسٹمر سروس نے ابھی اس کلائنٹ کی تصدیق نہیں کی۔ ابھی رشتے نہ بھیجیں — کسٹمر سروس سے تصدیق اور ادائیگی کروائیں۔",
+  "vsTellRepresentative": "نمائندے کو بتائیں",
+  "vsRejectedExplain": "کسٹمر سروس نے تصدیق رد کر دی ہے۔ وجہ جاننے اور ٹھیک کرنے کے لیے ان سے بات کریں۔",
+  "vsVerifiedExplain": "تصدیق اور ادائیگی مکمل۔ پسند پوچھیں، پیکج بتائیں اور رشتے ڈھونڈیں۔",
+  "vsLockedTitle": "تصدیق تک بند ہے",
+  "vsLockedExplain": "رشتے صرف تب چنے اور بھیجے جا سکتے ہیں جب کسٹمر سروس اس کلائنٹ کی تصدیق کر دے۔",
+  "helpWhatToDo": "یہاں کیا کرنا ہے",
+  "helpBeCareful": "احتیاط",
+  "helpGotIt": "سمجھ گیا",
+  "helpStripLabel": "یہاں کیا کرنا ہے؟ دیکھنے کے لیے دبائیں",
+  "clientTabProposals": "تجاویز",
+  "clientTabMessages": "پیغامات",
+  "requirementsScreenTitle": "رشتے کی پسند",
+  "reqMinAge": "کم سے کم عمر",
+  "reqMaxAge": "زیادہ سے زیادہ عمر",
+  "reqCity": "پسندیدہ شہر",
+  "reqSect": "پسندیدہ مسلک",
+  "reqEducation": "پسندیدہ تعلیم",
+  "reqMaritalStatus": "پسندیدہ ازدواجی حیثیت",
+  "reqIncome": "پسندیدہ آمدنی / کاروبار",
+  "reqOther": "دیگر پسند",
+  "reqFilledCount": "{count} پسند محفوظ ہیں",
+  "reqNotFilled": "ابھی نہیں بھری — کلائنٹ سے پوچھ کر بھریں",
+  "maritalNeverMarried": "غیر شادی شدہ",
+  "maritalDivorced": "طلاق یافتہ",
+  "maritalWidowed": "بیوہ / رنڈوا",
+  "maritalSeparated": "علیحدہ",
+  "maritalMarried": "شادی شدہ",
+  "clientDetailsSection": "کلائنٹ کی معلومات (نام، فون، حیثیت)",
+  "genderMale": "مرد",
+  "genderFemale": "عورت",
+  "pkgActive": "پیکج فعال ہے",
+  "pkgUnderReview": "پیکج کی ادائیگی زیرِ جائزہ",
+  "pkgUnderReviewSub": "ایڈمن جلد تصدیق کرے گا",
+  "pkgRejected": "پیکج کی ادائیگی رد ہو گئی",
+  "pkgRejectedSub": "نئی ادائیگی جمع کروائیں",
+  "pkgNone": "ابھی کوئی پیکج نہیں",
+  "pkgNoneSub": "کلائنٹ کو پیکج بتائیں اور ایک منتخب کریں",
+  "pkgRetry": "دوبارہ",
+  "pkgSelect": "پیکج منتخب کریں",
+  "appInactiveTitle": "ممبر ایپ استعمال نہیں کر رہے",
+  "appInactiveSub": "فی الحال واٹس ایپ یا فون پر بات کریں",
+  "appActiveTitle": "ممبر ایپ میں فعال",
+  "appActiveSub": "آخری بار {time}",
+  "agoMinutes": "{count} منٹ پہلے",
+  "agoHours": "{count} گھنٹے پہلے",
+  "agoDays": "{count} دن پہلے",
+  "shareCandidateTitle": "رشتے کی تفصیل",
+  "shareAge": "عمر",
+  "shareCity": "شہر",
+  "shareMaritalStatus": "ازدواجی حیثیت",
+  "shareHeight": "قد",
+  "shareSect": "مسلک",
+  "shareEducation": "تعلیم",
+  "shareProfession": "پیشہ",
+  "shareFooter": "سلامتی نکاح کاؤنسلر کے ذریعے بھیجا گیا",
+  "candidateAgeCity": "{age} سال، {city}",
+  "batchNumber": "گروپ نمبر {number}",
+  "proposalsEmpty": "ابھی کوئی تجویز نہیں۔ شارٹ لسٹ میں کلائنٹ کی پسند کے رشتے پر \"حتمی قرار دیں\" دبائیں — وہ یہاں آ جائے گا۔",
+  "proposalInterested": "کلائنٹ کو پسند ہے",
+  "proposalNotInterested": "کلائنٹ کو پسند نہیں",
+  "proposalAwaiting": "جواب کا انتظار",
+  "proposalNotSent": "ابھی نہیں بھیجا",
+  "walkInNeedChildren": "بتائیں کہ کلائنٹ کے بچے ہیں یا نہیں۔",
+  "walkInNeedLivingSituation": "بتائیں کہ کلائنٹ اس وقت کس کے ساتھ رہتا ہے۔",
+  "walkInRegisteredTitle": "رجسٹریشن مکمل",
+  "walkInPendingExplain": "اب کسٹمر سروس کلائنٹ کو فون کر کے تصدیق کرے گی اور تصدیقی فیس لے گی۔ تب تک رشتے نہ بھیجیں۔ کسٹمر سروس کو بتانے کے لیے نیچے بٹن دبائیں۔",
+  "walkInFillPreferences": "ابھی رشتے کی پسند بھریں",
+  "walkInBackToClient": "کلائنٹ کے صفحے پر واپس",
+  "walkInCnicNote": "شناختی کارڈ اور تصویر یہاں نہیں لی جاتی — کسٹمر سروس تصدیق کے لیے فون کرتے وقت خود لیتی ہے۔",
+  "profileNumber": "پروفائل نمبر {id}",
+  "leadStatusNew": "نیا",
+  "leadStatusContacted": "رابطہ ہو گیا",
+  "leadStatusInterested": "دلچسپی ہے",
+  "leadStatusRegistered": "رجسٹرڈ",
+  "leadStatusNotInterested": "دلچسپی نہیں",
+  "leadStatusClosed": "بند",
+  "perfPackagesSold": "بکے ہوئے پیکج",
+  "perfVerifiedClients": "تصدیق شدہ کلائنٹ",
+  "perfIntroduced": "متعارف کروائے گئے کلائنٹ",
+  "perfProposals": "بھیجی گئی تجاویز",
+  "perfMutualInterests": "دونوں طرف دلچسپی",
+  "perfReferrals": "ریفرل",
+  "perfPackageConversion": "پیکج کی شرح",
+  "perfScoreExplain": "آپ کا کوالٹی سکور یہ ہے کہ آپ کے تصدیق شدہ کلائنٹس میں سے کتنوں نے پیکج لیا۔",
+  "navToday": "آج کا کام",
+  "navMatches": "رشتے",
+  "navHelpMore": "مدد اور مزید",
+  "todayGreeting": "السلام علیکم، {name}",
+  "todayTaskCount": "{count, plural, =1{آج آپ کا 1 کام ہے} other{آج آپ کے {count} کام ہیں}}",
+  "todayNoTasks": "ابھی کوئی کام نہیں",
+  "todayAllDone": "سب کام ہو گئے! نیا کلائنٹ ملے تو یہاں شامل کریں۔",
+  "todayMyReport": "میری رپورٹ",
+  "taskCall": "فون کریں",
+  "taskCallSub": "آج فون کر کے حیثیت بدلیں",
+  "taskRegisterSub": "ابھی رجسٹر نہیں ہوا",
+  "taskVerifySub": "کسٹمر سروس کی تصدیق کا انتظار",
+  "taskRequirements": "پسند پوچھیں",
+  "taskRequirementsSub": "پوچھیں کیسا رشتہ چاہیے",
+  "taskPackageSub": "تصدیق ہو گئی — پیکج بتائیں",
+  "taskShortlist": "رشتے ڈھونڈیں",
+  "taskShortlistSub": "اس کلائنٹ کے لیے رشتے چنیں",
+  "taskSend": "رشتے بھیجیں",
+  "taskSendSub": "رشتے چن لیے — کلائنٹ کو بھیجیں",
+  "taskOpen": "کھولیں",
+  "taskOpenSub": "کلائنٹ کا صفحہ کھولیں",
+  "browseOpenInterests": "آپ کے کلائنٹس میں دلچسپی رکھنے والے",
+  "moreContactRepresentative": "کسٹمر سروس (واٹس ایپ)",
+  "moreContactRepresentativeSub": "تصدیق، ادائیگی یا کسی بھی مدد کے لیے",
+  "coachHelpStrip": "کسی بھی سکرین پر سمجھ نہ آئے تو یہ پٹی دبائیں — یہ بتاتی ہے کہ وہاں کیا کرنا ہے۔",
+  "coachTaskButton": "یہ آپ کا آج کا کام ہے۔ ہر کارڈ پر بس بڑا بٹن دبائیں۔",
+  "coachClientsColours": "ہر کلائنٹ کا رنگ بتاتا ہے کیا کرنا ہے: سبز = کام شروع کریں، نارنجی = تصدیق کا انتظار۔",
+  "coachAddClient": "نیا کلائنٹ ملا؟ اسے شامل کرنے کے لیے یہاں دبائیں۔",
+  "coachRoad": "یہ کلائنٹ کا سفر ہے۔ سبز نشان ہو چکے؛ چمکتا دائرہ وہ قدم ہے جو ابھی کرنا ہے۔",
+  "coachBanner": "یہ رنگین خانہ بتاتا ہے کہ اب کیا کرنا ہے۔ اس کا بٹن دبائیں۔",
+  "coachNext": "آگے",
+  "coachDone": "سمجھ گیا",
+  "moreReplayTours": "ہاتھ والی رہنمائی دوبارہ دکھائیں",
+  "moreReplayToursDone": "ہو گیا — رہنمائی ہر سکرین پر دوبارہ نظر آئے گی۔",
+  "roadTitle": "رشتے کا سفر",
+  "roadAdded": "شامل",
+  "roadRegistered": "رجسٹر",
+  "roadVerified": "تصدیق",
+  "roadPreferences": "پسند",
+  "roadPackage": "پیکج",
+  "roadSent": "رشتے بھیجے",
+  "createNameRequired": "کلائنٹ کا نام لکھیں",
+  "createWhereFrom": "یہ کلائنٹ کہاں سے آیا؟",
+  "createMoreDetails": "مزید معلومات (اختیاری)",
+  "srcWhatsapp": "واٹس ایپ",
+  "srcFacebook": "فیس بک",
+  "srcInstagram": "انسٹاگرام",
+  "srcReferral": "کسی کے ذریعے",
+  "srcWebsite": "ویب سائٹ",
+  "srcPhone": "فون کال",
+  "srcWalkIn": "خود آیا",
+  "srcManual": "دیگر",
+  "reqAgePreset": "{min} تا {max} سال",
+  "reqAny": "کوئی بھی"
 }

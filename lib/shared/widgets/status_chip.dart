@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/generated/app_localizations.dart';
+
 // Filled, color-coded status pill — matches the project's standing
 // "charming, filled-color UI, not flat/outline" convention.
 class StatusChip extends StatelessWidget {
@@ -8,7 +10,18 @@ class StatusChip extends StatelessWidget {
 
   const StatusChip({super.key, required this.label, required this.color});
 
-  factory StatusChip.forLeadStatus(String status) {
+  // Display label only — the stored status value is never translated.
+  static String leadStatusLabel(AppLocalizations l10n, String status) => switch (status) {
+        'new' => l10n.leadStatusNew,
+        'contacted' => l10n.leadStatusContacted,
+        'interested' => l10n.leadStatusInterested,
+        'registered' => l10n.leadStatusRegistered,
+        'not_interested' => l10n.leadStatusNotInterested,
+        'closed' => l10n.leadStatusClosed,
+        _ => _humanize(status),
+      };
+
+  factory StatusChip.forLeadStatus(String status, [AppLocalizations? l10n]) {
     final colors = {
       'new': Colors.blue,
       'contacted': Colors.amber,
@@ -17,7 +30,7 @@ class StatusChip extends StatelessWidget {
       'not_interested': Colors.grey,
       'closed': Colors.grey,
     };
-    return StatusChip(label: _humanize(status), color: colors[status] ?? Colors.grey);
+    return StatusChip(label: l10n != null ? leadStatusLabel(l10n, status) : _humanize(status), color: colors[status] ?? Colors.grey);
   }
 
   factory StatusChip.forCommissionStatus(String status) {
