@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/storage/secure_store.dart';
 import '../../core/theme/matchmaker_theme.dart';
 import '../../features/auth/state/auth_controller.dart';
 import '../../features/notifications/data/notification_repository.dart';
@@ -76,12 +77,7 @@ class BrandTopBar extends ConsumerWidget implements PreferredSizeWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                CircleAvatar(
-                  radius: 18,
-                  backgroundColor: Colors.white24,
-                  backgroundImage: (user?.avatarUrl.isNotEmpty ?? false) ? NetworkImage(user!.avatarUrl) : null,
-                  child: (user?.avatarUrl.isEmpty ?? true) ? const Icon(Icons.person, color: Colors.white, size: 20) : null,
-                ),
+                _AuthAvatar(url: user?.avatarUrl ?? '', name: user?.name ?? ''),
                 Positioned(
                   bottom: -3,
                   right: -3,
@@ -119,6 +115,55 @@ class _CountDot extends StatelessWidget {
         textAlign: TextAlign.center,
         style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w800, height: 1.2),
       ),
+    );
+  }
+}
+
+// The counselor's picture is served by the Sanctum-protected
+// /api/v1/avatar/{user} route, so it needs the bearer token — a plain
+// NetworkImage sent none, got a 401 and left an empty circle (the NC "DP
+// not showing" report, 28 Nov 2026). Falls back to the first letter of
+// their name if there's no picture or it fails to load.
+class _AuthAvatar extends StatefulWidget {
+  final String url;
+  final String name;
+  const _AuthAvatar({required this.url, required this.name});
+
+  @override
+  State<_AuthAvatar> createState() => _AuthAvatarState();
+}
+
+class _AuthAvatarState extends State<_AuthAvatar> {
+  String? _token;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_token == null) {
+      SecureStore.readToken().then((t) {
+        if (mounted) setState(() => _token = t);
+      });
+    }
+  }
+
+  @override
+  void didUpdateWidget(_AuthAvatar old) {
+    super.didUpdateWidget(old);
+    if (old.url != widget.url) _failed = false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final initial = widget.name.trim().isEmpty ? '' : widget.name.trim().characters.first.toUpperCase();
+    final fallback = initial.isEmpty ? const Icon(Icons.person, color: Colors.white, size: 20) : Text(initial, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16));
+    final canLoad = widget.url.isNotEmpty && !_failed;
+    return CircleAvatar(
+      radius: 18,
+      backgroundColor: MatchmakerTheme.plumDark,
+      backgroundImage: canLoad ? NetworkImage(widget.url, headers: {if (_token != null) 'Authorization': 'Bearer $_token'}) : null,
+      onBackgroundImageError: canLoad ? (_, _) => setState(() => _failed = true) : null,
+      child: canLoad ? null : fallback,
     );
   }
 }
