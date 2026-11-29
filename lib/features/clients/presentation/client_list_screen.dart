@@ -188,7 +188,7 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
                 _StatusFilterChip(label: l10n.clientsAll, value: '', selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
-                for (final s in ['new', 'contacted', 'interested', 'registered', 'not_interested', 'closed'])
+                for (final s in StatusChip.leadStatuses)
                   _StatusFilterChip(label: StatusChip.leadStatusLabel(l10n, s), value: s, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
               ],
             ),

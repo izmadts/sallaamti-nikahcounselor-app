@@ -1072,16 +1072,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leadStatusNew => 'New';
 
   @override
-  String get leadStatusContacted => 'Contacted';
+  String get leadStatusContacted => 'Follow-up';
 
   @override
-  String get leadStatusInterested => 'Interested';
+  String get leadStatusAccountCreated => 'Account Created';
 
   @override
-  String get leadStatusRegistered => 'Registered';
+  String get leadStatusPaymentPending => 'Profile · Payment Pending';
 
   @override
-  String get leadStatusNotInterested => 'Not interested';
+  String get leadStatusVerified => 'Verified';
 
   @override
   String get leadStatusClosed => 'Closed';

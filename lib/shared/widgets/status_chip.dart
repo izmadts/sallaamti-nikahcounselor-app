@@ -10,13 +10,16 @@ class StatusChip extends StatelessWidget {
 
   const StatusChip({super.key, required this.label, required this.color});
 
+  // The owner's six lead statuses (21 Nov 2026), in order.
+  static const leadStatuses = ['new', 'contacted', 'account_registered', 'pending_payment', 'verified', 'closed'];
+
   // Display label only — the stored status value is never translated.
   static String leadStatusLabel(AppLocalizations l10n, String status) => switch (status) {
         'new' => l10n.leadStatusNew,
         'contacted' => l10n.leadStatusContacted,
-        'interested' => l10n.leadStatusInterested,
-        'registered' => l10n.leadStatusRegistered,
-        'not_interested' => l10n.leadStatusNotInterested,
+        'account_registered' => l10n.leadStatusAccountCreated,
+        'pending_payment' => l10n.leadStatusPaymentPending,
+        'verified' => l10n.leadStatusVerified,
         'closed' => l10n.leadStatusClosed,
         _ => _humanize(status),
       };
@@ -25,9 +28,9 @@ class StatusChip extends StatelessWidget {
     final colors = {
       'new': Colors.blue,
       'contacted': Colors.amber,
-      'interested': Colors.purple,
-      'registered': Colors.green,
-      'not_interested': Colors.grey,
+      'account_registered': Colors.cyan,
+      'pending_payment': Colors.deepOrange,
+      'verified': Colors.green,
       'closed': Colors.grey,
     };
     return StatusChip(label: l10n != null ? leadStatusLabel(l10n, status) : _humanize(status), color: colors[status] ?? Colors.grey);

@@ -2087,26 +2087,26 @@ abstract class AppLocalizations {
   /// No description provided for @leadStatusContacted.
   ///
   /// In en, this message translates to:
-  /// **'Contacted'**
+  /// **'Follow-up'**
   String get leadStatusContacted;
 
-  /// No description provided for @leadStatusInterested.
+  /// No description provided for @leadStatusAccountCreated.
   ///
   /// In en, this message translates to:
-  /// **'Interested'**
-  String get leadStatusInterested;
+  /// **'Account Created'**
+  String get leadStatusAccountCreated;
 
-  /// No description provided for @leadStatusRegistered.
+  /// No description provided for @leadStatusPaymentPending.
   ///
   /// In en, this message translates to:
-  /// **'Registered'**
-  String get leadStatusRegistered;
+  /// **'Profile · Payment Pending'**
+  String get leadStatusPaymentPending;
 
-  /// No description provided for @leadStatusNotInterested.
+  /// No description provided for @leadStatusVerified.
   ///
   /// In en, this message translates to:
-  /// **'Not interested'**
-  String get leadStatusNotInterested;
+  /// **'Verified'**
+  String get leadStatusVerified;
 
   /// No description provided for @leadStatusClosed.
   ///

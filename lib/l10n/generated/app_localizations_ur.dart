@@ -1073,16 +1073,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get leadStatusNew => 'نیا';
 
   @override
-  String get leadStatusContacted => 'رابطہ ہو گیا';
+  String get leadStatusContacted => 'فالو اپ';
 
   @override
-  String get leadStatusInterested => 'دلچسپی ہے';
+  String get leadStatusAccountCreated => 'اکاؤنٹ بن گیا';
 
   @override
-  String get leadStatusRegistered => 'رجسٹرڈ';
+  String get leadStatusPaymentPending => 'پروفائل · ادائیگی باقی';
 
   @override
-  String get leadStatusNotInterested => 'دلچسپی نہیں';
+  String get leadStatusVerified => 'تصدیق شدہ';
 
   @override
   String get leadStatusClosed => 'بند';
