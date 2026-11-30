@@ -2090,6 +2090,30 @@ abstract class AppLocalizations {
   /// **'Follow-up'**
   String get leadStatusContacted;
 
+  /// No description provided for @leadStatusReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacted'**
+  String get leadStatusReached;
+
+  /// No description provided for @leadStatusNoWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'No WhatsApp'**
+  String get leadStatusNoWhatsapp;
+
+  /// No description provided for @leadStatusNotInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not Interested'**
+  String get leadStatusNotInterested;
+
+  /// No description provided for @leadStatusWrongNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong Number'**
+  String get leadStatusWrongNumber;
+
   /// No description provided for @leadStatusAccountCreated.
   ///
   /// In en, this message translates to:

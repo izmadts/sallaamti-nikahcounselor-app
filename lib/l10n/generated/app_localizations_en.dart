@@ -1075,6 +1075,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leadStatusContacted => 'Follow-up';
 
   @override
+  String get leadStatusReached => 'Contacted';
+
+  @override
+  String get leadStatusNoWhatsapp => 'No WhatsApp';
+
+  @override
+  String get leadStatusNotInterested => 'Not Interested';
+
+  @override
+  String get leadStatusWrongNumber => 'Wrong Number';
+
+  @override
   String get leadStatusAccountCreated => 'Account Created';
 
   @override

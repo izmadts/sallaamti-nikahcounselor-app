@@ -1076,6 +1076,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get leadStatusContacted => 'فالو اپ';
 
   @override
+  String get leadStatusReached => 'رابطہ ہو گیا';
+
+  @override
+  String get leadStatusNoWhatsapp => 'واٹس ایپ نہیں';
+
+  @override
+  String get leadStatusNotInterested => 'دلچسپی نہیں';
+
+  @override
+  String get leadStatusWrongNumber => 'غلط نمبر';
+
+  @override
   String get leadStatusAccountCreated => 'اکاؤنٹ بن گیا';
 
   @override
