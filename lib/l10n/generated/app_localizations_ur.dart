@@ -950,6 +950,23 @@ class AppLocalizationsUr extends AppLocalizations {
   String get pkgNone => 'ابھی کوئی پیکج نہیں';
 
   @override
+  String get shareProfileTitle => 'یہ پروفائل رشتے والی فیملی کو بھیجیں';
+
+  @override
+  String get shareProfileSub =>
+      'صرف پروفائل نمبر اور تفصیل، نام، فون یا تصویر نہیں۔ رابطے کے لیے آپ کا نمبر ساتھ ہوگا۔';
+
+  @override
+  String get shareProfileWhatsapp => 'واٹس ایپ / شیئر';
+
+  @override
+  String get shareProfileCopy => 'کاپی';
+
+  @override
+  String get shareProfileCopied =>
+      'پروفائل کاپی ہو گئی۔ واٹس ایپ میں پیسٹ کریں۔';
+
+  @override
   String get pkgNoneSub => 'کلائنٹ کو پیکج بتائیں اور ایک منتخب کریں';
 
   @override

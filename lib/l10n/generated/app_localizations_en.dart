@@ -948,6 +948,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pkgNone => 'No package yet';
 
   @override
+  String get shareProfileTitle => 'Send this profile to a match family';
+
+  @override
+  String get shareProfileSub =>
+      'Profile number and details only, no name, phone or photo. Your number is added for contact.';
+
+  @override
+  String get shareProfileWhatsapp => 'WhatsApp / Share';
+
+  @override
+  String get shareProfileCopy => 'Copy';
+
+  @override
+  String get shareProfileCopied => 'Profile copied. Paste it in WhatsApp.';
+
+  @override
   String get pkgNoneSub => 'Tell the client about the packages and select one';
 
   @override

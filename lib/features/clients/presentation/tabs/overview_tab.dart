@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
@@ -133,6 +135,10 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
                     onPressed: () => context.push('/clients/${widget.leadId}/profile'),
                   ),
                 ),
+              if (widget.client['share_text'] is String) ...[
+                _ShareProfileCard(text: widget.client['share_text'] as String),
+                const SizedBox(height: 16),
+              ],
               _RequirementsCard(leadId: widget.leadId, filledCount: requirementCount),
               const SizedBox(height: 16),
               // Packages are the counselor's whole job now — offered once
@@ -271,6 +277,9 @@ class _PackageStatusCard extends StatelessWidget {
             ),
             if (packageId == null && paymentStatus != 'submitted')
               ElevatedButton(
+                // The app theme makes buttons full width; inside this row that
+                // squeezed the text into a one-letter column (2 Dec 2026).
+                style: ElevatedButton.styleFrom(minimumSize: const Size(0, 44), padding: const EdgeInsets.symmetric(horizontal: 14)),
                 onPressed: () => context.push('/clients/$leadId/package-payment'),
                 child: Text(paymentStatus == 'rejected' ? l10n.pkgRetry : l10n.pkgSelect),
               ),
@@ -353,6 +362,58 @@ class _RequirementsCard extends StatelessWidget {
         subtitle: Text(done ? l10n.reqFilledCount(filledCount) : l10n.reqNotFilled),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => context.push('/clients/$leadId/requirements'),
+      ),
+    );
+  }
+}
+
+// Owner (2 Dec 2026): send the client's profile (with its profile number) to
+// the other family on WhatsApp, or copy it. The text comes from the server:
+// no name, phone or photo, plus the counselor's own contact.
+class _ShareProfileCard extends StatelessWidget {
+  final String text;
+  const _ShareProfileCard({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: const Color(0xFFE8F5E9), borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l10n.shareProfileTitle, style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF1B5E20))),
+          const SizedBox(height: 2),
+          Text(l10n.shareProfileSub, style: TextStyle(fontSize: 11, color: Colors.grey.shade700)),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(minimumSize: const Size(0, 44), backgroundColor: const Color(0xFF25D366), foregroundColor: Colors.white),
+                  icon: const Icon(Icons.share_rounded, size: 18),
+                  label: Text(l10n.shareProfileWhatsapp),
+                  onPressed: () => SharePlus.instance.share(ShareParams(text: text)),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 44)),
+                  icon: const Icon(Icons.copy_rounded, size: 18),
+                  label: Text(l10n.shareProfileCopy),
+                  onPressed: () async {
+                    await Clipboard.setData(ClipboardData(text: text));
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.shareProfileCopied)));
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -1874,6 +1874,36 @@ abstract class AppLocalizations {
   /// **'No package yet'**
   String get pkgNone;
 
+  /// No description provided for @shareProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this profile to a match family'**
+  String get shareProfileTitle;
+
+  /// No description provided for @shareProfileSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile number and details only, no name, phone or photo. Your number is added for contact.'**
+  String get shareProfileSub;
+
+  /// No description provided for @shareProfileWhatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp / Share'**
+  String get shareProfileWhatsapp;
+
+  /// No description provided for @shareProfileCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get shareProfileCopy;
+
+  /// No description provided for @shareProfileCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile copied. Paste it in WhatsApp.'**
+  String get shareProfileCopied;
+
   /// No description provided for @pkgNoneSub.
   ///
   /// In en, this message translates to:

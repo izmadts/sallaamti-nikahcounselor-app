@@ -167,6 +167,8 @@ class _CoachOverlayState extends State<_CoachOverlay> with SingleTickerProviderS
                         Text('${_index + 1} / ${widget.steps.length}', style: TextStyle(color: Colors.grey.shade600, fontSize: 14)),
                         const Spacer(),
                         ElevatedButton(
+                          // Theme buttons are full width; next to a Spacer that breaks the row.
+                          style: ElevatedButton.styleFrom(minimumSize: const Size(96, 46)),
                           onPressed: _next,
                           child: Text(isLast ? l10n.coachDone : l10n.coachNext, style: const TextStyle(fontSize: 16)),
                         ),

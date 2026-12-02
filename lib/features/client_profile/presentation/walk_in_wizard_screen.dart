@@ -81,7 +81,18 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
         'expectations': profile['expectations'],
         'education': profile['education'],
         'profession': profile['profession'],
+        // 2 Dec 2026: these were never read back, so they showed blank every
+        // time the profile was opened again (and could be saved over).
+        'gender': profile['gender'],
+        'has_children': profile['has_children'],
+        'children_count': profile['children_count'],
+        'living_situation': profile['living_situation'],
+        'open_to_polygamy': profile['open_to_polygamy'],
+        'country': profile['country'],
+        'ethnicity': profile['ethnicity'],
+        'language_other': profile['language'],
       });
+      _fields.removeWhere((key, value) => value == null);
     } else {
       final prefill = Map<String, dynamic>.from(data['prefill'] as Map);
       _fields['gender'] = prefill['gender'];
