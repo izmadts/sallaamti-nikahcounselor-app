@@ -191,7 +191,7 @@ class _ApplyScreenState extends ConsumerState<ApplyScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open the camera — check that this app has camera permission in your phone\'s Settings, then try again.')),
+          const SnackBar(content: Text('Could not open the camera. Check that this app has camera permission in your phone\'s Settings, then try again.')),
         );
       }
     }
@@ -203,7 +203,7 @@ class _ApplyScreenState extends ConsumerState<ApplyScreen> {
   Future<void> _openCodeOfConduct() async {
     final uri = Uri.parse('https://sallaamti.com/nikah-counselor/code-of-conduct');
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication) && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open the page — check your connection and try again.')));
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not open the page. Check your connection and try again.')));
     }
   }
 

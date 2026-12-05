@@ -54,7 +54,7 @@ class _PackagePaymentScreenState extends ConsumerState<PackagePaymentScreen> {
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open the photo gallery — check this app\'s photo permission in your phone\'s Settings, then try again.')),
+          const SnackBar(content: Text('Could not open the photo gallery. Check this app\'s photo permission in your phone\'s Settings, then try again.')),
         );
       }
     }
@@ -112,7 +112,7 @@ class _PackagePaymentScreenState extends ConsumerState<PackagePaymentScreen> {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'You\'ll be notified once it\'s confirmed — the package is assigned to this client automatically at that point.',
+                  'You\'ll be notified once it\'s confirmed, the package is assigned to this client automatically at that point.',
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
                 ),
@@ -238,7 +238,7 @@ class _PaymentInstructionsCard extends StatelessWidget {
       if ((instructions.jazzcashNumber ?? '').isNotEmpty) 'JazzCash: ${instructions.jazzcashNumber} (${instructions.jazzcashAccountTitle ?? ''})',
       if ((instructions.easypaisaNumber ?? '').isNotEmpty) 'Easypaisa: ${instructions.easypaisaNumber}',
       if ((instructions.bankName ?? '').isNotEmpty)
-        'Bank: ${instructions.bankName} — ${instructions.bankAccountTitle ?? ''} — ${instructions.bankAccountNumber ?? instructions.bankAccountIban ?? ''}',
+        'Bank: ${instructions.bankName}, ${instructions.bankAccountTitle ?? ''}, ${instructions.bankAccountNumber ?? instructions.bankAccountIban ?? ''}',
     ];
 
     if (lines.isEmpty) return const SizedBox.shrink();

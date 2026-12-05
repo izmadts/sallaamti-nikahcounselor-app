@@ -157,9 +157,9 @@ class StepHelpContent {
     HelpStep.today: StepHelp(
       title: "Today's work",
       todo: [
-        'All your work for today is listed here — start from the top.',
+        'All your work for today is listed here, start from the top.',
         'Press the big button on each task: Call, Register or Matches.',
-        'An orange marker means verification is pending — press "Tell representative".',
+        'An orange marker means verification is pending, press "Tell representative".',
       ],
       careful: [
         "Once a task is done, update the client's status, or the task will keep coming back here.",
@@ -190,13 +190,13 @@ class StepHelpContent {
     HelpStep.overview: StepHelp(
       title: 'Client overview',
       todo: [
-        'The coloured box at the top tells you what to do next — press its button.',
+        'The coloured box at the top tells you what to do next, press its button.',
         'Not registered yet? Press "Register".',
         'Under "Match preferences", note what kind of match the client wants.',
         'Once verified, tell the client about the packages and press "Select package".',
       ],
       careful: [
-        'Only customer service handles verification and its fee — you sell packages only.',
+        'Only customer service handles verification and its fee. You sell packages only.',
         "Don't ask the client for their CNIC or photo yourself.",
       ],
     ),
@@ -204,7 +204,7 @@ class StepHelpContent {
       title: 'Match preferences',
       todo: [
         'Ask the client: age, city, sect, education and marital status.',
-        'Pick only what they tell you — nothing is required. Then press "Save".',
+        'Pick only what they tell you. Nothing is required. Then press "Save".',
         'These preferences pre-fill the filters when you search for matches.',
       ],
       careful: [
@@ -214,25 +214,25 @@ class StepHelpContent {
     HelpStep.register: StepHelp(
       title: 'Registration',
       todo: [
-        'Fill each part and press "Save & continue" — every part saves on its own.',
+        'Fill each part and press "Save & continue" (every part saves on its own.)',
         "At the end you'll see the client's login — copy it and send it to the client.",
         'After registration, customer service calls the client to verify them and take the fee.',
       ],
       careful: [
-        'After registering, the client stays "Verification pending" (orange) — no matches can be sent meanwhile.',
+        'After registering, the client stays "Verification pending" (orange). No matches can be sent meanwhile.',
         'To speed it up, press "Tell representative" to let customer service know.',
       ],
     ),
     HelpStep.shortlist: StepHelp(
       title: 'Shortlist',
       todo: [
-        'Press "Add to shortlist" to search — the preference filters are already applied.',
+        'Press "Add to shortlist" to search, the preference filters are already applied.',
         'Use "Share on WhatsApp" to send a match\'s details to the client.',
-        'When the client likes one, press "Mark final" — it moves to Proposals.',
+        'When the client likes one, press "Mark final" (it moves to Proposals.)',
       ],
       careful: [
         "Never share a match's name, phone number or photo — the app only shares safe details.",
-        'Never contact a match\'s family yourself — use "Request contact".',
+        'Never contact a match\'s family yourself. Use "Request contact".',
       ],
     ),
     HelpStep.proposals: StepHelp(
@@ -253,7 +253,7 @@ class StepHelpContent {
         "If the client doesn't use the member app, talk on WhatsApp or by phone instead.",
       ],
       careful: [
-        'Messages are moderated — stay respectful and never send personal numbers or links.',
+        'Messages are moderated, stay respectful and never send personal numbers or links.',
       ],
     ),
     HelpStep.browse: StepHelp(
@@ -263,7 +263,7 @@ class StepHelpContent {
         'Tap a profile to see its full details.',
       ],
       careful: [
-        "You'll never see CNICs, photos or phone numbers — that's intentional.",
+        "You'll never see CNICs, photos or phone numbers. That's intentional.",
         'Some profiles are "confidential" and never appear in search.',
       ],
     ),
@@ -284,7 +284,7 @@ class StepHelpContent {
         'Once they agree, pick the package and attach a photo of the payment receipt.',
       ],
       careful: [
-        'Admin gives the final confirmation of payment — make sure the receipt is clear and correct.',
+        'Admin gives the final confirmation of payment. Make sure the receipt is clear and correct.',
         'Your score and level are built from the packages you sell.',
       ],
     ),

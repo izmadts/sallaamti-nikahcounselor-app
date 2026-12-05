@@ -16,68 +16,68 @@ class GuideContent {
 
   static const _en = <GuideSection>[
     GuideSection(title: 'Your Role', paragraphs: [
-      'As a Nikah Counselor, you help connect families on Sallaamti — capturing leads from WhatsApp/Facebook/Instagram, helping them register, understanding what they\'re actually looking for, and putting together proposals for candidates who genuinely fit.',
-      'This app is your own workspace — everything in it is scoped to the clients assigned to you.',
+      'As a Nikah Counselor, you help connect families on Sallaamti: capturing leads from WhatsApp/Facebook/Instagram, helping them register, understanding what they\'re actually looking for, and putting together proposals for candidates who genuinely fit.',
+      'This app is your own workspace. Everything in it is scoped to the clients assigned to you.',
     ]),
-    GuideSection(title: 'Privacy & Security — Read This First', paragraphs: [
-      'These aren\'t formalities — they\'re what makes clients trust the system enough to use it.',
-      '• **CNIC, photos, and direct contact details are never shown to you.** You work from age, city, education, profession, and other profile fields — never CNIC images or a phone/email. Use **Request Contact** on a candidate\'s profile and let admin approve and facilitate an introduction.',
-      '• **A client\'s own phone number is also never shown on your screens.** You communicate with them through the in-app **Messages** tab on their client page, or over WhatsApp/phone using the number they gave you when you added them — never through documents you collect yourself.',
-      '• **Never contact a family directly outside the system.** Even once you know a name or general area, don\'t reach out yourself — that\'s what Request Contact and admin approval exist for.',
-      '• **Requirements notes are working notes, not private chat.** Keep the language plain and respectful — describe what someone is looking for, not judgments about people.',
-      '• **Some profiles won\'t show up when you search — that\'s intentional.** "Confidential" profiles are hidden from search/browse entirely, even from you. You can only work with one if it\'s already linked to a client you\'re handling.',
+    GuideSection(title: 'Privacy & Security: Read This First', paragraphs: [
+      'These aren\'t formalities. They\'re what makes clients trust the system enough to use it.',
+      '• **CNIC, photos, and direct contact details are never shown to you.** You work from age, city, education, profession, and other profile fields, never CNIC images or a phone/email. Use **Request Contact** on a candidate\'s profile and let admin approve and facilitate an introduction.',
+      '• **A client\'s own phone number is also never shown on your screens.** You communicate with them through the in-app **Messages** tab on their client page, or over WhatsApp/phone using the number they gave you when you added them, never through documents you collect yourself.',
+      '• **Never contact a family directly outside the system.** Even once you know a name or general area, don\'t reach out yourself. That\'s what Request Contact and admin approval exist for.',
+      '• **Requirements notes are working notes, not private chat.** Keep the language plain and respectful, describe what someone is looking for, not judgments about people.',
+      '• **Some profiles won\'t show up when you search. That\'s intentional.** "Confidential" profiles are hidden from search/browse entirely, even from you. You can only work with one if it\'s already linked to a client you\'re handling.',
     ]),
     GuideSection(title: 'Your Dashboard, Explained', paragraphs: [
       'Logging in takes you straight to your own dashboard.',
-      '• **New Leads / Registered** — where your assigned clients currently stand.',
-      '• **Follow-ups Due** — clients with a follow-up date that\'s arrived — check this first each day.',
-      '• **Active Batches** — proposal batches you\'ve sent that are still waiting on a full response.',
-      '• **Awaiting Response** — individual candidates you\'ve sent that the client hasn\'t replied to yet.',
-      '• **Interested This Week** — a quick pulse on recent positive responses.',
-      'Your avatar in the top bar carries a small badge showing your current level (🥉 Nikah Counselor → 🥈 Certified → 🥇 Senior → ⭐ Regional Coordinator) — tap it any time to open **My Performance**.',
-      'The bottom bar covers everything: **Dashboard**, **Clients**, **Browse**, **Interests** (candidates who liked one of your clients\' profiles — accept or decline on the client\'s behalf), and **More** (Commission, Performance, Referral, Certification, Logout).',
+      '• **New Leads / Registered**, where your assigned clients currently stand.',
+      '• **Follow-ups Due**, clients with a follow-up date that\'s arrived. Check this first each day.',
+      '• **Active Batches**, proposal batches you\'ve sent that are still waiting on a full response.',
+      '• **Awaiting Response**, individual candidates you\'ve sent that the client hasn\'t replied to yet.',
+      '• **Interested This Week**. A quick pulse on recent positive responses.',
+      'Your avatar in the top bar carries a small badge showing your current level (🥉 Nikah Counselor → 🥈 Certified → 🥇 Senior → ⭐ Regional Coordinator). Tap it any time to open **My Performance**.',
+      'The bottom bar covers everything: **Dashboard**, **Clients**, **Browse**, **Interests** (candidates who liked one of your clients\' profiles: accept or decline on the client\'s behalf), and **More** (Commission, Performance, Referral, Certification, Logout).',
     ]),
-    GuideSection(title: 'Step 1 — Add a Client', paragraphs: [
-      'Most real leads arrive over WhatsApp or a Facebook/Instagram ad and never register themselves. Press **Add Client** and record their name, phone/email, gender, and source — they\'re assigned to you automatically.',
+    GuideSection(title: 'Step 1: Add a Client', paragraphs: [
+      'Most real leads arrive over WhatsApp or a Facebook/Instagram ad and never register themselves. Press **Add Client** and record their name, phone/email, gender, and source. They\'re assigned to you automatically.',
       'Update their **Status** as things move (New → Contacted → Interested → Registered, or Not Interested/Closed), and set a **Next Follow-up** date so it surfaces on your dashboard.',
-      'Once they have a linked Nikah profile, their client page\'s Overview tab shows whether they\'re actually **using the member app** — green "Active in Member App" with a last-seen time, or grey "Not using the Member App" if there\'s nothing recent. If they\'re not active in-app, keep relying on WhatsApp/phone — in-app messages won\'t reach them yet.',
+      'Once they have a linked Nikah profile, their client page\'s Overview tab shows whether they\'re actually **using the member app**, green "Active in Member App" with a last-seen time, or grey "Not using the Member App" if there\'s nothing recent. If they\'re not active in-app, keep relying on WhatsApp/phone, in-app messages won\'t reach them yet.',
     ]),
-    GuideSection(title: 'Step 2 — Capture Requirements', paragraphs: [
-      'On a client\'s Overview, open **Match preferences** — Minimum/Maximum Age, Preferred City, Sect, Education, Marital Status, Income, and Other Preferences. All optional — fill in whatever the client has actually told you.',
+    GuideSection(title: 'Step 2: Capture Requirements', paragraphs: [
+      'On a client\'s Overview, open **Match preferences**: Minimum/Maximum Age, Preferred City, Sect, Education, Marital Status, Income, and Other Preferences. All optional, fill in whatever the client has actually told you.',
       'This isn\'t shown to the client; it\'s what the **Shortlist** tab automatically filters by once you save it.',
     ]),
-    GuideSection(title: 'Step 3 — Build a Shortlist', paragraphs: [
-      'In the **Shortlist** tab, press **+ Add to Shortlist** to search verified profiles. If you\'ve already saved Requirements, the city/age/sect/etc. filters are pre-applied for you automatically — you can still adjust or clear them.',
+    GuideSection(title: 'Step 3: Build a Shortlist', paragraphs: [
+      'In the **Shortlist** tab, press **+ Add to Shortlist** to search verified profiles. If you\'ve already saved Requirements, the city/age/sect/etc. Filters are pre-applied for you automatically. You can still adjust or clear them.',
       'Each candidate you add appears here with its match score. From here you can:',
-      '• **Share on WhatsApp** — copies the candidate\'s details (age, city, sect, education, profession, marital status, height — never anything identity-revealing) so you can paste it straight into your chat with the client.',
-      '• **Mark Final** — once the client confirms they like this candidate (over WhatsApp, a call, in person), this moves the candidate straight into **Proposals**, sets a 7-day follow-up automatically, and removes it from the shortlist.',
+      '• **Share on WhatsApp**, copies the candidate\'s details (age, city, sect, education, profession, marital status, height, never anything identity-revealing) so you can paste it straight into your chat with the client.',
+      '• **Mark Final**: once the client confirms they like this candidate (over WhatsApp, a call, in person), this moves the candidate straight into **Proposals**, sets a 7-day follow-up automatically, and removes it from the shortlist.',
     ]),
-    GuideSection(title: 'Verification — Done by Customer Service', paragraphs: [
+    GuideSection(title: 'Verification: Done by Customer Service', paragraphs: [
       'You don\'t verify clients or collect the verification fee. After you register a client, **customer service** (0339 111 4962) calls them, verifies them and takes the verification payment.',
-      'Until then the client shows an orange **Verification pending** marker and their Shortlist and Proposals stay locked — don\'t work them yet. Press **Tell representative** on their page to ask customer service to verify them quickly.',
-      'Clients that come from Sallaamti itself are verified by customer service first, then assigned to you already green (**Verified**) — call them, ask their preferences and offer a package.',
+      'Until then the client shows an orange **Verification pending** marker and their Shortlist and Proposals stay locked, don\'t work them yet. Press **Tell representative** on their page to ask customer service to verify them quickly.',
+      'Clients that come from Sallaamti itself are verified by customer service first, then assigned to you already green (**Verified**), call them, ask their preferences and offer a package.',
     ]),
-    GuideSection(title: 'Step 4 — Sell a Package', paragraphs: [
+    GuideSection(title: 'Step 4: Sell a Package', paragraphs: [
       'Once a client is verified, tell them about the packages and press **Select package** on their Overview. If they paid you directly, attach the payment receipt. Only admin confirms a payment as final.',
-      'Packages are your whole job now — your Quality Score and level are built from the packages you sell.',
+      'Packages are your whole job now. Your Quality Score and level are built from the packages you sell.',
     ]),
-    GuideSection(title: 'Proposals — Where Finalized Candidates Land', paragraphs: [
-      'The **Proposals** tab shows every batch you\'ve sent. Once the client responds **interested** to any candidate (through their own account, or recorded for them via Mark Final), a prominent **💍 Final Match** card appears at the top — that\'s the headline result for this client.',
-      'You can still manage batches manually below it: **New Batch**, **Add Candidate** (up to 5 per batch), and **Send Batch** — useful if you\'re proposing more than one candidate before narrowing down.',
+    GuideSection(title: 'Proposals: Where Finalized Candidates Land', paragraphs: [
+      'The **Proposals** tab shows every batch you\'ve sent. Once the client responds **interested** to any candidate (through their own account, or recorded for them via Mark Final), a prominent **💍 Final Match** card appears at the top. That\'s the headline result for this client.',
+      'You can still manage batches manually below it: **New Batch**, **Add Candidate** (up to 5 per batch), and **Send Batch**, useful if you\'re proposing more than one candidate before narrowing down.',
     ]),
-    GuideSection(title: 'Step 5 — Registering a New Client', paragraphs: [
-      'If someone\'s ready to register, open their client page and press **Register Nikah Profile** — this opens the walk-in wizard with their name and phone/email already filled in.',
+    GuideSection(title: 'Step 5: Registering a New Client', paragraphs: [
+      'If someone\'s ready to register, open their client page and press **Register Nikah Profile**. This opens the walk-in wizard with their name and phone/email already filled in.',
     ]),
     GuideSection(title: 'Staying in Touch', paragraphs: [
-      'Each client page has a **Messages** tab — a private, moderated conversation with that client, same as what they see under "My Counselor" in their own member app, if they\'re using it (see the app-activity note in Step 1). If they\'re not, keep using WhatsApp/phone with the number on file for them.',
-      'Need a candidate\'s guardian contact shared for an introduction? Open that candidate\'s profile from Browse and press **Request Contact** — admin reviews and approves it, and it\'s tracked against the right client automatically if you opened it from that client\'s pick-a-candidate flow.',
+      'Each client page has a **Messages** tab: a private, moderated conversation with that client, same as what they see under "My Counselor" in their own member app, if they\'re using it (see the app-activity note in Step 1). If they\'re not, keep using WhatsApp/phone with the number on file for them.',
+      'Need a candidate\'s guardian contact shared for an introduction? Open that candidate\'s profile from Browse and press **Request Contact**, admin reviews and approves it, and it\'s tracked against the right client automatically if you opened it from that client\'s pick-a-candidate flow.',
     ]),
     GuideSection(title: 'Reading the Activity Timeline', paragraphs: [
-      'Every meaningful action — lead received, status change, profile linked, requirements saved, candidate shortlisted, candidate finalized, consent recorded, batch sent, client response, payment submitted/confirmed — logs automatically. Use it to pick up a client\'s history at a glance.',
+      'Every meaningful action, lead received, status change, profile linked, requirements saved, candidate shortlisted, candidate finalized, consent recorded, batch sent, client response, payment submitted/confirmed, logs automatically. Use it to pick up a client\'s history at a glance.',
     ]),
     GuideSection(title: 'Your Level & Performance', paragraphs: [
-      'Tap your avatar (or open **My Performance**) to see your Quality Score — the share of your verified clients who bought a package — plus a real progress breakdown toward your next level: how many more packages, how much quality score, and how many more days you need.',
-      'Levels are promoted automatically once you clear all three for a level — nothing to request. **Higher levels earn a higher commission rate on every sale** — see the Commission by Level table on your Performance page for the exact current rates.',
+      'Tap your avatar (or open **My Performance**) to see your Quality Score, the share of your verified clients who bought a package: plus a real progress breakdown toward your next level: how many more packages, how much quality score, and how many more days you need.',
+      'Levels are promoted automatically once you clear all three for a level. Nothing to request. **Higher levels earn a higher commission rate on every sale**. See the Commission by Level table on your Performance page for the exact current rates.',
     ]),
     GuideSection(title: 'What\'s Outside Your Access', paragraphs: [
       'Approving/rejecting profiles, **confirming** a submitted verification or package payment (you can submit proof, but only admin confirms it), viewing CNIC images or a client\'s real phone number, and reviewing safety reports need the full Admin role. Flag anything that needs that level of action to an admin.',
@@ -86,8 +86,8 @@ class GuideContent {
       '• New lead comes in → **Add Client**, set a follow-up date.',
       '• Understand what they want → fill in **Requirements**.',
       '• Find candidates → **Shortlist** tab, **+ Add to Shortlist** (auto-filtered from Requirements).',
-      '• Client likes one → **Mark Final** on it — moves it to Proposals and sets a 7-day follow-up.',
-      '• Orange Verification pending? → **Tell representative** — customer service verifies, you don\'t.',
+      '• Client likes one → **Mark Final** on it, moves it to Proposals and sets a 7-day follow-up.',
+      '• Orange Verification pending? → **Tell representative**, customer service verifies, you don\'t.',
       '• Want to share a profile first? Use **Share on WhatsApp** on the shortlist item.',
       '• Client responded interested → check the **💍 Final Match** card at the top of Proposals.',
       '• Need an intro facilitated? **Request Contact** on the candidate\'s profile from Browse.',
@@ -102,7 +102,7 @@ class GuideContent {
     ]),
     GuideSection(title: 'رازداری اور سیکیورٹی — یہ پہلے پڑھیں', paragraphs: [
       'یہ محض رسمی باتیں نہیں — یہی وہ چیزیں ہیں جو کلائنٹس کو نظام پر اعتماد کے قابل بناتی ہیں۔',
-      '• **شناختی کارڈ، تصاویر، اور رابطہ کی تفصیلات آپ کو کبھی نہیں دکھائی جاتیں۔** عمر، شہر، تعلیم، پیشہ جیسی تفصیلات سے کام لیں — کبھی CNIC یا فون/ای میل نہیں۔ تعارف کے لیے کسی امیدوار کی پروفائل پر **رابطے کی درخواست** استعمال کریں۔',
+      '• **شناختی کارڈ، تصاویر، اور رابطہ کی تفصیلات آپ کو کبھی نہیں دکھائی جاتیں۔** عمر، شہر، تعلیم، پیشہ جیسی تفصیلات سے کام لیں, کبھی CNIC یا فون/ای میل نہیں۔ تعارف کے لیے کسی امیدوار کی پروفائل پر **رابطے کی درخواست** استعمال کریں۔',
       '• **کلائنٹ کا اپنا موبائل نمبر بھی آپ کی سکرین پر کبھی نہیں دکھایا جاتا۔** آپ ان سے کلائنٹ کے صفحے پر موجود **پیغامات** ٹیب کے ذریعے، یا کلائنٹ شامل کرتے وقت دیے گئے نمبر پر واٹس ایپ/فون کے ذریعے رابطہ کرتے ہیں — کبھی خود جمع کیے گئے دستاویزات سے نہیں۔',
       '• **نظام سے باہر کبھی براہ راست رابطہ نہ کریں۔** رابطے کی درخواست اور ایڈمن کی منظوری کا نظام موجود ہے۔',
       '• **ضروریات کے نوٹس کام کے نوٹس ہیں، نجی چیٹ نہیں۔** زبان سادہ اور باوقار رکھیں۔',
@@ -161,7 +161,7 @@ class GuideContent {
       'تینوں شرائط پوری ہوتے ہی سطح خودکار بڑھ جاتی ہے۔ **اونچی سطحیں ہر فروخت پر زیادہ کمیشن کماتی ہیں** — درست موجودہ شرحوں کے لیے کارکردگی صفحے پر "سطح کے مطابق کمیشن" جدول دیکھیں۔',
     ]),
     GuideSection(title: 'آپ کی رسائی سے باہر کیا ہے', paragraphs: [
-      'پروفائلز کی منظوری، ادائیگی کی **تصدیق** (آپ صرف ثبوت جمع کروا سکتے ہیں)، CNIC یا اصل موبائل نمبر دیکھنا، اور حفاظتی رپورٹس — یہ سب مکمل ایڈمن کردار کے لیے ہیں۔',
+      'پروفائلز کی منظوری، ادائیگی کی **تصدیق** (آپ صرف ثبوت جمع کروا سکتے ہیں)، CNIC یا اصل موبائل نمبر دیکھنا، اور حفاظتی رپورٹس, یہ سب مکمل ایڈمن کردار کے لیے ہیں۔',
     ]),
     GuideSection(title: 'فوری چیک لسٹ', paragraphs: [
       '• نئی لیڈ → **کلائنٹ شامل کریں**، فالو اپ تاریخ مقرر کریں۔',

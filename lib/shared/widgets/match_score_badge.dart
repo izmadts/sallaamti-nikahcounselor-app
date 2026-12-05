@@ -117,7 +117,7 @@ class _MatchScoreSheet extends StatelessWidget {
             Text('How this ${score.percentage}% is calculated', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
             const SizedBox(height: 6),
             Text(
-              'Each of the client\'s saved requirements is checked against this candidate\'s profile. Must Have counts 3×, Preferred 2×, Flexible 1× — the percentage is matched weight ÷ total weight, across only the requirements that could actually be checked.',
+              'Each of the client\'s saved requirements is checked against this candidate\'s profile. Must Have counts 3×, Preferred 2×, Flexible 1×, the percentage is matched weight ÷ total weight, across only the requirements that could actually be checked.',
               style: TextStyle(color: Colors.grey.shade600, fontSize: 13),
             ),
             const SizedBox(height: 16),

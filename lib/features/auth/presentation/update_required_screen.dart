@@ -16,7 +16,7 @@ class UpdateRequiredScreen extends StatelessWidget {
     if (uri == null || !await launchUrl(uri, mode: LaunchMode.externalApplication)) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Could not open the Play Store — please update manually from there.')),
+          const SnackBar(content: Text('Could not open the Play Store. Please update manually from there.')),
         );
       }
     }
@@ -44,7 +44,7 @@ class UpdateRequiredScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Please update the Nikah Counselor app to keep using it — this version is no longer supported.',
+                    'Please update the Nikah Counselor app to keep using it. This version is no longer supported.',
                     textAlign: TextAlign.center,
                     style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14, height: 1.4),
                   ),
