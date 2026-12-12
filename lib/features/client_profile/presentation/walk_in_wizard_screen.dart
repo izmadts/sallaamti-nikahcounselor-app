@@ -23,6 +23,14 @@ final clientProfileProvider = FutureProvider.family.autoDispose(
   (ref, int leadId) => ref.watch(clientProfileRepositoryProvider).show(leadId),
 );
 
+// One nikah wizard everywhere (owner decision, 12 Dec 2026): the website,
+// the member app and this walk-in wizard all ask the same things in the
+// same order — Basic → Deen & Education → Family & Guardian → About &
+// Partner Preferences — then this app ends on its own Finish page (the
+// client uploads photo/CNIC and pays later, from their own account).
+// Polygamy and ethnicity are no longer asked anywhere (old data is kept).
+const _prefAny = 'Any';
+
 class WalkInWizardScreen extends ConsumerStatefulWidget {
   final int leadId;
   const WalkInWizardScreen({super.key, required this.leadId});
@@ -38,11 +46,14 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
   String? _error;
   bool _hasProfile = false;
 
+  // Gender already stored on the client's account: shown read-only (the
+  // same rule as the member app — gender is never asked twice).
+  String? _accountGender;
+
   // Captured from the FIRST successful store() response — that's the one
   // call that creates the account and returns a real temp password (see
-  // ClientProfileController::store() on the backend). Threaded down to
-  // _PaymentStep so it can show it on the wizard's final success screen,
-  // same spot the existing manual "Set Login Password" flow already lives.
+  // ClientProfileController::store() on the backend). Shown once on the
+  // wizard's Finish page.
   Map<String, dynamic>? _newCredentials;
 
   // Field state, populated once from the loaded profile / prefill.
@@ -58,48 +69,73 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
     if (_hasProfile) {
       final profile = Map<String, dynamic>.from(data['profile'] as Map);
       _fields.addAll({
-        // Found live (16 Nov 2026) — missing from this list entirely, so
-        // editing an existing client's profile always showed Date of Birth
-        // blank, even though it's one of the four fields a profile can't
-        // be saved without (CREATION_REQUIRED on the backend) — a
-        // counselor re-saving without noticing and re-entering it could
-        // wipe a real stored DOB back to empty.
+        // DOB must always be read back: a counselor re-saving without
+        // noticing could otherwise wipe a real stored date.
         'date_of_birth': profile['date_of_birth'],
         'city': profile['city'],
+        'country': profile['country'],
         'marital_status': profile['marital_status'],
         'height': profile['height'],
-        'guardian_name': profile['guardian_name'],
-        'guardian_contact': profile['guardian_contact'],
-        'guardian_relation': profile['guardian_relation'],
-        'family_type': profile['family_type'],
+        'gender': profile['gender'],
+        'has_children': profile['has_children'],
+        'children_count': profile['children_count'],
+        'living_situation': profile['living_situation'],
         'sect': profile['sect'],
         'prayer_frequency': profile['prayer_frequency'],
         'hijab_or_beard': profile['hijab_or_beard'],
         'diet': profile['diet'],
         'smokes': profile['smokes'],
+        'profession': profile['profession'],
+        'guardian_name': profile['guardian_name'],
+        'guardian_contact': profile['guardian_contact'],
+        'guardian_relation': profile['guardian_relation'],
+        'family_type': profile['family_type'],
         'about': profile['about'],
         'expectations': profile['expectations'],
-        'education': profile['education'],
-        'profession': profile['profession'],
-        // 2 Dec 2026: these were never read back, so they showed blank every
-        // time the profile was opened again (and could be saved over).
-        'gender': profile['gender'],
-        'has_children': profile['has_children'],
-        'children_count': profile['children_count'],
-        'living_situation': profile['living_situation'],
-        'open_to_polygamy': profile['open_to_polygamy'],
-        'country': profile['country'],
-        'ethnicity': profile['ethnicity'],
-        'language_other': profile['language'],
+        'pref_min_age': profile['pref_min_age']?.toString(),
+        'pref_max_age': profile['pref_max_age']?.toString(),
       });
       _fields.removeWhere((key, value) => value == null);
+      _accountGender = profile['gender'] as String?;
+
+      // Education: a stored value that isn't one of the fixed levels shows
+      // as "Other" with its real text kept.
+      final education = profile['education'] as String?;
+      if (education != null && education.isNotEmpty) {
+        if (_educationOptions.contains(education)) {
+          _fields['education'] = education;
+        } else {
+          _fields['education'] = 'Other';
+          _fields['education_other'] = education;
+        }
+      }
+
+      // Languages are stored as one "Urdu, Punjabi, Hindko" string.
+      final language = profile['language'] as String?;
+      if (language != null && language.trim().isNotEmpty) {
+        final parts = language.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+        _fields['languages'] = parts.where(_languageOptions.contains).toList();
+        final others = parts.where((p) => !_languageOptions.contains(p)).toList();
+        if (others.isNotEmpty) _fields['language_other'] = others.join(', ');
+      }
+
+      _fields['pref_sect'] = profile['pref_sect_any'] == true
+          ? <String>[_prefAny]
+          : _stringList(profile['pref_sect_list']);
+      _fields['pref_marital_status'] = profile['pref_marital_status_any'] == true
+          ? <String>[_prefAny]
+          : _stringList(profile['pref_marital_status_list']);
     } else {
       final prefill = Map<String, dynamic>.from(data['prefill'] as Map);
       _fields['gender'] = prefill['gender'];
       if (prefill['email'] != null) _fields['identifier'] = prefill['email'];
       if (prefill['phone'] != null) _fields['identifier'] ??= prefill['phone'];
     }
+    _fields['country'] ??= 'Pakistan';
   }
+
+  static List<String> _stringList(dynamic raw) =>
+      raw is List ? raw.map((e) => e.toString()).where((s) => s.isNotEmpty).toList() : <String>[];
 
   Future<bool> _saveStep(Map<String, dynamic> stepFields) async {
     setState(() {
@@ -107,7 +143,11 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
       _error = null;
     });
 
-    final payload = <String, dynamic>{...stepFields};
+    // Blank optional answers are left out rather than sent as "": the
+    // backend makes a submitted guardian contact / expectations required,
+    // and a walk-in counselor may not have them on the day.
+    final payload = <String, dynamic>{...stepFields}
+      ..removeWhere((key, value) => value == null || (value is String && value.trim().isEmpty));
     if (!_hasProfile) {
       payload['visibility'] = 'matchmaker_assisted';
     }
@@ -139,7 +179,10 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
 
   void _back() {
     if (_page > 0) {
-      setState(() => _page--);
+      setState(() {
+        _page--;
+        _error = null;
+      });
       _pageController.animateToPage(_page, duration: const Duration(milliseconds: 250), curve: Curves.ease);
     }
   }
@@ -174,10 +217,10 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
                   controller: _pageController,
                   physics: const NeverScrollableScrollPhysics(),
                   children: [
-                    _BasicStep(fields: _fields, requireIdentifier: !_hasProfile),
-                    _FamilyStep(fields: _fields),
-                    _DeenStep(fields: _fields),
-                    _AboutStep(fields: _fields),
+                    _BasicStep(fields: _fields, requireIdentifier: !_hasProfile, accountGender: _accountGender),
+                    _DeenEducationStep(fields: _fields),
+                    _FamilyGuardianStep(fields: _fields),
+                    _AboutPrefsStep(fields: _fields),
                     _FinishStep(leadId: widget.leadId, newCredentials: _newCredentials),
                   ],
                 ),
@@ -230,23 +273,49 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
     );
   }
 
-  // Marital status of anything but "never married" makes has_children and
-  // living_situation required on the backend (ValidatesNikahProfile's
-  // required_if rules) — but that rule only fires for keys actually present
-  // in the request, and postMultipart drops null fields entirely, so a
-  // skipped selection here would otherwise save silently instead of erroring.
+  // Any status but "never married" makes has_children and living_situation
+  // required on the backend — but that rule only fires for keys actually
+  // sent, so the app checks them itself.
   bool get _needsFamilyDetails {
     final status = _fields['marital_status'] as String?;
     return status != null && status != 'never_married';
   }
 
+  bool _blank(String key) {
+    final v = _fields[key];
+    return v == null || (v is String && v.trim().isEmpty) || (v is List && v.isEmpty);
+  }
+
   String? _validateStep(int page) {
-    if (page == 1 && _needsFamilyDetails) {
-      final l10n = AppLocalizations.of(context)!;
-      if (_fields['has_children'] == null) return l10n.walkInNeedChildren;
-      if (_fields['living_situation'] == null) return l10n.walkInNeedLivingSituation;
+    final l10n = AppLocalizations.of(context)!;
+    switch (page) {
+      case 0:
+        if (_blank('gender') || _blank('date_of_birth') || _blank('marital_status') || _blank('city')) {
+          return l10n.walkInNeedBasics;
+        }
+        if (_needsFamilyDetails) {
+          if (_fields['has_children'] == null) return l10n.walkInNeedChildren;
+          if (_fields['living_situation'] == null) return l10n.walkInNeedLivingSituation;
+        }
+        return null;
+      case 1:
+        if (_fields['education'] == 'Other' && _blank('education_other')) return l10n.walkInNeedEducationOther;
+        return null;
+      case 2:
+        if (_blank('guardian_name') || _blank('guardian_relation')) return l10n.walkInNeedGuardian;
+        return null;
+      case 3:
+        final minAge = int.tryParse((_fields['pref_min_age'] ?? '').toString().trim());
+        final maxAge = int.tryParse((_fields['pref_max_age'] ?? '').toString().trim());
+        if (minAge == null || maxAge == null || minAge < 18 || maxAge > 100 || maxAge < minAge) {
+          return l10n.walkInNeedAgeRange;
+        }
+        if (_blank('pref_sect')) return l10n.walkInNeedPrefSect;
+        if (_blank('pref_marital_status')) return l10n.walkInNeedPrefMarital;
+        return null;
+      default:
+        return null;
     }
-    return null;
   }
 
   Map<String, dynamic> _stepFieldsFor(int page) {
@@ -254,40 +323,48 @@ class _WalkInWizardScreenState extends ConsumerState<WalkInWizardScreen> {
       case 0:
         return {
           if (!_hasProfile) 'identifier': _fields['identifier'],
-          'gender': _fields['gender'],
+          if (_accountGender == null) 'gender': _fields['gender'],
           'date_of_birth': _fields['date_of_birth'],
-          'city': _fields['city'],
-          'guardian_name': _fields['guardian_name'],
-          'guardian_contact': _fields['guardian_contact'],
-        };
-      case 1:
-        return {
-          'guardian_relation': _fields['guardian_relation'],
-          'family_type': _fields['family_type'],
-          'marital_status': _fields['marital_status'],
           'height': _fields['height'],
+          'marital_status': _fields['marital_status'],
           if (_needsFamilyDetails) 'has_children': _fields['has_children'],
           if (_needsFamilyDetails) 'living_situation': _fields['living_situation'],
           if (_needsFamilyDetails && _fields['has_children'] == true) 'children_count': _fields['children_count'],
+          'country': _fields['country'],
+          'city': _fields['city'],
         };
-      case 2:
+      case 1:
         return {
           'sect': _fields['sect'],
           'prayer_frequency': _fields['prayer_frequency'],
           'hijab_or_beard': _fields['hijab_or_beard'],
           'diet': _fields['diet'],
           'smokes': _fields['smokes'],
+          'education': _fields['education'],
+          if (_fields['education'] == 'Other') 'education_other': _fields['education_other'],
+          'profession': _fields['profession'],
+        };
+      case 2:
+        final languages = (_fields['languages'] as List?)?.cast<String>() ?? const <String>[];
+        final languageOther = (_fields['language_other'] as String?)?.trim() ?? '';
+        return {
+          'guardian_name': _fields['guardian_name'],
+          'guardian_contact': _fields['guardian_contact'],
+          'guardian_relation': _fields['guardian_relation'],
+          'family_type': _fields['family_type'],
+          // Sent only when something was picked, so an untouched box never
+          // wipes the stored languages.
+          if (languages.isNotEmpty || languageOther.isNotEmpty) 'languages': languages,
+          if (languageOther.isNotEmpty) 'language_other': languageOther,
         };
       case 3:
         return {
           'about': _fields['about'],
           'expectations': _fields['expectations'],
-          'education': _fields['education'],
-          'profession': _fields['profession'],
-          'country': _fields['country'],
-          'ethnicity': _fields['ethnicity'],
-          'language_other': _fields['language_other'],
-          if (_fields['open_to_polygamy'] != null) 'open_to_polygamy': _fields['open_to_polygamy'],
+          'pref_min_age': _fields['pref_min_age'],
+          'pref_max_age': _fields['pref_max_age'],
+          'pref_sect': _fields['pref_sect'],
+          'pref_marital_status': _fields['pref_marital_status'],
         };
       default:
         return {};
@@ -316,59 +393,189 @@ class _StepScaffold extends StatelessWidget {
   }
 }
 
+// Values match App\Support\NikahOptions on the backend.
+const _maritalStatusValues = ['never_married', 'divorced', 'khula', 'widowed', 'separated', 'married'];
+
+Map<String, String> _maritalStatusOptions(AppLocalizations l10n) => {
+      'never_married': 'Never Married',
+      'divorced': 'Divorced',
+      'khula': l10n.walkInMaritalKhula,
+      'widowed': 'Widowed',
+      'separated': 'Separated',
+      'married': 'Married',
+    };
+
+const _sectOptions = ['Sunni', 'Shia', 'Ahle Hadith', 'Deobandi', 'Other'];
+
+const _educationOptions = ['Matric / O-Levels', 'Intermediate / A-Levels', "Bachelor's", "Master's", 'MPhil / MS', 'PhD', 'Madrassah / Islamic Education', 'N/A', 'Other'];
+
+const _guardianRelationOptions = ['Self', 'Father', 'Mother', 'Brother', 'Sister', 'Uncle', 'Aunt', 'Grandfather', 'Grandmother', 'Other'];
+
+const _familyTypeOptions = ['Elite', 'High Class', 'Middle', 'Lower Middle', 'Other'];
+
+const _languageOptions = ['Urdu', 'English', 'Punjabi', 'Pashto', 'Sindhi', 'Saraiki', 'Balochi'];
+
+const _livingSituations = {
+  'alone': 'Alone',
+  'with_mother': 'With Mother',
+  'with_father': 'With Father',
+  'with_maternal_grandparents': 'With Maternal Grandparents',
+  'with_paternal_grandparents': 'With Paternal Grandparents',
+  'with_children': 'With Their Own Children',
+  'other': 'Other',
+};
+
+// Heights 4'0" to 7'0", stored as 5'9" and shown as "5 ft 9 in".
+List<String> _heightValues() {
+  final options = <String>[];
+  for (var ft = 4; ft <= 7; ft++) {
+    for (var inch = 0; inch <= 11; inch++) {
+      if (ft == 7 && inch > 0) break;
+      options.add('$ft\'$inch"');
+    }
+  }
+  return options;
+}
+
+String _heightLabel(AppLocalizations l10n, String value) {
+  final m = RegExp(r'''^(\d+)'(\d+)"$''').firstMatch(value);
+  return m == null ? value : l10n.walkInHeightFeetInches(m.group(1)!, m.group(2)!);
+}
+
+Map<String, String> _identityOptions(List<String> values) => {for (final v in values) v: v};
+
+// A stored value that isn't one of the fixed options shows as "Other" with
+// its real text kept, rather than silently resetting the field.
+String? _dropdownValueFor(String? raw, List<String> knownOptions) {
+  if (raw == null || raw.isEmpty) return null;
+  return knownOptions.contains(raw) ? raw : 'Other';
+}
+
 class _BasicStep extends StatefulWidget {
   final Map<String, dynamic> fields;
   final bool requireIdentifier;
-  const _BasicStep({required this.fields, required this.requireIdentifier});
+  final String? accountGender;
+  const _BasicStep({required this.fields, required this.requireIdentifier, required this.accountGender});
 
   @override
   State<_BasicStep> createState() => _BasicStepState();
 }
 
 class _BasicStepState extends State<_BasicStep> {
+  late final _heightOtherController = TextEditingController(text: widget.fields['height'] as String?);
+  late final _childrenCountController = TextEditingController(text: widget.fields['children_count']?.toString());
+  late final _countryController = TextEditingController(text: widget.fields['country'] as String?);
+
+  @override
+  void dispose() {
+    _heightOtherController.dispose();
+    _childrenCountController.dispose();
+    _countryController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final fields = widget.fields;
+    final maritalStatus = fields['marital_status'] as String?;
+    final needsFamilyDetails = maritalStatus != null && maritalStatus != 'never_married';
+    final hasChildren = fields['has_children'] as bool?;
+    final heights = _heightValues();
+    final heightValue = _dropdownValueFor(fields['height'] as String?, heights);
+    final accountGender = widget.accountGender;
+
     return _StepScaffold(
       title: l10n.walkInStepBasic,
       children: [
         if (widget.requireIdentifier) ...[
           TextFormField(
-            initialValue: widget.fields['identifier'] as String?,
+            initialValue: fields['identifier'] as String?,
             decoration: InputDecoration(labelText: l10n.walkInIdentifierLabel),
-            onChanged: (v) => widget.fields['identifier'] = v,
+            onChanged: (v) => fields['identifier'] = v,
           ),
           const SizedBox(height: 12),
         ],
-        PickerField(
-          label: l10n.clientGenderLabel,
-          value: widget.fields['gender'] as String?,
-          options: const {'male': 'Male', 'female': 'Female'},
-          onChanged: (v) => setState(() => widget.fields['gender'] = v),
-        ),
+        if (accountGender != null)
+          InputDecorator(
+            decoration: InputDecoration(labelText: l10n.clientGenderLabel, helperText: l10n.walkInGenderFromAccount),
+            child: Text(accountGender == 'female' ? 'Female' : 'Male'),
+          )
+        else
+          PickerField(
+            label: l10n.clientGenderLabel,
+            required: true,
+            value: fields['gender'] as String?,
+            options: const {'male': 'Male', 'female': 'Female'},
+            onChanged: (v) => setState(() => fields['gender'] = v),
+          ),
         const SizedBox(height: 12),
         _DatePickerField(
-          label: l10n.walkInDateOfBirthLabel,
-          value: widget.fields['date_of_birth'] as String?,
-          onChanged: (v) => setState(() => widget.fields['date_of_birth'] = v),
+          label: '${l10n.walkInDateOfBirthLabel} *',
+          value: fields['date_of_birth'] as String?,
+          onChanged: (v) => setState(() => fields['date_of_birth'] = v),
+        ),
+        const SizedBox(height: 12),
+        PickerField(
+          label: 'Height',
+          value: heightValue,
+          options: {for (final h in heights) h: _heightLabel(l10n, h), 'Other': 'Other'},
+          onChanged: (v) => setState(() => fields['height'] = v == 'Other' ? _heightOtherController.text.trim() : v),
+        ),
+        if (heightValue == 'Other') ...[
+          const SizedBox(height: 12),
+          TextFormField(
+            controller: _heightOtherController,
+            decoration: const InputDecoration(labelText: 'Enter height'),
+            onChanged: (v) => fields['height'] = v,
+          ),
+        ],
+        const SizedBox(height: 12),
+        PickerField(
+          label: 'Marital Status',
+          required: true,
+          value: _maritalStatusValues.contains(maritalStatus) ? maritalStatus : null,
+          options: _maritalStatusOptions(l10n),
+          onChanged: (v) => setState(() => fields['marital_status'] = v),
+        ),
+        if (needsFamilyDetails) ...[
+          const SizedBox(height: 12),
+          PickerField(
+            label: 'Do They Have Children?',
+            required: true,
+            value: hasChildren == null ? null : (hasChildren ? 'yes' : 'no'),
+            options: const {'yes': 'Yes', 'no': 'No'},
+            onChanged: (v) => setState(() => fields['has_children'] = v == 'yes'),
+          ),
+          if (hasChildren == true) ...[
+            const SizedBox(height: 12),
+            TextFormField(
+              controller: _childrenCountController,
+              decoration: const InputDecoration(labelText: 'Number of Children'),
+              keyboardType: TextInputType.number,
+              onChanged: (v) => fields['children_count'] = v,
+            ),
+          ],
+          const SizedBox(height: 12),
+          PickerField(
+            label: 'Who Do They Currently Live With?',
+            required: true,
+            value: fields['living_situation'] as String?,
+            options: _livingSituations,
+            onChanged: (v) => setState(() => fields['living_situation'] = v),
+          ),
+        ],
+        const SizedBox(height: 12),
+        TextFormField(
+          controller: _countryController,
+          decoration: const InputDecoration(labelText: 'Country'),
+          onChanged: (v) => fields['country'] = v,
         ),
         const SizedBox(height: 12),
         TextFormField(
-          initialValue: widget.fields['city'] as String?,
-          decoration: InputDecoration(labelText: l10n.walkInCityLabel),
-          onChanged: (v) => widget.fields['city'] = v,
-        ),
-        const SizedBox(height: 12),
-        TextFormField(
-          initialValue: widget.fields['guardian_name'] as String?,
-          decoration: InputDecoration(labelText: l10n.walkInGuardianNameLabel),
-          onChanged: (v) => widget.fields['guardian_name'] = v,
-        ),
-        const SizedBox(height: 12),
-        TextFormField(
-          initialValue: widget.fields['guardian_contact'] as String?,
-          decoration: InputDecoration(labelText: l10n.walkInGuardianContactLabel),
-          onChanged: (v) => widget.fields['guardian_contact'] = v,
+          initialValue: fields['city'] as String?,
+          decoration: InputDecoration(labelText: '${l10n.walkInCityLabel} *'),
+          onChanged: (v) => fields['city'] = v,
         ),
       ],
     );
@@ -386,9 +593,7 @@ class _DatePickerField extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () async {
-        // Found alongside the missing-prefill fix above — this always
-        // opened the calendar on "25 years ago" even when editing someone
-        // with a real stored date, instead of jumping to it.
+        // Opens on the stored date when there is one, not "25 years ago".
         final existing = value != null ? DateTime.tryParse(value!) : null;
         final picked = await showDatePicker(
           context: context,
@@ -408,137 +613,127 @@ class _DatePickerField extends StatelessWidget {
   }
 }
 
-// Heights 4'0" to 7'0", matching the height-range filter the browse
-// endpoint supports and the member app's own wizard (nikah_step1_screen.dart).
-List<String> _heightOptions() {
-  final options = <String>[];
-  for (var ft = 4; ft <= 7; ft++) {
-    for (var inch = 0; inch <= 11; inch++) {
-      if (ft == 7 && inch > 0) break;
-      options.add('$ft\'$inch"');
-    }
-  }
-  options.add('Other');
-  return options;
-}
-
-// Matches web's nikah/wizard/step-family.blade.php $guardianRelOptions
-// exactly, plus "Other" as an app-only escape hatch.
-const _guardianRelationOptions = ['Self', 'Father', 'Mother', 'Brother', 'Sister', 'Uncle', 'Aunt', 'Grandfather', 'Grandmother', 'Other'];
-
-// Matches web's $familyTypeOptions exactly, plus "Other".
-const _familyTypeOptions = ['Joint Family', 'Nuclear Family', 'Living with In-Laws', 'Other'];
-
-const _livingSituations = {
-  'alone': 'Alone',
-  'with_mother': 'With Mother',
-  'with_father': 'With Father',
-  'with_maternal_grandparents': 'With Maternal Grandparents',
-  'with_paternal_grandparents': 'With Paternal Grandparents',
-  'with_children': 'With Their Own Children',
-  'other': 'Other',
-};
-
-Map<String, String> _identityOptions(List<String> values) => {for (final v in values) v: v};
-
-class _FamilyStep extends StatefulWidget {
+class _DeenEducationStep extends StatefulWidget {
   final Map<String, dynamic> fields;
-  const _FamilyStep({required this.fields});
+  const _DeenEducationStep({required this.fields});
 
   @override
-  State<_FamilyStep> createState() => _FamilyStepState();
+  State<_DeenEducationStep> createState() => _DeenEducationStepState();
 }
 
-class _FamilyStepState extends State<_FamilyStep> {
-  static const _maritalStatuses = {
-    'never_married': 'Never Married',
-    'divorced': 'Divorced',
-    'widowed': 'Widowed',
-    'married': 'Married',
-    'separated': 'Separated',
-  };
+class _DeenEducationStepState extends State<_DeenEducationStep> {
+  static const _prayer = {'always': 'Always', 'usually': 'Usually', 'sometimes': 'Sometimes', 'rarely': 'Rarely'};
+  static const _hijabBeard = {'yes': 'Yes', 'no': 'No', 'sometimes': 'Sometimes'};
+  static const _diet = {'halal_only': 'Halal Only', 'halal_mostly': 'Mostly Halal', 'no_restriction': 'No Restriction'};
+  static const _smokes = {'no': 'No', 'occasionally': 'Occasionally', 'yes': 'Yes'};
 
-  late final _heightOtherController = TextEditingController(text: widget.fields['height'] as String?);
-  late final _guardianRelationOtherController = TextEditingController(text: widget.fields['guardian_relation'] as String?);
-  late final _familyTypeOtherController = TextEditingController(text: widget.fields['family_type'] as String?);
-  late final _childrenCountController = TextEditingController(text: widget.fields['children_count']?.toString());
-
-  // A value already on the profile (e.g. loaded from an existing record)
-  // that isn't one of the fixed options still needs to show as "Other"
-  // with its real text preserved, rather than silently resetting the field.
-  String? _dropdownValueFor(String? raw, List<String> knownOptions) {
-    if (raw == null || raw.isEmpty) return null;
-    return knownOptions.contains(raw) ? raw : 'Other';
-  }
+  late final _educationOtherController = TextEditingController(text: widget.fields['education_other'] as String?);
 
   @override
   void dispose() {
-    _heightOtherController.dispose();
-    _guardianRelationOtherController.dispose();
-    _familyTypeOtherController.dispose();
-    _childrenCountController.dispose();
+    _educationOtherController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final maritalStatus = widget.fields['marital_status'] as String?;
-    final needsFamilyDetails = maritalStatus != null && maritalStatus != 'never_married';
-    final hasChildren = widget.fields['has_children'] as bool?;
-    final heightValue = _dropdownValueFor(widget.fields['height'] as String?, _heightOptions());
-    final guardianRelationValue = _dropdownValueFor(widget.fields['guardian_relation'] as String?, _guardianRelationOptions);
-    final familyTypeValue = _dropdownValueFor(widget.fields['family_type'] as String?, _familyTypeOptions);
+    final fields = widget.fields;
+    final education = fields['education'] as String?;
+    final educationLabels = {for (final e in _educationOptions) e: e == 'N/A' ? l10n.walkInEducationNA : e};
 
     return _StepScaffold(
-      title: l10n.walkInStepFamily,
+      title: l10n.walkInStepDeenEducation,
       children: [
+        PickerField(label: 'Sect', value: fields['sect'] as String?, options: _identityOptions(_sectOptions), onChanged: (v) => setState(() => fields['sect'] = v)),
+        const SizedBox(height: 12),
+        PickerField(label: 'Prayer Frequency', value: fields['prayer_frequency'] as String?, options: _prayer, onChanged: (v) => setState(() => fields['prayer_frequency'] = v)),
+        const SizedBox(height: 12),
+        PickerField(label: 'Hijab / Beard', value: fields['hijab_or_beard'] as String?, options: _hijabBeard, onChanged: (v) => setState(() => fields['hijab_or_beard'] = v)),
+        const SizedBox(height: 12),
+        PickerField(label: 'Diet', value: fields['diet'] as String?, options: _diet, onChanged: (v) => setState(() => fields['diet'] = v)),
+        const SizedBox(height: 12),
+        PickerField(label: 'Smokes', value: fields['smokes'] as String?, options: _smokes, onChanged: (v) => setState(() => fields['smokes'] = v)),
+        const SizedBox(height: 12),
         PickerField(
-          label: 'Marital Status',
-          value: maritalStatus,
-          options: _maritalStatuses,
-          onChanged: (v) => setState(() => widget.fields['marital_status'] = v),
+          label: 'Education',
+          value: _educationOptions.contains(education) ? education : null,
+          options: educationLabels,
+          onChanged: (v) => setState(() => fields['education'] = v),
         ),
-        if (needsFamilyDetails) ...[
+        if (education == 'Other') ...[
           const SizedBox(height: 12),
-          PickerField(
-            label: 'Do They Have Children?',
-            required: true,
-            value: hasChildren == null ? null : (hasChildren ? 'yes' : 'no'),
-            options: const {'yes': 'Yes', 'no': 'No'},
-            onChanged: (v) => setState(() => widget.fields['has_children'] = v == 'yes'),
-          ),
-          if (hasChildren == true) ...[
-            const SizedBox(height: 12),
-            TextFormField(
-              controller: _childrenCountController,
-              decoration: const InputDecoration(labelText: 'Number of Children'),
-              keyboardType: TextInputType.number,
-              onChanged: (v) => widget.fields['children_count'] = v,
-            ),
-          ],
-          const SizedBox(height: 12),
-          PickerField(
-            label: 'Who Do They Currently Live With?',
-            required: true,
-            value: widget.fields['living_situation'] as String?,
-            options: _livingSituations,
-            onChanged: (v) => setState(() => widget.fields['living_situation'] = v),
+          TextFormField(
+            controller: _educationOtherController,
+            decoration: InputDecoration(labelText: l10n.walkInEducationOtherHint),
+            onChanged: (v) => fields['education_other'] = v,
           ),
         ],
         const SizedBox(height: 12),
-        PickerField(
-          label: 'Guardian Relation',
-          value: guardianRelationValue,
-          options: _identityOptions(_guardianRelationOptions),
-          onChanged: (v) => setState(() => widget.fields['guardian_relation'] = v == 'Other' ? _guardianRelationOtherController.text.trim() : v),
+        TextFormField(initialValue: fields['profession'] as String?, decoration: const InputDecoration(labelText: 'Profession'), onChanged: (v) => fields['profession'] = v),
+      ],
+    );
+  }
+}
+
+class _FamilyGuardianStep extends StatefulWidget {
+  final Map<String, dynamic> fields;
+  const _FamilyGuardianStep({required this.fields});
+
+  @override
+  State<_FamilyGuardianStep> createState() => _FamilyGuardianStepState();
+}
+
+class _FamilyGuardianStepState extends State<_FamilyGuardianStep> {
+  late final _guardianRelationOtherController = TextEditingController(text: widget.fields['guardian_relation'] as String?);
+  late final _familyTypeOtherController = TextEditingController(text: widget.fields['family_type'] as String?);
+  late final _languageOtherController = TextEditingController(text: widget.fields['language_other'] as String?);
+
+  @override
+  void dispose() {
+    _guardianRelationOtherController.dispose();
+    _familyTypeOtherController.dispose();
+    _languageOtherController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final fields = widget.fields;
+    final relationValue = _dropdownValueFor(fields['guardian_relation'] as String?, _guardianRelationOptions);
+    final familyTypeValue = _dropdownValueFor(fields['family_type'] as String?, _familyTypeOptions);
+    final languages = ((fields['languages'] as List?)?.cast<String>() ?? <String>[]).toSet();
+
+    return _StepScaffold(
+      title: l10n.walkInStepFamilyGuardian,
+      children: [
+        TextFormField(
+          initialValue: fields['guardian_name'] as String?,
+          decoration: InputDecoration(labelText: '${l10n.walkInGuardianNameLabel} *'),
+          onChanged: (v) => fields['guardian_name'] = v,
         ),
-        if (guardianRelationValue == 'Other') ...[
+        const SizedBox(height: 12),
+        TextFormField(
+          initialValue: fields['guardian_contact'] as String?,
+          decoration: InputDecoration(labelText: l10n.walkInGuardianContactLabel),
+          keyboardType: TextInputType.phone,
+          onChanged: (v) => fields['guardian_contact'] = v,
+        ),
+        const SizedBox(height: 12),
+        PickerField(
+          label: l10n.walkInGuardianRelationLabel,
+          required: true,
+          value: relationValue,
+          options: _identityOptions(_guardianRelationOptions),
+          onChanged: (v) => setState(() => fields['guardian_relation'] = v == 'Other' ? _guardianRelationOtherController.text.trim() : v),
+        ),
+        if (relationValue == 'Other') ...[
           const SizedBox(height: 12),
           TextFormField(
             controller: _guardianRelationOtherController,
             decoration: const InputDecoration(labelText: 'Enter relation'),
-            onChanged: (v) => widget.fields['guardian_relation'] = v,
+            onChanged: (v) => fields['guardian_relation'] = v,
           ),
         ],
         const SizedBox(height: 12),
@@ -546,182 +741,176 @@ class _FamilyStepState extends State<_FamilyStep> {
           label: 'Family Type',
           value: familyTypeValue,
           options: _identityOptions(_familyTypeOptions),
-          onChanged: (v) => setState(() => widget.fields['family_type'] = v == 'Other' ? _familyTypeOtherController.text.trim() : v),
+          onChanged: (v) => setState(() => fields['family_type'] = v == 'Other' ? _familyTypeOtherController.text.trim() : v),
         ),
         if (familyTypeValue == 'Other') ...[
           const SizedBox(height: 12),
           TextFormField(
             controller: _familyTypeOtherController,
             decoration: const InputDecoration(labelText: 'Enter family type'),
-            onChanged: (v) => widget.fields['family_type'] = v,
+            onChanged: (v) => fields['family_type'] = v,
           ),
         ],
-        const SizedBox(height: 12),
-        PickerField(
-          label: 'Height',
-          value: heightValue,
-          options: _identityOptions(_heightOptions()),
-          onChanged: (v) => setState(() => widget.fields['height'] = v == 'Other' ? _heightOtherController.text.trim() : v),
+        const SizedBox(height: 16),
+        const Text('Languages', style: TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            for (final lang in _languageOptions)
+              FilterChip(
+                label: Text(lang),
+                selected: languages.contains(lang),
+                selectedColor: MatchmakerTheme.plum.withValues(alpha: 0.2),
+                onSelected: (on) => setState(() {
+                  on ? languages.add(lang) : languages.remove(lang);
+                  fields['languages'] = languages.toList();
+                }),
+              ),
+          ],
         ),
-        if (heightValue == 'Other') ...[
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _heightOtherController,
-            decoration: const InputDecoration(labelText: 'Enter height'),
-            onChanged: (v) => widget.fields['height'] = v,
-          ),
-        ],
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: _languageOtherController,
+          decoration: const InputDecoration(labelText: 'Other language'),
+          onChanged: (v) => fields['language_other'] = v,
+        ),
       ],
     );
   }
 }
 
-class _DeenStep extends StatefulWidget {
+class _AboutPrefsStep extends StatefulWidget {
   final Map<String, dynamic> fields;
-  const _DeenStep({required this.fields});
+  const _AboutPrefsStep({required this.fields});
 
   @override
-  State<_DeenStep> createState() => _DeenStepState();
+  State<_AboutPrefsStep> createState() => _AboutPrefsStepState();
 }
 
-class _DeenStepState extends State<_DeenStep> {
-  static const _sects = {'Sunni': 'Sunni', 'Shia': 'Shia', 'Ahle Hadith': 'Ahle Hadith', 'Deobandi': 'Deobandi', 'Other': 'Other'};
-  static const _prayer = {'always': 'Always', 'usually': 'Usually', 'sometimes': 'Sometimes', 'rarely': 'Rarely'};
-  static const _hijabBeard = {'yes': 'Yes', 'no': 'No', 'sometimes': 'Sometimes'};
-  static const _diet = {'halal_only': 'Halal Only', 'halal_mostly': 'Mostly Halal', 'no_restriction': 'No Restriction'};
-  static const _smokes = {'no': 'No', 'occasionally': 'Occasionally', 'yes': 'Yes'};
-
+class _AboutPrefsStepState extends State<_AboutPrefsStep> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return _StepScaffold(
-      title: l10n.walkInStepDeen,
-      children: [
-        PickerField(label: 'Sect', value: widget.fields['sect'] as String?, options: _sects, onChanged: (v) => setState(() => widget.fields['sect'] = v)),
-        const SizedBox(height: 12),
-        PickerField(label: 'Prayer Frequency', value: widget.fields['prayer_frequency'] as String?, options: _prayer, onChanged: (v) => setState(() => widget.fields['prayer_frequency'] = v)),
-        const SizedBox(height: 12),
-        PickerField(label: 'Hijab / Beard', value: widget.fields['hijab_or_beard'] as String?, options: _hijabBeard, onChanged: (v) => setState(() => widget.fields['hijab_or_beard'] = v)),
-        const SizedBox(height: 12),
-        PickerField(label: 'Diet', value: widget.fields['diet'] as String?, options: _diet, onChanged: (v) => setState(() => widget.fields['diet'] = v)),
-        const SizedBox(height: 12),
-        PickerField(label: 'Smokes', value: widget.fields['smokes'] as String?, options: _smokes, onChanged: (v) => setState(() => widget.fields['smokes'] = v)),
-      ],
-    );
-  }
-}
-
-// Matches web's nikah/wizard/step-basic.blade.php $educationLevels exactly,
-// plus "Other" as an app-only escape hatch.
-const _educationOptions = ['Matric / O-Levels', 'Intermediate / A-Levels', "Bachelor's", "Master's", 'MPhil / MS', 'PhD', 'Madrassah / Islamic Education', 'Other'];
-
-class _AboutStep extends StatefulWidget {
-  final Map<String, dynamic> fields;
-  const _AboutStep({required this.fields});
-
-  @override
-  State<_AboutStep> createState() => _AboutStepState();
-}
-
-class _AboutStepState extends State<_AboutStep> {
-  late final _educationOtherController = TextEditingController(text: widget.fields['education'] as String?);
-  // The member app's own self-registration wizard collects country,
-  // ethnicity, mother tongue and polygamy preference too — this wizard
-  // simply never asked for them, so every walk-in-registered profile was
-  // missing them entirely (not rejected, just silently blank forever,
-  // since the backend only validates fields that are actually submitted).
-  // country defaults to Pakistan, matching the web counselor-application
-  // form's own convention, since that's true for the overwhelming majority
-  // of walk-in registrations and leaving it blank was the actual data gap.
-  late final _countryController = TextEditingController(text: widget.fields['country'] as String?);
-  late final _ethnicityController = TextEditingController(text: widget.fields['ethnicity'] as String?);
-  late final _languageController = TextEditingController(text: widget.fields['language_other'] as String?);
-
-  @override
-  void initState() {
-    super.initState();
-    // Default applied to the actual field (not just the controller's
-    // display text) so it's submitted even if the counselor never touches
-    // this box — country is a required field on the backend, and the
-    // previous absence of this field from the wizard entirely meant it
-    // was left permanently blank on every walk-in-registered profile.
-    widget.fields['country'] ??= 'Pakistan';
-    _countryController.text = widget.fields['country'] as String;
-  }
-
-  @override
-  void dispose() {
-    _educationOtherController.dispose();
-    _countryController.dispose();
-    _ethnicityController.dispose();
-    _languageController.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final rawEducation = widget.fields['education'] as String?;
-    final educationValue = (rawEducation == null || rawEducation.isEmpty)
-        ? null
-        : (_educationOptions.contains(rawEducation) ? rawEducation : 'Other');
+    final fields = widget.fields;
+    final maritalLabels = _maritalStatusOptions(l10n);
 
     return _StepScaffold(
-      title: l10n.walkInStepAbout,
+      title: l10n.walkInStepAboutPrefs,
       children: [
-        PickerField(
-          label: 'Education',
-          value: educationValue,
-          options: _identityOptions(_educationOptions),
-          onChanged: (v) => setState(() => widget.fields['education'] = v == 'Other' ? _educationOtherController.text.trim() : v),
+        TextFormField(initialValue: fields['about'] as String?, decoration: const InputDecoration(labelText: 'About'), maxLines: 3, onChanged: (v) => fields['about'] = v),
+        const SizedBox(height: 12),
+        TextFormField(initialValue: fields['expectations'] as String?, decoration: const InputDecoration(labelText: 'Expectations'), maxLines: 3, onChanged: (v) => fields['expectations'] = v),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            Expanded(
+              child: TextFormField(
+                initialValue: fields['pref_min_age'] as String?,
+                decoration: InputDecoration(labelText: '${l10n.walkInPrefMinAge} *'),
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                onChanged: (v) => fields['pref_min_age'] = v,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: TextFormField(
+                initialValue: fields['pref_max_age'] as String?,
+                decoration: InputDecoration(labelText: '${l10n.walkInPrefMaxAge} *'),
+                keyboardType: TextInputType.number,
+                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                onChanged: (v) => fields['pref_max_age'] = v,
+              ),
+            ),
+          ],
         ),
-        if (educationValue == 'Other') ...[
-          const SizedBox(height: 12),
-          TextFormField(
-            controller: _educationOtherController,
-            decoration: const InputDecoration(labelText: 'Enter education'),
-            onChanged: (v) => widget.fields['education'] = v,
-          ),
-        ],
-        const SizedBox(height: 12),
-        TextFormField(initialValue: widget.fields['profession'] as String?, decoration: const InputDecoration(labelText: 'Profession'), onChanged: (v) => widget.fields['profession'] = v),
-        const SizedBox(height: 12),
-        TextFormField(initialValue: widget.fields['about'] as String?, decoration: const InputDecoration(labelText: 'About'), maxLines: 3, onChanged: (v) => widget.fields['about'] = v),
-        const SizedBox(height: 12),
-        TextFormField(initialValue: widget.fields['expectations'] as String?, decoration: const InputDecoration(labelText: 'Expectations'), maxLines: 3, onChanged: (v) => widget.fields['expectations'] = v),
-        const SizedBox(height: 12),
-        TextFormField(
-          controller: _countryController,
-          decoration: const InputDecoration(labelText: 'Country *'),
-          onChanged: (v) => widget.fields['country'] = v,
+        const SizedBox(height: 16),
+        _MultiPick(
+          title: '${l10n.walkInPrefSect} *',
+          hint: l10n.walkInPickOneOrMoreOrAny,
+          anyLabel: l10n.reqAny,
+          options: _identityOptions(_sectOptions),
+          selected: (fields['pref_sect'] as List?)?.cast<String>() ?? const [],
+          onChanged: (list) => setState(() => fields['pref_sect'] = list),
         ),
-        const SizedBox(height: 12),
-        TextFormField(
-          controller: _ethnicityController,
-          decoration: const InputDecoration(labelText: 'Ethnicity'),
-          onChanged: (v) => widget.fields['ethnicity'] = v,
-        ),
-        const SizedBox(height: 12),
-        TextFormField(
-          controller: _languageController,
-          decoration: const InputDecoration(labelText: 'Mother Tongue'),
-          onChanged: (v) => widget.fields['language_other'] = v,
-        ),
-        const SizedBox(height: 12),
-        PickerField(
-          label: 'Open to Polygamy',
-          value: widget.fields['open_to_polygamy'] == null ? null : (widget.fields['open_to_polygamy'] == true ? 'yes' : 'no'),
-          options: const {'yes': 'Yes', 'no': 'No'},
-          onChanged: (v) => setState(() => widget.fields['open_to_polygamy'] = v == 'yes'),
+        const SizedBox(height: 16),
+        _MultiPick(
+          title: '${l10n.walkInPrefMarital} *',
+          hint: l10n.walkInPickOneOrMoreOrAny,
+          anyLabel: l10n.reqAny,
+          options: maritalLabels,
+          selected: (fields['pref_marital_status'] as List?)?.cast<String>() ?? const [],
+          onChanged: (list) => setState(() => fields['pref_marital_status'] = list),
         ),
         const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(color: Colors.blue.shade50, borderRadius: BorderRadius.circular(12)),
           child: Text(
-            AppLocalizations.of(context)!.walkInCnicNote,
+            l10n.walkInCnicNote,
             style: TextStyle(color: Colors.blue.shade900, fontSize: 13),
           ),
+        ),
+      ],
+    );
+  }
+}
+
+/// One or more choices, or "Any" (which clears the others). Sent as a list;
+/// "Any" alone is sent as ['Any'].
+class _MultiPick extends StatelessWidget {
+  final String title;
+  final String hint;
+  final String anyLabel;
+  final Map<String, String> options;
+  final List<String> selected;
+  final ValueChanged<List<String>> onChanged;
+
+  const _MultiPick({
+    required this.title,
+    required this.hint,
+    required this.anyLabel,
+    required this.options,
+    required this.selected,
+    required this.onChanged,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final isAny = selected.contains(_prefAny);
+    final chosen = selected.where((s) => s != _prefAny).toSet();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 2),
+        Text(hint, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 6,
+          children: [
+            FilterChip(
+              label: Text(anyLabel),
+              selected: isAny,
+              selectedColor: MatchmakerTheme.gold.withValues(alpha: 0.35),
+              onSelected: (on) => onChanged(on ? [_prefAny] : <String>[]),
+            ),
+            for (final entry in options.entries)
+              FilterChip(
+                label: Text(entry.value),
+                selected: !isAny && chosen.contains(entry.key),
+                selectedColor: MatchmakerTheme.plum.withValues(alpha: 0.2),
+                onSelected: (on) {
+                  final next = {...chosen};
+                  on ? next.add(entry.key) : next.remove(entry.key);
+                  onChanged(next.toList());
+                },
+              ),
+          ],
         ),
       ],
     );

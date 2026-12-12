@@ -194,7 +194,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get applySelfieStillUploading =>
-      'آپ کی سیلفی ابھی اپ لوڈ ہو رہی ہے — براہ کرم تھوڑا انتظار کریں۔';
+      'آپ کی سیلفی ابھی اپ لوڈ ہو رہی ہے، براہ کرم تھوڑا انتظار کریں۔';
 
   @override
   String get applyInvalidNumber => 'ایک درست نمبر درج کریں۔';
@@ -204,7 +204,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get applySubmitted =>
-      'شکریہ! آپ کی درخواست موصول ہو گئی ہے — ہماری ٹیم جائزہ لے کر جلد رابطہ کرے گی۔';
+      'شکریہ! آپ کی درخواست موصول ہو گئی ہے، ہماری ٹیم جائزہ لے کر جلد رابطہ کرے گی۔';
 
   @override
   String get dashboardTitle => 'ڈیش بورڈ';
@@ -270,7 +270,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get clientsAddNew => 'نیا کلائنٹ شامل کریں';
 
   @override
-  String get clientsEmpty => 'ابھی کوئی کلائنٹ نہیں — پہلا کلائنٹ شامل کریں۔';
+  String get clientsEmpty => 'ابھی کوئی کلائنٹ نہیں، پہلا کلائنٹ شامل کریں۔';
 
   @override
   String get clientNameLabel => 'پورا نام';
@@ -356,7 +356,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get shortlistFinalized =>
-      'امیدوار حتمی قرار دیا گیا — تجاویز میں منتقل ہو گیا۔';
+      'امیدوار حتمی قرار دیا گیا، تجاویز میں منتقل ہو گیا۔';
 
   @override
   String get shortlistNoteLabel => 'نوٹ (اختیاری)';
@@ -415,20 +415,20 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get loginPasswordSuccess =>
-      'پاس ورڈ سیٹ ہو گیا — اب کلائنٹ کو بتا دیں۔';
+      'پاس ورڈ سیٹ ہو گیا، اب کلائنٹ کو بتا دیں۔';
 
   @override
-  String get newCredentialsTitle => 'نیا کلائنٹ لاگ ان — ابھی بھیجیں';
+  String get newCredentialsTitle => 'نیا کلائنٹ لاگ ان، ابھی بھیجیں';
 
   @override
   String get newCredentialsExplain =>
-      'صرف ایک بار دکھایا جائے گا — ابھی کاپی کر کے بھیج دیں۔ اگر چھوٹ جائے تو نیچے \"لاگ ان پاس ورڈ سیٹ کریں\" سے نیا پاس ورڈ سیٹ کریں۔';
+      'صرف ایک بار دکھایا جائے گا، ابھی کاپی کر کے بھیج دیں۔ اگر چھوٹ جائے تو نیچے \"لاگ ان پاس ورڈ سیٹ کریں\" سے نیا پاس ورڈ سیٹ کریں۔';
 
   @override
   String get newCredentialsCopy => 'لاگ ان کاپی کریں';
 
   @override
-  String get newCredentialsCopied => 'کاپی ہو گیا — اب واٹس ایپ میں پیسٹ کریں';
+  String get newCredentialsCopied => 'کاپی ہو گیا، اب واٹس ایپ میں پیسٹ کریں';
 
   @override
   String get newCredentialsOpenStore => 'پلے اسٹور لنک کھولیں';
@@ -455,7 +455,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get batchStatusPendingApproval => '⏳ منظوری کا انتظار';
 
   @override
-  String get batchFinalMatchTitle => 'حتمی رشتہ — کلائنٹ کو پسند آیا';
+  String get batchFinalMatchTitle => 'حتمی رشتہ، کلائنٹ کو پسند آیا';
 
   @override
   String get shareLink => 'لنک بھیجیں';
@@ -611,14 +611,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get performanceCommissionByLevelSubtitle =>
-      'پیکج کی کمیشن شرح — ایڈمن مقرر کرتا ہے، لیول بڑھنے پر خود بڑھ جاتی ہے۔';
+      'پیکج کی کمیشن شرح، ایڈمن مقرر کرتا ہے، لیول بڑھنے پر خود بڑھ جاتی ہے۔';
 
   @override
   String get performanceCurrentLevelTag => 'آپ کی سطح';
 
   @override
   String get performanceNotCertifiedYet =>
-      'آپ کی نکاح مشیر سرٹیفیکیشن ابھی ریکارڈ میں نہیں ہے — اگر یہ غلط لگے تو ایڈمن سے رابطہ کریں۔';
+      'آپ کی نکاح مشیر سرٹیفیکیشن ابھی ریکارڈ میں نہیں ہے، اگر یہ غلط لگے تو ایڈمن سے رابطہ کریں۔';
 
   @override
   String get referralTitle => 'میرا ریفرل';
@@ -664,7 +664,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String certificateCardRequested(String date) {
-    return 'درخواست $date کو دی گئی — ایڈمن پرنٹ کر کے بھیجے گا';
+    return 'درخواست $date کو دی گئی، ایڈمن پرنٹ کر کے بھیجے گا';
   }
 
   @override
@@ -694,7 +694,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get packagesSubtitle =>
-      'موجودہ پیکجز اور ہر ایک میں کیا شامل ہے — وہی تفصیلات جو کلائنٹ کو پیکج منتخب کرتے وقت نظر آتی ہیں۔';
+      'موجودہ پیکجز اور ہر ایک میں کیا شامل ہے، وہی تفصیلات جو کلائنٹ کو پیکج منتخب کرتے وقت نظر آتی ہیں۔';
 
   @override
   String get packagesEmpty => 'ابھی تک کوئی پیکج مقرر نہیں کیا گیا۔';
@@ -739,7 +739,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get notificationsEmpty =>
-      'آپ کا سب کچھ مکمل ہے — ابھی کچھ بھی توجہ طلب نہیں۔';
+      'آپ کا سب کچھ مکمل ہے، ابھی کچھ بھی توجہ طلب نہیں۔';
 
   @override
   String get notificationsFollowUpsSection => 'فالو اپ باقی';
@@ -785,11 +785,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get trainingQuizFailed =>
-      'ابھی پاس نہیں ہوا — گائیڈ دوبارہ پڑھیں اور کسی بھی وقت اسیسمنٹ دوبارہ دیں۔';
+      'ابھی پاس نہیں ہوا، گائیڈ دوبارہ پڑھیں اور کسی بھی وقت اسیسمنٹ دوبارہ دیں۔';
 
   @override
   String get trainingQuizPromoted =>
-      '🎉 اب آپ Assessed ہیں — مزید سہولیات کھل گئی ہیں!';
+      '🎉 اب آپ Assessed ہیں، مزید سہولیات کھل گئی ہیں!';
 
   @override
   String get trainingQuizViewAttempts => 'میری پچھلی کوششیں';
@@ -823,18 +823,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vsRejected => 'تصدیق رد ہو گئی';
 
   @override
-  String get vsVerified => 'تصدیق شدہ — کام شروع کریں';
+  String get vsVerified => 'تصدیق شدہ، کام شروع کریں';
 
   @override
   String get vsNotRegisteredExplain =>
-      'یہ کلائنٹ ابھی رجسٹر نہیں ہوا۔ پہلے رجسٹر کریں — پھر کسٹمر سروس تصدیق کرے گی۔';
+      'یہ کلائنٹ ابھی رجسٹر نہیں ہوا۔ پہلے رجسٹر کریں، پھر کسٹمر سروس تصدیق کرے گی۔';
 
   @override
   String get vsRegisterButton => 'رجسٹر کریں';
 
   @override
   String get vsPendingExplain =>
-      'کسٹمر سروس نے ابھی اس کلائنٹ کی تصدیق نہیں کی۔ ابھی رشتے نہ بھیجیں — کسٹمر سروس سے تصدیق اور ادائیگی کروائیں۔';
+      'کسٹمر سروس نے ابھی اس کلائنٹ کی تصدیق نہیں کی۔ ابھی رشتے نہ بھیجیں، کسٹمر سروس سے تصدیق اور ادائیگی کروائیں۔';
 
   @override
   String get vsTellRepresentative => 'نمائندے کو بتائیں';
@@ -905,7 +905,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get reqNotFilled => 'ابھی نہیں بھری — کلائنٹ سے پوچھ کر بھریں';
+  String get reqNotFilled => 'ابھی نہیں بھری، کلائنٹ سے پوچھ کر بھریں';
 
   @override
   String get maritalNeverMarried => 'غیر شادی شدہ';
@@ -1043,7 +1043,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get proposalsEmpty =>
-      'ابھی کوئی تجویز نہیں۔ شارٹ لسٹ میں کلائنٹ کی پسند کے رشتے پر \"حتمی قرار دیں\" دبائیں — وہ یہاں آ جائے گا۔';
+      'ابھی کوئی تجویز نہیں۔ شارٹ لسٹ میں کلائنٹ کی پسند کے رشتے پر \"حتمی قرار دیں\" دبائیں، وہ یہاں آ جائے گا۔';
 
   @override
   String get proposalInterested => 'کلائنٹ کو پسند ہے';
@@ -1079,7 +1079,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get walkInCnicNote =>
-      'شناختی کارڈ اور تصویر یہاں نہیں لی جاتی — کسٹمر سروس تصدیق کے لیے فون کرتے وقت خود لیتی ہے۔';
+      'شناختی کارڈ اور تصویر یہاں نہیں لی جاتی، کسٹمر سروس تصدیق کے لیے فون کرتے وقت خود لیتی ہے۔';
 
   @override
   String profileNumber(String id) {
@@ -1195,7 +1195,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'کلائنٹ کو فون کر کے پوچھیں کیسا رشتہ چاہیے';
 
   @override
-  String get taskPackageSub => 'تصدیق ہو گئی — پیکج بتائیں اور رقم لیں';
+  String get taskPackageSub => 'تصدیق ہو گئی، پیکج بتائیں اور رقم لیں';
 
   @override
   String get taskShortlist => 'رشتے ڈھونڈیں';
@@ -1207,7 +1207,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get taskSend => 'رشتے بھیجیں';
 
   @override
-  String get taskSendSub => 'رشتے چن لیے — کلائنٹ کو بھیجیں';
+  String get taskSendSub => 'رشتے چن لیے، کلائنٹ کو بھیجیں';
 
   @override
   String get taskOpen => 'کھولیں';
@@ -1227,7 +1227,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get coachHelpStrip =>
-      'کسی بھی سکرین پر سمجھ نہ آئے تو یہ پٹی دبائیں — یہ بتاتی ہے کہ وہاں کیا کرنا ہے۔';
+      'کسی بھی سکرین پر سمجھ نہ آئے تو یہ پٹی دبائیں، یہ بتاتی ہے کہ وہاں کیا کرنا ہے۔';
 
   @override
   String get coachTaskButton =>
@@ -1260,7 +1260,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get moreReplayToursDone =>
-      'ہو گیا — رہنمائی ہر سکرین پر دوبارہ نظر آئے گی۔';
+      'ہو گیا، رہنمائی ہر سکرین پر دوبارہ نظر آئے گی۔';
 
   @override
   String get roadTitle => 'رشتے کا سفر';
@@ -1326,4 +1326,70 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get browseProfileNumber => 'پروفائل نمبر سے تلاش کریں';
+
+  @override
+  String get walkInStepDeenEducation => 'دین اور تعلیم';
+
+  @override
+  String get walkInStepFamilyGuardian => 'خاندان اور سرپرست';
+
+  @override
+  String get walkInStepAboutPrefs => 'تعارف اور رشتے کی ترجیحات';
+
+  @override
+  String get walkInGuardianRelationLabel => 'سرپرست کا کلائنٹ سے رشتہ';
+
+  @override
+  String get walkInMaritalKhula => 'خلع یافتہ';
+
+  @override
+  String get walkInEducationNA => 'لاگو نہیں';
+
+  @override
+  String get walkInEducationOtherHint => 'تعلیم لکھیں';
+
+  @override
+  String walkInHeightFeetInches(String feet, String inches) {
+    return '$feet فٹ $inches انچ';
+  }
+
+  @override
+  String get walkInPrefMinAge => 'کم از کم عمر (ترجیح)';
+
+  @override
+  String get walkInPrefMaxAge => 'زیادہ سے زیادہ عمر (ترجیح)';
+
+  @override
+  String get walkInPrefSect => 'پسندیدہ مسلک';
+
+  @override
+  String get walkInPrefMarital => 'پسندیدہ ازدواجی حیثیت';
+
+  @override
+  String get walkInPickOneOrMoreOrAny => 'ایک یا زیادہ چنیں، یا \"کوئی بھی\"۔';
+
+  @override
+  String get walkInNeedBasics =>
+      'جنس، تاریخ پیدائش، ازدواجی حیثیت اور شہر ضروری ہیں';
+
+  @override
+  String get walkInNeedEducationOther => 'براہ کرم تعلیم لکھیں';
+
+  @override
+  String get walkInNeedGuardian =>
+      'سرپرست کا نام لکھیں اور کلائنٹ سے ان کا رشتہ منتخب کریں';
+
+  @override
+  String get walkInNeedAgeRange =>
+      'پسندیدہ کم از کم اور زیادہ سے زیادہ عمر لکھیں (18 سے 100، زیادہ والی کم والی سے کم نہ ہو)';
+
+  @override
+  String get walkInNeedPrefSect => 'پسندیدہ مسلک منتخب کریں، یا \"کوئی بھی\"';
+
+  @override
+  String get walkInNeedPrefMarital =>
+      'پسندیدہ ازدواجی حیثیت منتخب کریں، یا \"کوئی بھی\"';
+
+  @override
+  String get walkInGenderFromAccount => 'یہ کلائنٹ کے اکاؤنٹ سے لیا گیا ہے۔';
 }

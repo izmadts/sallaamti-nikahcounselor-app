@@ -562,5 +562,26 @@
     }
   },
   "reqAny": "Any",
-  "browseProfileNumber": "Search by Profile #"
+  "browseProfileNumber": "Search by Profile #",
+  "walkInStepDeenEducation": "Deen & Education",
+  "walkInStepFamilyGuardian": "Family & Guardian",
+  "walkInStepAboutPrefs": "About & Partner Preferences",
+  "walkInGuardianRelationLabel": "Guardian's relation to the client",
+  "walkInMaritalKhula": "Khula",
+  "walkInEducationNA": "N/A",
+  "walkInEducationOtherHint": "Write the education",
+  "walkInHeightFeetInches": "{feet} ft {inches} in",
+  "@walkInHeightFeetInches": { "placeholders": { "feet": { "type": "String" }, "inches": { "type": "String" } } },
+  "walkInPrefMinAge": "Preferred Min Age",
+  "walkInPrefMaxAge": "Preferred Max Age",
+  "walkInPrefSect": "Preferred Sect",
+  "walkInPrefMarital": "Preferred Marital Status",
+  "walkInPickOneOrMoreOrAny": "Pick one or more, or Any.",
+  "walkInNeedBasics": "Gender, date of birth, marital status and city are required",
+  "walkInNeedEducationOther": "Please write the education",
+  "walkInNeedGuardian": "Please enter the guardian's name and choose their relation to the client",
+  "walkInNeedAgeRange": "Please enter the preferred minimum and maximum age (18 to 100, max not below min)",
+  "walkInNeedPrefSect": "Please choose a preferred sect, or Any",
+  "walkInNeedPrefMarital": "Please choose a preferred marital status, or Any",
+  "walkInGenderFromAccount": "Taken from the client's account."
 }

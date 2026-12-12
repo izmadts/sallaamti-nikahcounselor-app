@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import '../config/app_config.dart';
 import '../storage/secure_store.dart';
@@ -13,6 +14,14 @@ import 'api_exception.dart';
 // Copied/adapted from the member app (SallaamtiFlutterApp) verbatim.
 class ApiClient {
   late final Dio _dio;
+
+  // The app's build number, sent as X-App-Build on every request so the
+  // backend can give newer builds a newer response shape while older
+  // installs keep the old one (e.g. the shared nikah wizard from build 22).
+  static Future<String>? _buildNumber;
+  static Future<String> _appBuild() => _buildNumber ??= PackageInfo.fromPlatform()
+      .then((info) => info.buildNumber)
+      .catchError((_) => '0');
 
   ApiClient() {
     _dio = Dio(BaseOptions(
@@ -41,6 +50,7 @@ class ApiClient {
         if (locale != null) {
           options.headers['X-Locale'] = locale;
         }
+        options.headers['X-App-Build'] = await _appBuild();
         handler.next(options);
       },
     ));

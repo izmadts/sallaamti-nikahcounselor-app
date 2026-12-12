@@ -443,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @applySelfieStillUploading.
   ///
   /// In en, this message translates to:
-  /// **'Your selfie is still uploading — please wait a moment.'**
+  /// **'Your selfie is still uploading. Please wait a moment.'**
   String get applySelfieStillUploading;
 
   /// No description provided for @applyInvalidNumber.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @applySubmitted.
   ///
   /// In en, this message translates to:
-  /// **'Thank you! Your application has been received — our team will review it and be in touch soon.'**
+  /// **'Thank you! Your application has been received. Our team will review it and be in touch soon.'**
   String get applySubmitted;
 
   /// No description provided for @dashboardTitle.
@@ -593,7 +593,7 @@ abstract class AppLocalizations {
   /// No description provided for @clientsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No clients yet — add your first one.'**
+  /// **'No clients yet. Add your first one.'**
   String get clientsEmpty;
 
   /// No description provided for @clientNameLabel.
@@ -761,7 +761,7 @@ abstract class AppLocalizations {
   /// No description provided for @shortlistFinalized.
   ///
   /// In en, this message translates to:
-  /// **'Candidate finalized — moved to Proposals.'**
+  /// **'Candidate finalized. Moved to Proposals.'**
   String get shortlistFinalized;
 
   /// No description provided for @shortlistNoteLabel.
@@ -875,19 +875,19 @@ abstract class AppLocalizations {
   /// No description provided for @loginPasswordSuccess.
   ///
   /// In en, this message translates to:
-  /// **'Password set — share it with the client now.'**
+  /// **'Password set. Share it with the client now.'**
   String get loginPasswordSuccess;
 
   /// No description provided for @newCredentialsTitle.
   ///
   /// In en, this message translates to:
-  /// **'New Client Credentials — Send This Now'**
+  /// **'New Client Credentials: Send This Now'**
   String get newCredentialsTitle;
 
   /// No description provided for @newCredentialsExplain.
   ///
   /// In en, this message translates to:
-  /// **'Shown once — copy and send it now. If you miss it, use \"Set Login Password\" below to set a new one.'**
+  /// **'Shown once. Copy and send it now. If you miss it, use \"Set Login Password\" below to set a new one.'**
   String get newCredentialsExplain;
 
   /// No description provided for @newCredentialsCopy.
@@ -899,7 +899,7 @@ abstract class AppLocalizations {
   /// No description provided for @newCredentialsCopied.
   ///
   /// In en, this message translates to:
-  /// **'Copied — paste it into WhatsApp now'**
+  /// **'Copied. Paste it into WhatsApp now'**
   String get newCredentialsCopied;
 
   /// No description provided for @newCredentialsOpenStore.
@@ -953,7 +953,7 @@ abstract class AppLocalizations {
   /// No description provided for @batchFinalMatchTitle.
   ///
   /// In en, this message translates to:
-  /// **'Final Match — Client Interested'**
+  /// **'Final Match: Client Interested'**
   String get batchFinalMatchTitle;
 
   /// No description provided for @shareLink.
@@ -1259,7 +1259,7 @@ abstract class AppLocalizations {
   /// No description provided for @performanceCommissionByLevelSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Package commission rate — set by admin, updates automatically as you level up.'**
+  /// **'Package commission rate, set by admin, updates automatically as you level up.'**
   String get performanceCommissionByLevelSubtitle;
 
   /// No description provided for @performanceCurrentLevelTag.
@@ -1271,7 +1271,7 @@ abstract class AppLocalizations {
   /// No description provided for @performanceNotCertifiedYet.
   ///
   /// In en, this message translates to:
-  /// **'Your Nikah Counselor certification isn\'t on file yet — contact your admin if this looks wrong.'**
+  /// **'Your Nikah Counselor certification isn\'t on file yet. Contact your admin if this looks wrong.'**
   String get performanceNotCertifiedYet;
 
   /// No description provided for @referralTitle.
@@ -1361,7 +1361,7 @@ abstract class AppLocalizations {
   /// No description provided for @certificateCardRequested.
   ///
   /// In en, this message translates to:
-  /// **'Requested {date} — admin will print and mail it'**
+  /// **'Requested {date}, admin will print and mail it'**
   String certificateCardRequested(String date);
 
   /// No description provided for @certificateCardDispatched.
@@ -1409,7 +1409,7 @@ abstract class AppLocalizations {
   /// No description provided for @packagesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'The current packages and what each one includes — same details a client sees when choosing one.'**
+  /// **'The current packages and what each one includes, same details a client sees when choosing one.'**
   String get packagesSubtitle;
 
   /// No description provided for @packagesEmpty.
@@ -1487,7 +1487,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'You\'re all caught up — nothing needs your attention right now.'**
+  /// **'You\'re all caught up. Nothing needs your attention right now.'**
   String get notificationsEmpty;
 
   /// No description provided for @notificationsFollowUpsSection.
@@ -1571,13 +1571,13 @@ abstract class AppLocalizations {
   /// No description provided for @trainingQuizFailed.
   ///
   /// In en, this message translates to:
-  /// **'Not passed yet — read the guide again and retake the assessment any time.'**
+  /// **'Not passed yet, read the guide again and retake the assessment any time.'**
   String get trainingQuizFailed;
 
   /// No description provided for @trainingQuizPromoted.
   ///
   /// In en, this message translates to:
-  /// **'🎉 You\'re now Assessed — more features just unlocked!'**
+  /// **'🎉 You\'re now Assessed, more features just unlocked!'**
   String get trainingQuizPromoted;
 
   /// No description provided for @trainingQuizViewAttempts.
@@ -1637,13 +1637,13 @@ abstract class AppLocalizations {
   /// No description provided for @vsVerified.
   ///
   /// In en, this message translates to:
-  /// **'Verified — start work'**
+  /// **'Verified, start work'**
   String get vsVerified;
 
   /// No description provided for @vsNotRegisteredExplain.
   ///
   /// In en, this message translates to:
-  /// **'This client is not registered yet. Register them first — then customer service will verify them.'**
+  /// **'This client is not registered yet. Register them first. Then customer service will verify them.'**
   String get vsNotRegisteredExplain;
 
   /// No description provided for @vsRegisterButton.
@@ -1655,7 +1655,7 @@ abstract class AppLocalizations {
   /// No description provided for @vsPendingExplain.
   ///
   /// In en, this message translates to:
-  /// **'Customer service hasn\'t verified this client yet. Don\'t send matches yet — ask customer service to verify them and take the payment.'**
+  /// **'Customer service hasn\'t verified this client yet. Don\'t send matches yet. Ask customer service to verify them and take the payment.'**
   String get vsPendingExplain;
 
   /// No description provided for @vsTellRepresentative.
@@ -1787,7 +1787,7 @@ abstract class AppLocalizations {
   /// No description provided for @reqNotFilled.
   ///
   /// In en, this message translates to:
-  /// **'Not filled yet — tap to ask the client'**
+  /// **'Not filled yet. Tap to ask the client'**
   String get reqNotFilled;
 
   /// No description provided for @maritalNeverMarried.
@@ -2033,7 +2033,7 @@ abstract class AppLocalizations {
   /// No description provided for @proposalsEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No proposals yet. In Shortlist, press \"Mark final\" on a match the client likes — it will appear here.'**
+  /// **'No proposals yet. In Shortlist, press \"Mark final\" on a match the client likes. It will appear here.'**
   String get proposalsEmpty;
 
   /// No description provided for @proposalInterested.
@@ -2099,7 +2099,7 @@ abstract class AppLocalizations {
   /// No description provided for @walkInCnicNote.
   ///
   /// In en, this message translates to:
-  /// **'CNIC and photo aren\'t collected here — customer service collects them when they call the client to verify.'**
+  /// **'CNIC and photo aren\'t collected here, customer service collects them when they call the client to verify.'**
   String get walkInCnicNote;
 
   /// No description provided for @profileNumber.
@@ -2303,7 +2303,7 @@ abstract class AppLocalizations {
   /// No description provided for @taskPackageSub.
   ///
   /// In en, this message translates to:
-  /// **'Verified — offer a package and take the payment'**
+  /// **'Verified, offer a package and take the payment'**
   String get taskPackageSub;
 
   /// No description provided for @taskShortlist.
@@ -2327,7 +2327,7 @@ abstract class AppLocalizations {
   /// No description provided for @taskSendSub.
   ///
   /// In en, this message translates to:
-  /// **'Matches chosen — send them to the client'**
+  /// **'Matches chosen. Send them to the client'**
   String get taskSendSub;
 
   /// No description provided for @taskOpen.
@@ -2363,7 +2363,7 @@ abstract class AppLocalizations {
   /// No description provided for @coachHelpStrip.
   ///
   /// In en, this message translates to:
-  /// **'Stuck on any screen? Tap this strip — it tells you what to do there.'**
+  /// **'Stuck on any screen? Tap this strip. It tells you what to do there.'**
   String get coachHelpStrip;
 
   /// No description provided for @coachTaskButton.
@@ -2417,7 +2417,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreReplayToursDone.
   ///
   /// In en, this message translates to:
-  /// **'Done — the guide will show again on each screen.'**
+  /// **'Done, the guide will show again on each screen.'**
   String get moreReplayToursDone;
 
   /// No description provided for @roadTitle.
@@ -2545,6 +2545,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search by Profile #'**
   String get browseProfileNumber;
+
+  /// No description provided for @walkInStepDeenEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Deen & Education'**
+  String get walkInStepDeenEducation;
+
+  /// No description provided for @walkInStepFamilyGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Family & Guardian'**
+  String get walkInStepFamilyGuardian;
+
+  /// No description provided for @walkInStepAboutPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'About & Partner Preferences'**
+  String get walkInStepAboutPrefs;
+
+  /// No description provided for @walkInGuardianRelationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian\'s relation to the client'**
+  String get walkInGuardianRelationLabel;
+
+  /// No description provided for @walkInMaritalKhula.
+  ///
+  /// In en, this message translates to:
+  /// **'Khula'**
+  String get walkInMaritalKhula;
+
+  /// No description provided for @walkInEducationNA.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get walkInEducationNA;
+
+  /// No description provided for @walkInEducationOtherHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the education'**
+  String get walkInEducationOtherHint;
+
+  /// No description provided for @walkInHeightFeetInches.
+  ///
+  /// In en, this message translates to:
+  /// **'{feet} ft {inches} in'**
+  String walkInHeightFeetInches(String feet, String inches);
+
+  /// No description provided for @walkInPrefMinAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Min Age'**
+  String get walkInPrefMinAge;
+
+  /// No description provided for @walkInPrefMaxAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Max Age'**
+  String get walkInPrefMaxAge;
+
+  /// No description provided for @walkInPrefSect.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Sect'**
+  String get walkInPrefSect;
+
+  /// No description provided for @walkInPrefMarital.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferred Marital Status'**
+  String get walkInPrefMarital;
+
+  /// No description provided for @walkInPickOneOrMoreOrAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one or more, or Any.'**
+  String get walkInPickOneOrMoreOrAny;
+
+  /// No description provided for @walkInNeedBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender, date of birth, marital status and city are required'**
+  String get walkInNeedBasics;
+
+  /// No description provided for @walkInNeedEducationOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write the education'**
+  String get walkInNeedEducationOther;
+
+  /// No description provided for @walkInNeedGuardian.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the guardian\'s name and choose their relation to the client'**
+  String get walkInNeedGuardian;
+
+  /// No description provided for @walkInNeedAgeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the preferred minimum and maximum age (18 to 100, max not below min)'**
+  String get walkInNeedAgeRange;
+
+  /// No description provided for @walkInNeedPrefSect.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a preferred sect, or Any'**
+  String get walkInNeedPrefSect;
+
+  /// No description provided for @walkInNeedPrefMarital.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a preferred marital status, or Any'**
+  String get walkInNeedPrefMarital;
+
+  /// No description provided for @walkInGenderFromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken from the client\'s account.'**
+  String get walkInGenderFromAccount;
 }
 
 class _AppLocalizationsDelegate

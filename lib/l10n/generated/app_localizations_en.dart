@@ -193,7 +193,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get applySelfieStillUploading =>
-      'Your selfie is still uploading — please wait a moment.';
+      'Your selfie is still uploading. Please wait a moment.';
 
   @override
   String get applyInvalidNumber => 'Enter a valid number.';
@@ -203,7 +203,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get applySubmitted =>
-      'Thank you! Your application has been received — our team will review it and be in touch soon.';
+      'Thank you! Your application has been received. Our team will review it and be in touch soon.';
 
   @override
   String get dashboardTitle => 'Dashboard';
@@ -269,7 +269,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientsAddNew => 'Add Client';
 
   @override
-  String get clientsEmpty => 'No clients yet — add your first one.';
+  String get clientsEmpty => 'No clients yet. Add your first one.';
 
   @override
   String get clientNameLabel => 'Full Name';
@@ -354,7 +354,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Records the client\'s consent and moves this candidate straight into Proposals.';
 
   @override
-  String get shortlistFinalized => 'Candidate finalized — moved to Proposals.';
+  String get shortlistFinalized => 'Candidate finalized. Moved to Proposals.';
 
   @override
   String get shortlistNoteLabel => 'Note (optional)';
@@ -413,20 +413,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginPasswordSuccess =>
-      'Password set — share it with the client now.';
+      'Password set. Share it with the client now.';
 
   @override
-  String get newCredentialsTitle => 'New Client Credentials — Send This Now';
+  String get newCredentialsTitle => 'New Client Credentials: Send This Now';
 
   @override
   String get newCredentialsExplain =>
-      'Shown once — copy and send it now. If you miss it, use \"Set Login Password\" below to set a new one.';
+      'Shown once. Copy and send it now. If you miss it, use \"Set Login Password\" below to set a new one.';
 
   @override
   String get newCredentialsCopy => 'Copy Credentials';
 
   @override
-  String get newCredentialsCopied => 'Copied — paste it into WhatsApp now';
+  String get newCredentialsCopied => 'Copied. Paste it into WhatsApp now';
 
   @override
   String get newCredentialsOpenStore => 'Open Play Store Link';
@@ -453,7 +453,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get batchStatusPendingApproval => '⏳ Waiting for approval';
 
   @override
-  String get batchFinalMatchTitle => 'Final Match — Client Interested';
+  String get batchFinalMatchTitle => 'Final Match: Client Interested';
 
   @override
   String get shareLink => 'Share Link';
@@ -610,14 +610,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get performanceCommissionByLevelSubtitle =>
-      'Package commission rate — set by admin, updates automatically as you level up.';
+      'Package commission rate, set by admin, updates automatically as you level up.';
 
   @override
   String get performanceCurrentLevelTag => 'Your level';
 
   @override
   String get performanceNotCertifiedYet =>
-      'Your Nikah Counselor certification isn\'t on file yet — contact your admin if this looks wrong.';
+      'Your Nikah Counselor certification isn\'t on file yet. Contact your admin if this looks wrong.';
 
   @override
   String get referralTitle => 'My Referral';
@@ -663,7 +663,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String certificateCardRequested(String date) {
-    return 'Requested $date — admin will print and mail it';
+    return 'Requested $date, admin will print and mail it';
   }
 
   @override
@@ -692,7 +692,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get packagesSubtitle =>
-      'The current packages and what each one includes — same details a client sees when choosing one.';
+      'The current packages and what each one includes, same details a client sees when choosing one.';
 
   @override
   String get packagesEmpty => 'No packages are configured yet.';
@@ -737,7 +737,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notificationsEmpty =>
-      'You\'re all caught up — nothing needs your attention right now.';
+      'You\'re all caught up. Nothing needs your attention right now.';
 
   @override
   String get notificationsFollowUpsSection => 'Follow-ups Due';
@@ -783,11 +783,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trainingQuizFailed =>
-      'Not passed yet — read the guide again and retake the assessment any time.';
+      'Not passed yet, read the guide again and retake the assessment any time.';
 
   @override
   String get trainingQuizPromoted =>
-      '🎉 You\'re now Assessed — more features just unlocked!';
+      '🎉 You\'re now Assessed, more features just unlocked!';
 
   @override
   String get trainingQuizViewAttempts => 'My past attempts';
@@ -821,18 +821,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vsRejected => 'Verification rejected';
 
   @override
-  String get vsVerified => 'Verified — start work';
+  String get vsVerified => 'Verified, start work';
 
   @override
   String get vsNotRegisteredExplain =>
-      'This client is not registered yet. Register them first — then customer service will verify them.';
+      'This client is not registered yet. Register them first. Then customer service will verify them.';
 
   @override
   String get vsRegisterButton => 'Register';
 
   @override
   String get vsPendingExplain =>
-      'Customer service hasn\'t verified this client yet. Don\'t send matches yet — ask customer service to verify them and take the payment.';
+      'Customer service hasn\'t verified this client yet. Don\'t send matches yet. Ask customer service to verify them and take the payment.';
 
   @override
   String get vsTellRepresentative => 'Tell representative';
@@ -903,7 +903,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get reqNotFilled => 'Not filled yet — tap to ask the client';
+  String get reqNotFilled => 'Not filled yet. Tap to ask the client';
 
   @override
   String get maritalNeverMarried => 'Never married';
@@ -1040,7 +1040,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get proposalsEmpty =>
-      'No proposals yet. In Shortlist, press \"Mark final\" on a match the client likes — it will appear here.';
+      'No proposals yet. In Shortlist, press \"Mark final\" on a match the client likes. It will appear here.';
 
   @override
   String get proposalInterested => 'Client is interested';
@@ -1077,7 +1077,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walkInCnicNote =>
-      'CNIC and photo aren\'t collected here — customer service collects them when they call the client to verify.';
+      'CNIC and photo aren\'t collected here, customer service collects them when they call the client to verify.';
 
   @override
   String profileNumber(String id) {
@@ -1193,8 +1193,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Call the client and ask what kind of match they want';
 
   @override
-  String get taskPackageSub =>
-      'Verified — offer a package and take the payment';
+  String get taskPackageSub => 'Verified, offer a package and take the payment';
 
   @override
   String get taskShortlist => 'Find matches';
@@ -1206,7 +1205,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskSend => 'Send matches';
 
   @override
-  String get taskSendSub => 'Matches chosen — send them to the client';
+  String get taskSendSub => 'Matches chosen. Send them to the client';
 
   @override
   String get taskOpen => 'Open';
@@ -1226,7 +1225,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get coachHelpStrip =>
-      'Stuck on any screen? Tap this strip — it tells you what to do there.';
+      'Stuck on any screen? Tap this strip. It tells you what to do there.';
 
   @override
   String get coachTaskButton =>
@@ -1258,7 +1257,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreReplayToursDone =>
-      'Done — the guide will show again on each screen.';
+      'Done, the guide will show again on each screen.';
 
   @override
   String get roadTitle => 'Client\'s journey';
@@ -1324,4 +1323,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get browseProfileNumber => 'Search by Profile #';
+
+  @override
+  String get walkInStepDeenEducation => 'Deen & Education';
+
+  @override
+  String get walkInStepFamilyGuardian => 'Family & Guardian';
+
+  @override
+  String get walkInStepAboutPrefs => 'About & Partner Preferences';
+
+  @override
+  String get walkInGuardianRelationLabel =>
+      'Guardian\'s relation to the client';
+
+  @override
+  String get walkInMaritalKhula => 'Khula';
+
+  @override
+  String get walkInEducationNA => 'N/A';
+
+  @override
+  String get walkInEducationOtherHint => 'Write the education';
+
+  @override
+  String walkInHeightFeetInches(String feet, String inches) {
+    return '$feet ft $inches in';
+  }
+
+  @override
+  String get walkInPrefMinAge => 'Preferred Min Age';
+
+  @override
+  String get walkInPrefMaxAge => 'Preferred Max Age';
+
+  @override
+  String get walkInPrefSect => 'Preferred Sect';
+
+  @override
+  String get walkInPrefMarital => 'Preferred Marital Status';
+
+  @override
+  String get walkInPickOneOrMoreOrAny => 'Pick one or more, or Any.';
+
+  @override
+  String get walkInNeedBasics =>
+      'Gender, date of birth, marital status and city are required';
+
+  @override
+  String get walkInNeedEducationOther => 'Please write the education';
+
+  @override
+  String get walkInNeedGuardian =>
+      'Please enter the guardian\'s name and choose their relation to the client';
+
+  @override
+  String get walkInNeedAgeRange =>
+      'Please enter the preferred minimum and maximum age (18 to 100, max not below min)';
+
+  @override
+  String get walkInNeedPrefSect => 'Please choose a preferred sect, or Any';
+
+  @override
+  String get walkInNeedPrefMarital =>
+      'Please choose a preferred marital status, or Any';
+
+  @override
+  String get walkInGenderFromAccount => 'Taken from the client\'s account.';
 }
