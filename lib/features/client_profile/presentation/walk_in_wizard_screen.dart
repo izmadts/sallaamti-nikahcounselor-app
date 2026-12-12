@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
+import '../../../core/support/height_label.dart';
 import '../../../core/support/representative_contact.dart';
 import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -437,11 +438,6 @@ List<String> _heightValues() {
   return options;
 }
 
-String _heightLabel(AppLocalizations l10n, String value) {
-  final m = RegExp(r'''^(\d+)'(\d+)"$''').firstMatch(value);
-  return m == null ? value : l10n.walkInHeightFeetInches(m.group(1)!, m.group(2)!);
-}
-
 Map<String, String> _identityOptions(List<String> values) => {for (final v in values) v: v};
 
 // A stored value that isn't one of the fixed options shows as "Other" with
@@ -519,7 +515,7 @@ class _BasicStepState extends State<_BasicStep> {
         PickerField(
           label: 'Height',
           value: heightValue,
-          options: {for (final h in heights) h: _heightLabel(l10n, h), 'Other': 'Other'},
+          options: {for (final h in heights) h: heightLabel(l10n, h), 'Other': 'Other'},
           onChanged: (v) => setState(() => fields['height'] = v == 'Other' ? _heightOtherController.text.trim() : v),
         ),
         if (heightValue == 'Other') ...[

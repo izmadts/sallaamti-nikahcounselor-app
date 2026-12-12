@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/api/api_exception.dart';
+import '../../../../core/support/height_label.dart';
 import '../../../../core/theme/matchmaker_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/widgets/match_score_badge.dart';
@@ -37,7 +38,7 @@ class ShortlistTab extends ConsumerWidget {
       if (candidate['age'] != null) '${l10n.shareAge}: ${candidate['age']}',
       if (candidate['city'] != null) '${l10n.shareCity}: ${candidate['city']}',
       if (candidate['marital_status'] != null) '${l10n.shareMaritalStatus}: ${candidate['marital_status']}',
-      if (candidate['height'] != null) '${l10n.shareHeight}: ${candidate['height']}',
+      if (candidate['height'] != null) '${l10n.shareHeight}: ${heightLabel(l10n, candidate['height'] as String?)}',
       if (candidate['sect'] != null) '${l10n.shareSect}: ${candidate['sect']}',
       if (candidate['education'] != null) '${l10n.shareEducation}: ${candidate['education']}',
       if (candidate['profession'] != null) '${l10n.shareProfession}: ${candidate['profession']}',
