@@ -2,7 +2,7 @@ name: matchmaker_app
 description: "Sallaamti Nikah Counselor — client management, matchmaking desk, and commissions, on the go."
 publish_to: 'none'
 
-version: 1.0.0+22
+version: 1.0.0+23
 
 environment:
   sdk: ^3.12.1
@@ -29,6 +29,7 @@ dependencies:
   # Reads the installed build's own version/build number at runtime, for
   # the force-update check (AppVersionChecker).
   package_info_plus: ^8.3.0
+  in_app_update: ^5.0.0
 
 dev_dependencies:
   flutter_test:

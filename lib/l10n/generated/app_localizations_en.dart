@@ -1390,4 +1390,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walkInGenderFromAccount => 'Taken from the client\'s account.';
+
+  @override
+  String get inAppUpdateReady => 'A new version of the app is downloaded.';
+
+  @override
+  String get inAppUpdateInstall => 'Install';
 }

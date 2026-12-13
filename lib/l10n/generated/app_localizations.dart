@@ -2665,6 +2665,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Taken from the client\'s account.'**
   String get walkInGenderFromAccount;
+
+  /// No description provided for @inAppUpdateReady.
+  ///
+  /// In en, this message translates to:
+  /// **'A new version of the app is downloaded.'**
+  String get inAppUpdateReady;
+
+  /// No description provided for @inAppUpdateInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Install'**
+  String get inAppUpdateInstall;
 }
 
 class _AppLocalizationsDelegate

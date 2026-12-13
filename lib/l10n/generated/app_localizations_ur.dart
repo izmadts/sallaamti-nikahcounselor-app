@@ -1392,4 +1392,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get walkInGenderFromAccount => 'یہ کلائنٹ کے اکاؤنٹ سے لیا گیا ہے۔';
+
+  @override
+  String get inAppUpdateReady => 'ایپ کا نیا ورژن ڈاؤن لوڈ ہو گیا ہے۔';
+
+  @override
+  String get inAppUpdateInstall => 'انسٹال کریں';
 }

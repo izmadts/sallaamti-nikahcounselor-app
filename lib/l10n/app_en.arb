@@ -583,5 +583,7 @@
   "walkInNeedAgeRange": "Please enter the preferred minimum and maximum age (18 to 100, max not below min)",
   "walkInNeedPrefSect": "Please choose a preferred sect, or Any",
   "walkInNeedPrefMarital": "Please choose a preferred marital status, or Any",
-  "walkInGenderFromAccount": "Taken from the client's account."
+  "walkInGenderFromAccount": "Taken from the client's account.",
+  "inAppUpdateReady": "A new version of the app is downloaded.",
+  "inAppUpdateInstall": "Install"
 }

@@ -479,5 +479,7 @@
   "walkInNeedAgeRange": "پسندیدہ کم از کم اور زیادہ سے زیادہ عمر لکھیں (18 سے 100، زیادہ والی کم والی سے کم نہ ہو)",
   "walkInNeedPrefSect": "پسندیدہ مسلک منتخب کریں، یا \"کوئی بھی\"",
   "walkInNeedPrefMarital": "پسندیدہ ازدواجی حیثیت منتخب کریں، یا \"کوئی بھی\"",
-  "walkInGenderFromAccount": "یہ کلائنٹ کے اکاؤنٹ سے لیا گیا ہے۔"
+  "walkInGenderFromAccount": "یہ کلائنٹ کے اکاؤنٹ سے لیا گیا ہے۔",
+  "inAppUpdateReady": "ایپ کا نیا ورژن ڈاؤن لوڈ ہو گیا ہے۔",
+  "inAppUpdateInstall": "انسٹال کریں"
 }

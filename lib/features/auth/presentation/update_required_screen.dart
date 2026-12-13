@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../../core/update/play_in_app_update.dart';
+
 import '../../../core/theme/matchmaker_theme.dart';
 
 // Reached only from SplashScreen, when appUpdateProvider says the installed
@@ -11,6 +13,10 @@ class UpdateRequiredScreen extends StatelessWidget {
   const UpdateRequiredScreen({super.key, this.updateUrl});
 
   Future<void> _openStore(BuildContext context) async {
+    // Play's own full-screen update first (installs without leaving the
+    // app); the store page only when that isn't possible.
+    if (await PlayInAppUpdate.startImmediate()) return;
+    if (!context.mounted) return;
     if (updateUrl == null) return;
     final uri = Uri.tryParse(updateUrl!);
     if (uri == null || !await launchUrl(uri, mode: LaunchMode.externalApplication)) {

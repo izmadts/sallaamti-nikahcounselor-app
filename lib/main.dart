@@ -5,6 +5,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/push/push_notification_service.dart';
+import 'core/update/play_in_app_update.dart';
 import 'core/router/app_router.dart';
 import 'core/state/locale_controller.dart';
 import 'core/theme/matchmaker_theme.dart';
@@ -28,6 +29,7 @@ class MatchmakerApp extends ConsumerWidget {
 
     return MaterialApp.router(
       title: 'Sallaamti Nikah Counselor',
+      scaffoldMessengerKey: appMessengerKey,
       debugShowCheckedModeBanner: false,
       theme: MatchmakerTheme.theme,
       locale: locale,
