@@ -1398,4 +1398,81 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get inAppUpdateInstall => 'انسٹال کریں';
+
+  @override
+  String get feeUploadButton => 'فیس کی رسید اپ لوڈ کریں';
+
+  @override
+  String get feeScreenTitle => 'تصدیقی فیس کی رسید';
+
+  @override
+  String feeToCollect(String amount) {
+    return 'وصول کرنے والی فیس: $amount روپے';
+  }
+
+  @override
+  String get feeScreenExplain =>
+      'کلائنٹ سے فیس ادا کروائیں، پھر جو رسید وہ واٹس ایپ پر بھیجے وہ یہاں اپ لوڈ کریں۔ ایڈمن اکاؤنٹ سے ملا کر کنفرم کرے گا۔ کنفرم ہوتے ہی پروفائل تصدیق شدہ ہو جائے گی اور کمیشن آپ کو ملے گا۔';
+
+  @override
+  String get feeMethodLabel => 'ادائیگی کا طریقہ';
+
+  @override
+  String get feeMethodJazzcash => 'جاز کیش';
+
+  @override
+  String get feeMethodBank => 'بینک ٹرانسفر';
+
+  @override
+  String get feeMethodCash => 'نقد';
+
+  @override
+  String get feeMethodOther => 'دیگر';
+
+  @override
+  String get feeReferenceLabel => 'ٹرانزیکشن آئی ڈی (TID)';
+
+  @override
+  String get feeReferenceHint => 'رسید سے بالکل ویسی ہی لکھیں';
+
+  @override
+  String get feeReferenceRequired => 'رسید سے ٹرانزیکشن آئی ڈی درج کریں۔';
+
+  @override
+  String get feePickReceipt => 'رسید کی تصویر چنیں';
+
+  @override
+  String get feeReceiptChosen => 'رسید کی تصویر چن لی گئی';
+
+  @override
+  String get feeReceiptRequired => 'براہ کرم رسید کی تصویر چنیں۔';
+
+  @override
+  String get feeGalleryError =>
+      'گیلری نہیں کھل سکی۔ فون کی سیٹنگز میں اس ایپ کو تصاویر کی اجازت دیں، پھر دوبارہ کوشش کریں۔';
+
+  @override
+  String get feeSubmit => 'ایڈمن کو بھیجیں';
+
+  @override
+  String get feeSubmitted => 'رسید ایڈمن کو بھیج دی گئی';
+
+  @override
+  String get feeSubmittedExplain =>
+      'ایڈمن چیک کر کے کنفرم کرے گا۔ پھر کلائنٹ تصدیق شدہ نظر آئے گا۔';
+
+  @override
+  String get feeDone => 'ٹھیک ہے';
+
+  @override
+  String get feeWaitingAdmin => 'رسید ایڈمن کے پاس کنفرمیشن کے لیے ہے۔';
+
+  @override
+  String feeRejectedReason(String reason) {
+    return 'ایڈمن نے پچھلی رسید رد کر دی: $reason';
+  }
+
+  @override
+  String get feeHonestyNote =>
+      'صرف اصل رقم کی اصل رسید اپ لوڈ کریں۔ ہر رسید اکاؤنٹ اسٹیٹمنٹ سے ملائی جاتی ہے۔';
 }

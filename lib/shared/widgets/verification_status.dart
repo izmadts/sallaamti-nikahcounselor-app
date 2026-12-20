@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/support/representative_contact.dart';
+import '../../features/auth/state/auth_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 // A client's verification state as the backend reports it
@@ -93,7 +94,25 @@ class VerificationBanner extends ConsumerWidget {
     final name = client['name'] as String? ?? '';
     final profileId = client['nikah_profile_id'] as int?;
 
-    final (message, buttonLabel, buttonIcon, onPressed) = switch (state) {
+    // Customer service (CSR, 20 Dec 2026) uploads the fee receipt herself
+    // instead of telling a representative. Admin still confirms it.
+    final canCollectFee = ref.watch(authControllerProvider).user?.canCollectVerificationFee ?? false;
+    final paymentStatus = client['profile_payment_status'] as String?;
+    final feeWaitingAdmin = canCollectFee && paymentStatus == 'submitted';
+    final csrCanUpload = canCollectFee &&
+        profileId != null &&
+        (state == VerificationState.pending || state == VerificationState.rejected) &&
+        paymentStatus != 'confirmed' &&
+        paymentStatus != 'submitted';
+
+    final (message, buttonLabel, buttonIcon, onPressed) = csrCanUpload
+        ? (
+            state == VerificationState.rejected ? l10n.vsRejectedExplain : l10n.feeScreenExplain,
+            l10n.feeUploadButton,
+            Icons.receipt_long_rounded,
+            () => context.push('/clients/$leadId/verification-payment'),
+          )
+        : switch (state) {
       VerificationState.notRegistered => (
           l10n.vsNotRegisteredExplain,
           l10n.vsRegisterButton,
@@ -114,6 +133,7 @@ class VerificationBanner extends ConsumerWidget {
         ),
       VerificationState.verified => (l10n.vsVerifiedExplain, null, null, null),
     };
+    final showButton = buttonLabel != null && !feeWaitingAdmin;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
@@ -136,8 +156,20 @@ class VerificationBanner extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 10),
-          Text(message, style: const TextStyle(fontSize: 15, height: 1.4)),
-          if (buttonLabel != null) ...[
+          // A CSR waiting on admin sees only the "waiting for admin" note:
+          // the generic "ask customer service" text is about her own job.
+          if (!feeWaitingAdmin) Text(message, style: const TextStyle(fontSize: 15, height: 1.4)),
+          if (feeWaitingAdmin) ...[
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Icon(Icons.hourglass_top_rounded, color: Colors.orange.shade800),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l10n.feeWaitingAdmin, style: TextStyle(fontWeight: FontWeight.w700, color: Colors.orange.shade900))),
+              ],
+            ),
+          ],
+          if (showButton) ...[
             const SizedBox(height: 12),
             SizedBox(
               height: 52,

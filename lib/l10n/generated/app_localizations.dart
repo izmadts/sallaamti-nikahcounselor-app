@@ -2677,6 +2677,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Install'**
   String get inAppUpdateInstall;
+
+  /// No description provided for @feeUploadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload fee receipt'**
+  String get feeUploadButton;
+
+  /// No description provided for @feeScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification fee receipt'**
+  String get feeScreenTitle;
+
+  /// No description provided for @feeToCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee to collect: Rs {amount}'**
+  String feeToCollect(String amount);
+
+  /// No description provided for @feeScreenExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the client to pay, then upload the receipt they send you on WhatsApp. Admin checks it against the account and confirms it. Once confirmed, the profile is verified and the commission is yours.'**
+  String get feeScreenExplain;
+
+  /// No description provided for @feeMethodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get feeMethodLabel;
+
+  /// No description provided for @feeMethodJazzcash.
+  ///
+  /// In en, this message translates to:
+  /// **'JazzCash'**
+  String get feeMethodJazzcash;
+
+  /// No description provided for @feeMethodBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get feeMethodBank;
+
+  /// No description provided for @feeMethodCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get feeMethodCash;
+
+  /// No description provided for @feeMethodOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get feeMethodOther;
+
+  /// No description provided for @feeReferenceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ID (TID)'**
+  String get feeReferenceLabel;
+
+  /// No description provided for @feeReferenceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy it exactly from the receipt'**
+  String get feeReferenceHint;
+
+  /// No description provided for @feeReferenceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the transaction ID from the receipt.'**
+  String get feeReferenceRequired;
+
+  /// No description provided for @feePickReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose receipt picture'**
+  String get feePickReceipt;
+
+  /// No description provided for @feeReceiptChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt picture chosen'**
+  String get feeReceiptChosen;
+
+  /// No description provided for @feeReceiptRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose the receipt picture.'**
+  String get feeReceiptRequired;
+
+  /// No description provided for @feeGalleryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the photo gallery. Allow photo access for this app in your phone\'s Settings, then try again.'**
+  String get feeGalleryError;
+
+  /// No description provided for @feeSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to admin'**
+  String get feeSubmit;
+
+  /// No description provided for @feeSubmitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt sent to admin'**
+  String get feeSubmitted;
+
+  /// No description provided for @feeSubmittedExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin will check it and confirm. You will see the client turn Verified.'**
+  String get feeSubmittedExplain;
+
+  /// No description provided for @feeDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get feeDone;
+
+  /// No description provided for @feeWaitingAdmin.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt is with admin for confirmation.'**
+  String get feeWaitingAdmin;
+
+  /// No description provided for @feeRejectedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin rejected the last receipt: {reason}'**
+  String feeRejectedReason(String reason);
+
+  /// No description provided for @feeHonestyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only upload a real receipt for money that was actually paid. Every receipt is checked against the account statement.'**
+  String get feeHonestyNote;
 }
 
 class _AppLocalizationsDelegate

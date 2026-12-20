@@ -1396,4 +1396,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get inAppUpdateInstall => 'Install';
+
+  @override
+  String get feeUploadButton => 'Upload fee receipt';
+
+  @override
+  String get feeScreenTitle => 'Verification fee receipt';
+
+  @override
+  String feeToCollect(String amount) {
+    return 'Fee to collect: Rs $amount';
+  }
+
+  @override
+  String get feeScreenExplain =>
+      'Ask the client to pay, then upload the receipt they send you on WhatsApp. Admin checks it against the account and confirms it. Once confirmed, the profile is verified and the commission is yours.';
+
+  @override
+  String get feeMethodLabel => 'Paid by';
+
+  @override
+  String get feeMethodJazzcash => 'JazzCash';
+
+  @override
+  String get feeMethodBank => 'Bank transfer';
+
+  @override
+  String get feeMethodCash => 'Cash';
+
+  @override
+  String get feeMethodOther => 'Other';
+
+  @override
+  String get feeReferenceLabel => 'Transaction ID (TID)';
+
+  @override
+  String get feeReferenceHint => 'Copy it exactly from the receipt';
+
+  @override
+  String get feeReferenceRequired =>
+      'Enter the transaction ID from the receipt.';
+
+  @override
+  String get feePickReceipt => 'Choose receipt picture';
+
+  @override
+  String get feeReceiptChosen => 'Receipt picture chosen';
+
+  @override
+  String get feeReceiptRequired => 'Please choose the receipt picture.';
+
+  @override
+  String get feeGalleryError =>
+      'Could not open the photo gallery. Allow photo access for this app in your phone\'s Settings, then try again.';
+
+  @override
+  String get feeSubmit => 'Send to admin';
+
+  @override
+  String get feeSubmitted => 'Receipt sent to admin';
+
+  @override
+  String get feeSubmittedExplain =>
+      'Admin will check it and confirm. You will see the client turn Verified.';
+
+  @override
+  String get feeDone => 'Done';
+
+  @override
+  String get feeWaitingAdmin => 'Receipt is with admin for confirmation.';
+
+  @override
+  String feeRejectedReason(String reason) {
+    return 'Admin rejected the last receipt: $reason';
+  }
+
+  @override
+  String get feeHonestyNote =>
+      'Only upload a real receipt for money that was actually paid. Every receipt is checked against the account statement.';
 }

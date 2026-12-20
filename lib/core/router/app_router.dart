@@ -19,6 +19,7 @@ import '../../features/clients/presentation/client_detail_screen.dart';
 import '../../features/clients/presentation/client_list_screen.dart';
 import '../../features/clients/presentation/requirements_screen.dart';
 import '../../features/packages/presentation/package_payment_screen.dart';
+import '../../features/client_profile/presentation/verification_payment_screen.dart';
 import '../../features/commission/presentation/commission_screen.dart';
 import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/guide/presentation/guide_screen.dart';
@@ -163,8 +164,13 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/clients/:id/package-payment',
         builder: (context, state) => PackagePaymentScreen(leadId: int.parse(state.pathParameters['id']!)),
       ),
-      // Verification payment moved to customer service (28 Nov 2026) — the
-      // counselor app no longer has a screen for it.
+      // Verification payment moved to customer service (28 Nov 2026). Customer
+      // service staff (CSR) use this same app and upload the client's fee
+      // receipt here (20 Dec 2026); plain counselors never see the button.
+      GoRoute(
+        path: '/clients/:id/verification-payment',
+        builder: (context, state) => VerificationPaymentScreen(leadId: int.parse(state.pathParameters['id']!)),
+      ),
       GoRoute(
         path: '/clients/:id/requirements',
         builder: (context, state) => RequirementsScreen(leadId: int.parse(state.pathParameters['id']!)),
