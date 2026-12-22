@@ -213,7 +213,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get statNewLeads => 'نئے کلائنٹس';
 
   @override
-  String get statFollowUpsDue => 'فالو اپ باقی';
+  String get statFollowUpsDue => 'آج کی کالز';
 
   @override
   String get statRegistered => 'رجسٹرڈ';
@@ -228,13 +228,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get statInterestedThisWeek => 'اس ہفتے کی دلچسپی';
 
   @override
-  String get followUpsDueTitle => 'فالو اپ باقی';
+  String get followUpsDueTitle => 'آج کی کالز';
 
   @override
   String get recentActivityTitle => 'حالیہ سرگرمی';
 
   @override
-  String get noFollowUpsDue => 'ابھی کوئی فالو اپ باقی نہیں۔';
+  String get noFollowUpsDue => 'آج کوئی کال باقی نہیں۔';
 
   @override
   String get noRecentActivity => 'ابھی کوئی سرگرمی نہیں۔';
@@ -742,7 +742,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'آپ کا سب کچھ مکمل ہے، ابھی کچھ بھی توجہ طلب نہیں۔';
 
   @override
-  String get notificationsFollowUpsSection => 'فالو اپ باقی';
+  String get notificationsFollowUpsSection => 'آج کی کالز';
 
   @override
   String get notificationsActivitySection => 'حالیہ سرگرمی';

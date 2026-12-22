@@ -212,7 +212,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statNewLeads => 'New Leads';
 
   @override
-  String get statFollowUpsDue => 'Follow-ups Due';
+  String get statFollowUpsDue => 'Calls Due Today';
 
   @override
   String get statRegistered => 'Registered';
@@ -227,13 +227,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statInterestedThisWeek => 'Interested This Week';
 
   @override
-  String get followUpsDueTitle => 'Follow-ups Due';
+  String get followUpsDueTitle => 'Calls Due Today';
 
   @override
   String get recentActivityTitle => 'Recent Activity';
 
   @override
-  String get noFollowUpsDue => 'No follow-ups due right now.';
+  String get noFollowUpsDue => 'No calls due today.';
 
   @override
   String get noRecentActivity => 'No activity yet.';
@@ -740,7 +740,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'You\'re all caught up. Nothing needs your attention right now.';
 
   @override
-  String get notificationsFollowUpsSection => 'Follow-ups Due';
+  String get notificationsFollowUpsSection => 'Calls Due Today';
 
   @override
   String get notificationsActivitySection => 'Recent Activity';

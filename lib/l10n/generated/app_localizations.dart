@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @statFollowUpsDue.
   ///
   /// In en, this message translates to:
-  /// **'Follow-ups Due'**
+  /// **'Calls Due Today'**
   String get statFollowUpsDue;
 
   /// No description provided for @statRegistered.
@@ -509,7 +509,7 @@ abstract class AppLocalizations {
   /// No description provided for @followUpsDueTitle.
   ///
   /// In en, this message translates to:
-  /// **'Follow-ups Due'**
+  /// **'Calls Due Today'**
   String get followUpsDueTitle;
 
   /// No description provided for @recentActivityTitle.
@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @noFollowUpsDue.
   ///
   /// In en, this message translates to:
-  /// **'No follow-ups due right now.'**
+  /// **'No calls due today.'**
   String get noFollowUpsDue;
 
   /// No description provided for @noRecentActivity.
@@ -1493,7 +1493,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsFollowUpsSection.
   ///
   /// In en, this message translates to:
-  /// **'Follow-ups Due'**
+  /// **'Calls Due Today'**
   String get notificationsFollowUpsSection;
 
   /// No description provided for @notificationsActivitySection.
