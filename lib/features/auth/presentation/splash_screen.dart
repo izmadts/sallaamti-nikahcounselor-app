@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/push/push_notification_service.dart';
 import '../../../core/state/locale_controller.dart';
 import '../../../core/theme/matchmaker_theme.dart';
 import '../../../core/update/app_version_checker.dart';
@@ -56,7 +57,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     if (!mounted) return;
 
     if (auth.status == AuthStatus.authenticated) {
+      final pushRoute = await initialPushRoute();
+      if (!mounted) return;
       context.go('/dashboard');
+      if (pushRoute != null) context.push(pushRoute);
     } else if (auth.status == AuthStatus.pendingApplication) {
       context.go('/pending-approval');
     } else {

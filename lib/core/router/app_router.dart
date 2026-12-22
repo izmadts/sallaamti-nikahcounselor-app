@@ -45,10 +45,14 @@ class _RouterRefresh extends ChangeNotifier {
   }
 }
 
+// Lets a push tap (a plain Firebase callback, no BuildContext) navigate.
+final rootNavigatorKey = GlobalKey<NavigatorState>();
+
 final routerProvider = Provider<GoRouter>((ref) {
   final refresh = _RouterRefresh(ref);
 
   return GoRouter(
+    navigatorKey: rootNavigatorKey,
     initialLocation: '/',
     refreshListenable: refresh,
     redirect: (context, state) {

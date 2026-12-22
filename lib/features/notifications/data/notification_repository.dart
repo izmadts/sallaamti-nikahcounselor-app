@@ -8,6 +8,8 @@ class AppNotification {
   final String? type;
   final String? message;
   final String? url;
+  // The notice's own ids (lead_id …), for opening the exact client.
+  final Map<String, dynamic> data;
   final bool read;
   final DateTime createdAt;
 
@@ -16,6 +18,7 @@ class AppNotification {
     this.type,
     this.message,
     this.url,
+    this.data = const {},
     required this.read,
     required this.createdAt,
   });
@@ -25,6 +28,7 @@ class AppNotification {
         type: json['type'] as String?,
         message: json['message'] as String?,
         url: json['url'] as String?,
+        data: json['data'] is Map ? Map<String, dynamic>.from(json['data'] as Map) : const {},
         read: json['read'] as bool? ?? false,
         createdAt: DateTime.parse(json['created_at'] as String),
       );

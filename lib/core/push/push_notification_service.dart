@@ -1,11 +1,36 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../api/api_client.dart';
 import '../api/api_exception.dart';
+import '../router/app_router.dart';
+import 'notification_route_resolver.dart';
+
+// Read by SplashScreen right after it lands on the dashboard: the push the
+// app was cold-started from, so that tap still opens its exact client
+// (22 Dec 2026). Before this, a push tap only ever opened the app.
+Future<String?> initialPushRoute() async {
+  try {
+    final message = await FirebaseMessaging.instance.getInitialMessage();
+    if (message == null) return null;
+    return resolveNotificationRoute(type: message.data['type'] as String?, data: message.data);
+  } catch (_) {
+    return null;
+  }
+}
+
+void _navigateFromPushData(Map<String, dynamic> data) {
+  final route = resolveNotificationRoute(type: data['type'] as String?, data: data);
+  if (route == null) return;
+  final context = rootNavigatorKey.currentContext;
+  if (context == null) return;
+  GoRouter.of(context).push(route);
+}
 
 const _androidChannel = AndroidNotificationChannel(
   'default_channel',
@@ -24,6 +49,14 @@ final _localNotifications = FlutterLocalNotificationsPlugin();
 Future<void> initLocalNotifications() async {
   await _localNotifications.initialize(
     const InitializationSettings(android: AndroidInitializationSettings('@mipmap/ic_launcher')),
+    // A push shown while the app is open: tapping it opens the same screen.
+    onDidReceiveNotificationResponse: (response) {
+      final payload = response.payload;
+      if (payload == null || payload.isEmpty) return;
+      try {
+        _navigateFromPushData(Map<String, dynamic>.from(jsonDecode(payload) as Map));
+      } catch (_) {}
+    },
   );
 
   await _localNotifications
@@ -48,6 +81,7 @@ void _showForegroundNotification(RemoteMessage message) {
         priority: Priority.high,
       ),
     ),
+    payload: jsonEncode(message.data),
   );
 }
 
@@ -89,6 +123,8 @@ class PushNotificationService {
     if (!_foregroundListenerAttached) {
       _foregroundListenerAttached = true;
       FirebaseMessaging.onMessage.listen(_showForegroundNotification);
+      // A push tapped while the app was in the background.
+      FirebaseMessaging.onMessageOpenedApp.listen((message) => _navigateFromPushData(message.data));
     }
   }
 

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
+import '../../../core/push/notification_route_resolver.dart';
 import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
@@ -16,21 +17,6 @@ import '../data/notification_repository.dart';
 class NotificationsScreen extends ConsumerWidget {
   const NotificationsScreen({super.key});
 
-  String? _resolveInAppRoute(String? url) {
-    if (url == null) return null;
-    final uri = Uri.tryParse(url);
-    if (uri == null) return null;
-
-    final segments = uri.pathSegments;
-    final clientsIndex = segments.indexOf('clients');
-    if (clientsIndex != -1 && clientsIndex + 1 < segments.length) {
-      return '/clients/${segments[clientsIndex + 1]}';
-    }
-    if (uri.path.contains('performance')) return '/performance';
-    if (uri.path.contains('commission')) return '/commission';
-    return null;
-  }
-
   IconData _iconFor(String? type) {
     return switch (type) {
       'lead_assigned' => Icons.person_add_alt_1,
@@ -40,6 +26,11 @@ class NotificationsScreen extends ConsumerWidget {
       'commission_earned' => Icons.payments_outlined,
       'level_promoted' => Icons.emoji_events_outlined,
       'counselor_certified' => Icons.verified_outlined,
+      'lead_client_message' => Icons.chat_bubble_outline,
+      'leads_batch_assigned' => Icons.group_add_outlined,
+      'client_registered' => Icons.how_to_reg_outlined,
+      'client_hired' => Icons.handshake_outlined,
+      'proposal_batch_approval_rejected' => Icons.edit_note,
       _ => Icons.notifications_outlined,
     };
   }
@@ -107,7 +98,7 @@ class NotificationsScreen extends ConsumerWidget {
                         await ref.read(notificationRepositoryProvider).markRead(n.id);
                         ref.invalidate(notificationsListProvider);
                       }
-                      final route = _resolveInAppRoute(n.url);
+                      final route = resolveNotificationRoute(url: n.url, type: n.type, data: n.data);
                       if (route != null && context.mounted) context.push(route);
                     },
                   ),
