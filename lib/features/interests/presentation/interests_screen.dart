@@ -38,7 +38,7 @@ class InterestsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(AppLocalizations.of(context)!.navInterests),
-        leading: BackButton(onPressed: () => context.go('/browse')),
+        leading: BackButton(onPressed: () => context.go('/dashboard')),
         actions: const [StepHelpButton(step: HelpStep.interests)],
       ),
       body: AsyncValueView(

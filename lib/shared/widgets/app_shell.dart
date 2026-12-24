@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/matchmaker_theme.dart';
-import '../../features/auth/state/auth_controller.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 // Bottom-nav shell — 4 items (owner-approved plan, 28 Nov 2026): Today's
@@ -37,8 +36,6 @@ class AppShell extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final index = _indexFor(location);
-    final user = ref.watch(authControllerProvider).user;
-    final browseUnlocked = user == null || user.hasFeature('browse');
 
     return Scaffold(
       body: child,
@@ -81,7 +78,10 @@ class AppShell extends ConsumerWidget {
                   context.go('/clients');
                   break;
                 case 2:
-                  context.go(browseUnlocked ? '/browse' : '/interests');
+                  // Owner, 24 Dec 2026: no free Browse. Profiles are picked
+                  // only inside a client (Shortlist), so this tab opens
+                  // Interests.
+                  context.go('/interests');
                   break;
                 case 3:
                   context.go('/more');

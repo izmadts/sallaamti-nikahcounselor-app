@@ -365,7 +365,16 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
               builder: (data) {
                 final profiles = List<Map<String, dynamic>>.from((data['profiles'] as List).map((e) => Map<String, dynamic>.from(e as Map)));
                 if (profiles.isEmpty) {
-                  return Center(child: Text(l10n.browseEmpty, style: TextStyle(color: Colors.grey.shade600)));
+                  // Owner, 24 Dec 2026: a counselor's list is only the
+                  // client's requirement matches; the server says why it
+                  // is empty (not verified, no requirements, ...).
+                  final message = data['message'] is String ? data['message'] as String : null;
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Text(message ?? l10n.browseEmpty, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey.shade700, fontSize: 15)),
+                    ),
+                  );
                 }
                 return ListView.separated(
                   padding: const EdgeInsets.all(12),
