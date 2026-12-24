@@ -8,6 +8,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/brand_top_bar.dart';
 import '../../../shared/widgets/first_visit_coach.dart';
+import '../../../shared/widgets/phone_actions.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/step_help.dart';
 import '../../../shared/widgets/verification_status.dart';
@@ -232,10 +233,14 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text([
-                                (c['phone'] as String?) ?? (c['email'] as String?) ?? '—',
-                                if (profileId != null) l10n.profileNumber(profileId.toString()),
-                              ].join(' · ')),
+                              if ((c['phone'] as String?)?.isNotEmpty ?? false) ...[
+                                PhoneActions(phone: c['phone'] as String),
+                                if (profileId != null) Text(l10n.profileNumber(profileId.toString())),
+                              ] else
+                                Text([
+                                  (c['email'] as String?) ?? '—',
+                                  if (profileId != null) l10n.profileNumber(profileId.toString()),
+                                ].join(' · ')),
                               const SizedBox(height: 4),
                               // Owner (28 Nov 2026): a strong colour marker
                               // so a pending client is never worked by mistake.

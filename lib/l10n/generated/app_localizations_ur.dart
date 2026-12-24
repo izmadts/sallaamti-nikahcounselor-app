@@ -814,6 +814,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get whatsappOpenFailed => 'واٹس ایپ نہیں کھل سکا۔';
 
   @override
+  String get phoneCopied => 'نمبر کاپی ہو گیا';
+
+  @override
+  String get phoneTapToCopy => 'نمبر کاپی کرنے کے لیے ٹیپ کریں';
+
+  @override
   String get vsNotRegistered => 'رجسٹر نہیں ہوا';
 
   @override

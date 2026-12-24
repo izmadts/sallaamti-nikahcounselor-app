@@ -1616,6 +1616,18 @@ abstract class AppLocalizations {
   /// **'Could not open WhatsApp.'**
   String get whatsappOpenFailed;
 
+  /// No description provided for @phoneCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Number copied'**
+  String get phoneCopied;
+
+  /// No description provided for @phoneTapToCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to copy the number'**
+  String get phoneTapToCopy;
+
   /// No description provided for @vsNotRegistered.
   ///
   /// In en, this message translates to:

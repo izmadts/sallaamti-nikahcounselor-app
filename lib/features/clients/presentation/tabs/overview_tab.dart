@@ -12,6 +12,7 @@ import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/widgets/async_value_view.dart';
 import '../../../../shared/widgets/first_visit_coach.dart';
 import '../../../../shared/widgets/set_login_password_flow.dart';
+import '../../../../shared/widgets/phone_actions.dart';
 import '../../../../shared/widgets/picker_field.dart';
 import '../../../../shared/widgets/journey_road.dart';
 import '../../../../shared/widgets/verification_status.dart';
@@ -122,6 +123,11 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               InlineErrorBanner(message: _error),
+              if ((widget.client['phone'] as String?)?.isNotEmpty ?? false)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: PhoneActions(phone: widget.client['phone'] as String, large: true),
+                ),
               // Owner (28 Nov 2026): the coloured state card leads the page —
               // register, wait for customer service to verify, then work.
               KeyedSubtree(key: keys[0], child: JourneyRoad(client: widget.client)),

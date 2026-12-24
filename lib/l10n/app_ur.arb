@@ -305,6 +305,8 @@
   "repMessageGeneral": "السلام علیکم، میں نکاح کاؤنسلر {counselor} ہوں۔ مجھے کچھ مدد چاہیے۔",
   "repMessageVerify": "السلام علیکم، میں نکاح کاؤنسلر {counselor} ہوں۔ میرے کلائنٹ {client} (پروفائل نمبر {profileId}) کی تصدیق اور ادائیگی کروا دیں۔",
   "whatsappOpenFailed": "واٹس ایپ نہیں کھل سکا۔",
+  "phoneCopied": "نمبر کاپی ہو گیا",
+  "phoneTapToCopy": "نمبر کاپی کرنے کے لیے ٹیپ کریں",
   "vsNotRegistered": "رجسٹر نہیں ہوا",
   "vsPending": "تصدیق باقی",
   "vsRejected": "تصدیق رد ہو گئی",

@@ -325,6 +325,8 @@
     }
   },
   "whatsappOpenFailed": "Could not open WhatsApp.",
+  "phoneCopied": "Number copied",
+  "phoneTapToCopy": "Tap to copy the number",
   "vsNotRegistered": "Not registered",
   "vsPending": "Verification pending",
   "vsRejected": "Verification rejected",

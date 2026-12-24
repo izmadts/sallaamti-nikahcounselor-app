@@ -812,6 +812,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappOpenFailed => 'Could not open WhatsApp.';
 
   @override
+  String get phoneCopied => 'Number copied';
+
+  @override
+  String get phoneTapToCopy => 'Tap to copy the number';
+
+  @override
   String get vsNotRegistered => 'Not registered';
 
   @override
