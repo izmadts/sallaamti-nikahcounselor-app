@@ -2827,6 +2827,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Only upload a real receipt for money that was actually paid. Every receipt is checked against the account statement.'**
   String get feeHonestyNote;
+
+  /// No description provided for @quickUpdateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Call done? Update'**
+  String get quickUpdateButton;
+
+  /// No description provided for @quickUpdateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update status & next call'**
+  String get quickUpdateTitle;
+
+  /// No description provided for @quickUpdateStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'New status'**
+  String get quickUpdateStatus;
+
+  /// No description provided for @quickUpdateNextCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Next call date'**
+  String get quickUpdateNextCall;
+
+  /// No description provided for @quickUpdateNoCallNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No next call is needed for this status.'**
+  String get quickUpdateNoCallNeeded;
+
+  /// No description provided for @quickUpdateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened on the call? (optional)'**
+  String get quickUpdateNote;
+
+  /// No description provided for @quickUpdateSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get quickUpdateSave;
+
+  /// No description provided for @quickUpdateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Status and next call updated.'**
+  String get quickUpdateSaved;
+
+  /// No description provided for @followUpLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days late'**
+  String followUpLate(int count);
+
+  /// No description provided for @followUpToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Call today'**
+  String get followUpToday;
+
+  /// No description provided for @followUpOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next call: {date}'**
+  String followUpOn(String date);
+
+  /// No description provided for @followUpNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No call date'**
+  String get followUpNone;
+
+  /// No description provided for @leadStatusCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lead status'**
+  String get leadStatusCardTitle;
+
+  /// No description provided for @clientsCallsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls due'**
+  String get clientsCallsDue;
+
+  /// No description provided for @dashMyLeads.
+  ///
+  /// In en, this message translates to:
+  /// **'My leads'**
+  String get dashMyLeads;
+
+  /// No description provided for @dashTapToSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a card to see its clients below'**
+  String get dashTapToSee;
+
+  /// No description provided for @dashSeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get dashSeeAll;
+
+  /// No description provided for @dashPanelEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No clients here right now.'**
+  String get dashPanelEmpty;
 }
 
 class _AppLocalizationsDelegate

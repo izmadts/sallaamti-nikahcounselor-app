@@ -8,17 +8,18 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/brand_top_bar.dart';
 import '../../../shared/widgets/first_visit_coach.dart';
-import '../../../shared/widgets/phone_actions.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../../shared/widgets/step_help.dart';
-import '../../../shared/widgets/verification_status.dart';
 import '../../guide/domain/step_help_content.dart';
 import '../../auth/state/auth_controller.dart';
 import '../data/client_repository.dart';
+import 'lead_follow_up.dart';
 
 final clientRepositoryProvider = Provider((ref) => ClientRepository(ref.watch(apiClientProvider)));
 
-final clientListFilterProvider = StateProvider.autoDispose((ref) => (status: '', search: ''));
+// Not autoDispose: the dashboard's "See all" sets it before opening the
+// Clients tab.
+final clientListFilterProvider = StateProvider((ref) => (status: '', search: ''));
 
 class ClientListState {
   final List<Map<String, dynamic>> clients;
@@ -189,6 +190,7 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
                 _StatusFilterChip(label: l10n.clientsAll, value: '', selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
+                _StatusFilterChip(label: '⏰ ${l10n.clientsCallsDue}', value: ClientRepository.dueFilter, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
                 for (final s in StatusChip.leadStatuses)
                   _StatusFilterChip(label: StatusChip.leadStatusLabel(l10n, s), value: s, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
               ],
@@ -224,45 +226,18 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
 
                       final c = clients[i];
                       final unread = c['unread_message_count'] as int? ?? 0;
-                      final profileId = c['nikah_profile_id'] as int?;
-                      return Card(
-                        child: ListTile(
-                          leading: GenderBadge(gender: c['gender'] as String?),
-                          title: Text(c['name'] as String, style: const TextStyle(fontWeight: FontWeight.w700)),
-                          subtitle: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if ((c['phone'] as String?)?.isNotEmpty ?? false) ...[
-                                PhoneActions(phone: c['phone'] as String),
-                                if (profileId != null) Text(l10n.profileNumber(profileId.toString())),
-                              ] else
-                                Text([
-                                  (c['email'] as String?) ?? '—',
-                                  if (profileId != null) l10n.profileNumber(profileId.toString()),
-                                ].join(' · ')),
-                              const SizedBox(height: 4),
-                              // Owner (28 Nov 2026): a strong colour marker
-                              // so a pending client is never worked by mistake.
-                              VerificationChip(state: VerificationState.of(c)),
-                            ],
-                          ),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (unread > 0) ...[
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                  decoration: BoxDecoration(color: MatchmakerTheme.plum, borderRadius: BorderRadius.circular(10)),
-                                  child: Text('$unread', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
-                                ),
-                                const SizedBox(width: 6),
-                              ],
-                              StatusChip.forLeadStatus(c['status'] as String, l10n),
-                            ],
-                          ),
-                          onTap: () => context.push('/clients/${c['id']}'),
-                        ),
+                      // Owner, 24 Dec 2026: the whole card takes the lead's
+                      // status colour, with the next call and a one-tap update.
+                      return LeadCard(
+                        client: c,
+                        leading: GenderBadge(gender: c['gender'] as String?),
+                        extraTrailing: unread > 0
+                            ? Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                decoration: BoxDecoration(color: MatchmakerTheme.plum, borderRadius: BorderRadius.circular(10)),
+                                child: Text('$unread', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w700)),
+                              )
+                            : null,
                       );
                     },
                   ),
@@ -315,7 +290,7 @@ class _StatusFilterChip extends StatelessWidget {
       child: ChoiceChip(
         label: Text(label),
         selected: isSelected,
-        selectedColor: MatchmakerTheme.plum,
+        selectedColor: StatusChip.leadStatuses.contains(value) ? StatusChip.leadStatusColor(value) : MatchmakerTheme.plum,
         labelStyle: TextStyle(color: isSelected ? Colors.white : null, fontWeight: FontWeight.w600),
         onSelected: (_) => onSelect(value),
       ),

@@ -15,7 +15,9 @@ import '../../../../shared/widgets/set_login_password_flow.dart';
 import '../../../../shared/widgets/phone_actions.dart';
 import '../../../../shared/widgets/picker_field.dart';
 import '../../../../shared/widgets/journey_road.dart';
+import '../../../../shared/widgets/status_chip.dart';
 import '../../../../shared/widgets/verification_status.dart';
+import '../lead_follow_up.dart';
 import '../../state/client_detail_provider.dart';
 import '../client_list_screen.dart';
 
@@ -34,7 +36,6 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
   late TextEditingController _phoneController;
   late TextEditingController _emailController;
   late TextEditingController _notesController;
-  String? _status;
   String? _source;
   String? _gender;
   bool _saving = false;
@@ -47,7 +48,6 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
     _phoneController = TextEditingController(text: widget.client['phone'] as String? ?? '');
     _emailController = TextEditingController(text: widget.client['email'] as String? ?? '');
     _notesController = TextEditingController(text: widget.client['notes'] as String? ?? '');
-    _status = widget.client['status'] as String?;
     _source = widget.client['source'] as String?;
     _gender = widget.client['gender'] as String?;
   }
@@ -73,7 +73,6 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
         'gender': _gender,
         'phone': _phoneController.text.trim().isEmpty ? null : _phoneController.text.trim(),
         'email': _emailController.text.trim().isEmpty ? null : _emailController.text.trim(),
-        'status': _status,
         'source': _source,
         'notes': _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
       });
@@ -128,6 +127,10 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: PhoneActions(phone: widget.client['phone'] as String, large: true),
                 ),
+              // Owner, 24 Dec 2026: status + next call up front, changed in
+              // one tap, in the status colour.
+              _LeadStatusCard(client: widget.client),
+              const SizedBox(height: 16),
               // Owner (28 Nov 2026): the coloured state card leads the page —
               // register, wait for customer service to verify, then work.
               KeyedSubtree(key: keys[0], child: JourneyRoad(client: widget.client)),
@@ -189,8 +192,6 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
               TextFormField(controller: _phoneController, decoration: InputDecoration(labelText: l10n.clientPhoneLabel)),
               const SizedBox(height: 12),
               TextFormField(controller: _emailController, decoration: InputDecoration(labelText: l10n.clientEmailLabel)),
-              const SizedBox(height: 12),
-              PickerField(label: l10n.clientStatusLabel, value: _status, options: enums.leadStatuses, onChanged: (v) => setState(() => _status = v)),
               const SizedBox(height: 12),
               PickerField(label: l10n.clientSourceLabel, value: _source, options: enums.leadSources, onChanged: (v) => setState(() => _source = v)),
               const SizedBox(height: 12),
@@ -419,6 +420,54 @@ class _ShareProfileCard extends StatelessWidget {
               ),
             ],
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LeadStatusCard extends ConsumerWidget {
+  final Map<String, dynamic> client;
+  const _LeadStatusCard({required this.client});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final status = client['status'] as String? ?? 'new';
+    final color = StatusChip.leadStatusColor(status);
+
+    return Container(
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: Color.alphaBlend(color.withValues(alpha: 0.10), Colors.white),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: color.withValues(alpha: 0.5), width: 1.4),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Text(l10n.leadStatusCardTitle, style: TextStyle(fontWeight: FontWeight.w700, color: Colors.grey.shade800)),
+              const Spacer(),
+              StatusChip.filledLeadStatus(status, l10n),
+            ],
+          ),
+          const SizedBox(height: 8),
+          FollowUpBadge(client: client),
+          if (status != 'verified') ...[
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              height: 46,
+              child: ElevatedButton.icon(
+                style: ElevatedButton.styleFrom(backgroundColor: color, foregroundColor: Colors.white),
+                icon: const Icon(Icons.check_circle_rounded),
+                label: Text(l10n.quickUpdateButton, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                onPressed: () => showLeadQuickUpdate(context, ref, client),
+              ),
+            ),
+          ],
         ],
       ),
     );

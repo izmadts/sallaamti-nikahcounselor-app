@@ -1480,4 +1480,63 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get feeHonestyNote =>
       'Only upload a real receipt for money that was actually paid. Every receipt is checked against the account statement.';
+
+  @override
+  String get quickUpdateButton => 'Call done? Update';
+
+  @override
+  String get quickUpdateTitle => 'Update status & next call';
+
+  @override
+  String get quickUpdateStatus => 'New status';
+
+  @override
+  String get quickUpdateNextCall => 'Next call date';
+
+  @override
+  String get quickUpdateNoCallNeeded =>
+      'No next call is needed for this status.';
+
+  @override
+  String get quickUpdateNote => 'What happened on the call? (optional)';
+
+  @override
+  String get quickUpdateSave => 'Save';
+
+  @override
+  String get quickUpdateSaved => 'Saved. Status and next call updated.';
+
+  @override
+  String followUpLate(int count) {
+    return '$count days late';
+  }
+
+  @override
+  String get followUpToday => 'Call today';
+
+  @override
+  String followUpOn(String date) {
+    return 'Next call: $date';
+  }
+
+  @override
+  String get followUpNone => 'No call date';
+
+  @override
+  String get leadStatusCardTitle => 'Lead status';
+
+  @override
+  String get clientsCallsDue => 'Calls due';
+
+  @override
+  String get dashMyLeads => 'My leads';
+
+  @override
+  String get dashTapToSee => 'Tap a card to see its clients below';
+
+  @override
+  String get dashSeeAll => 'See all';
+
+  @override
+  String get dashPanelEmpty => 'No clients here right now.';
 }

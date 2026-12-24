@@ -6,11 +6,29 @@ class ClientRepository {
   final ApiClient _client;
   ClientRepository(this._client);
 
+  // `status` may also be one of the list shortcuts below (not a real lead
+  // status): calls due, registered, batches out — the same filters as the
+  // dashboard cards. The server sorts by call urgency (most urgent first).
+  static const dueFilter = '__due';
+  static const registeredFilter = '__registered';
+  static const activeBatchesFilter = '__active_batches';
+
   Future<Map<String, dynamic>> index({String? status, String? search, int page = 1}) =>
       _client.get('/matchmaker/clients', query: {
-        if (status != null && status.isNotEmpty) 'status': status,
+        if (status == dueFilter) 'due': 1
+        else if (status == registeredFilter) 'registered': 1
+        else if (status == activeBatchesFilter) 'active_batches': 1
+        else if (status != null && status.isNotEmpty) 'status': status,
         if (search != null && search.isNotEmpty) 'search': search,
         'page': page,
+      });
+
+  // "Call done? Update": status + next call date + note in one step.
+  Future<Map<String, dynamic>> quickUpdate(int leadId, {required String status, String? nextFollowUpAt, String? callNote}) =>
+      _client.post('/matchmaker/clients/$leadId/quick-update', data: {
+        'status': status,
+        if (nextFollowUpAt != null) 'next_follow_up_at': nextFollowUpAt,
+        if (callNote != null && callNote.isNotEmpty) 'call_note': callNote,
       });
 
   Future<Map<String, dynamic>> create(Map<String, dynamic> fields) => _client.post('/matchmaker/clients', data: fields);

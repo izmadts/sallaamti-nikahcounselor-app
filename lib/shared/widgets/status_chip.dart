@@ -7,8 +7,9 @@ import '../../l10n/generated/app_localizations.dart';
 class StatusChip extends StatelessWidget {
   final String label;
   final Color color;
+  final bool filled;
 
-  const StatusChip({super.key, required this.label, required this.color});
+  const StatusChip({super.key, required this.label, required this.color, this.filled = false});
 
   // The owner's lead statuses, in order (21 Nov 2026; Contacted, No
   // WhatsApp, Not Interested and Wrong Number added 30 Nov 2026).
@@ -33,21 +34,34 @@ class StatusChip extends StatelessWidget {
         _ => _humanize(status),
       };
 
+  // One colour per lead status (owner, 24 Dec 2026: the whole client card
+  // takes this colour, so a counselor tells statuses apart at a glance).
+  static const _leadColors = <String, Color>{
+    'new': Colors.blue,
+    'reached': Colors.indigo,
+    'contacted': Color(0xFFF59E0B),
+    'no_whatsapp': Colors.purple,
+    'not_interested': Colors.red,
+    'number_not_valid': Colors.brown,
+    'account_registered': Colors.cyan,
+    'pending_payment': Colors.deepOrange,
+    'verified': Colors.green,
+    'closed': Colors.grey,
+  };
+
+  static Color leadStatusColor(String? status) => _leadColors[status] ?? Colors.grey;
+
+  // Closed / Not Interested / Wrong Number / Verified: no next call needed
+  // (same as Lead::NO_FOLLOW_UP_STATUSES on the server).
+  static const noFollowUpStatuses = ['verified', 'not_interested', 'number_not_valid', 'closed'];
+
   factory StatusChip.forLeadStatus(String status, [AppLocalizations? l10n]) {
-    final colors = {
-      'new': Colors.blue,
-      'reached': Colors.indigo,
-      'contacted': Colors.amber,
-      'no_whatsapp': Colors.purple,
-      'not_interested': Colors.red,
-      'number_not_valid': Colors.brown,
-      'account_registered': Colors.cyan,
-      'pending_payment': Colors.deepOrange,
-      'verified': Colors.green,
-      'closed': Colors.grey,
-    };
-    return StatusChip(label: l10n != null ? leadStatusLabel(l10n, status) : _humanize(status), color: colors[status] ?? Colors.grey);
+    return StatusChip(label: l10n != null ? leadStatusLabel(l10n, status) : _humanize(status), color: leadStatusColor(status));
   }
+
+  // Solid pill with white text, for the coloured client cards.
+  factory StatusChip.filledLeadStatus(String status, AppLocalizations l10n) =>
+      StatusChip(label: leadStatusLabel(l10n, status), color: leadStatusColor(status), filled: true);
 
   factory StatusChip.forCommissionStatus(String status) {
     final colors = {
@@ -68,12 +82,12 @@ class StatusChip extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.15),
+        color: filled ? color : color.withValues(alpha: 0.15),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         label,
-        style: TextStyle(color: color.withValues(alpha: 0.9), fontWeight: FontWeight.w700, fontSize: 12),
+        style: TextStyle(color: filled ? Colors.white : color.withValues(alpha: 0.9), fontWeight: FontWeight.w700, fontSize: 12),
       ),
     );
   }

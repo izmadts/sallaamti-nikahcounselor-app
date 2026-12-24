@@ -1481,4 +1481,64 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get feeHonestyNote =>
       'صرف اصل رقم کی اصل رسید اپ لوڈ کریں۔ ہر رسید اکاؤنٹ اسٹیٹمنٹ سے ملائی جاتی ہے۔';
+
+  @override
+  String get quickUpdateButton => 'کال ہو گئی؟ اپڈیٹ کریں';
+
+  @override
+  String get quickUpdateTitle => 'اسٹیٹس اور اگلی کال اپڈیٹ کریں';
+
+  @override
+  String get quickUpdateStatus => 'نیا اسٹیٹس';
+
+  @override
+  String get quickUpdateNextCall => 'اگلی کال کی تاریخ';
+
+  @override
+  String get quickUpdateNoCallNeeded =>
+      'اس اسٹیٹس کے لیے اگلی کال کی ضرورت نہیں۔';
+
+  @override
+  String get quickUpdateNote => 'کال پر کیا بات ہوئی؟ (اختیاری)';
+
+  @override
+  String get quickUpdateSave => 'محفوظ کریں';
+
+  @override
+  String get quickUpdateSaved =>
+      'محفوظ ہو گیا۔ اسٹیٹس اور اگلی کال اپڈیٹ ہو گئی۔';
+
+  @override
+  String followUpLate(int count) {
+    return '$count دن لیٹ';
+  }
+
+  @override
+  String get followUpToday => 'آج کال کریں';
+
+  @override
+  String followUpOn(String date) {
+    return 'اگلی کال: $date';
+  }
+
+  @override
+  String get followUpNone => 'کال کی تاریخ نہیں';
+
+  @override
+  String get leadStatusCardTitle => 'لیڈ کا اسٹیٹس';
+
+  @override
+  String get clientsCallsDue => 'کالیں باقی';
+
+  @override
+  String get dashMyLeads => 'میری لیڈز';
+
+  @override
+  String get dashTapToSee => 'نیچے کلائنٹس دیکھنے کے لیے کارڈ دبائیں';
+
+  @override
+  String get dashSeeAll => 'سب دیکھیں';
+
+  @override
+  String get dashPanelEmpty => 'ابھی یہاں کوئی کلائنٹ نہیں۔';
 }

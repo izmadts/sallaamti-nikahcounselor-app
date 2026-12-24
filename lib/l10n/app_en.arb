@@ -573,7 +573,16 @@
   "walkInEducationNA": "N/A",
   "walkInEducationOtherHint": "Write the education",
   "walkInHeightFeetInches": "{feet} ft {inches} in",
-  "@walkInHeightFeetInches": { "placeholders": { "feet": { "type": "String" }, "inches": { "type": "String" } } },
+  "@walkInHeightFeetInches": {
+    "placeholders": {
+      "feet": {
+        "type": "String"
+      },
+      "inches": {
+        "type": "String"
+      }
+    }
+  },
   "walkInPrefMinAge": "Preferred Min Age",
   "walkInPrefMaxAge": "Preferred Max Age",
   "walkInPrefSect": "Preferred Sect",
@@ -591,7 +600,13 @@
   "feeUploadButton": "Upload fee receipt",
   "feeScreenTitle": "Verification fee receipt",
   "feeToCollect": "Fee to collect: Rs {amount}",
-  "@feeToCollect": { "placeholders": { "amount": { "type": "String" } } },
+  "@feeToCollect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "feeScreenExplain": "Ask the client to pay, then upload the receipt they send you on WhatsApp. Admin checks it against the account and confirms it. Once confirmed, the profile is verified and the commission is yours.",
   "feeMethodLabel": "Paid by",
   "feeMethodJazzcash": "JazzCash",
@@ -611,6 +626,44 @@
   "feeDone": "Done",
   "feeWaitingAdmin": "Receipt is with admin for confirmation.",
   "feeRejectedReason": "Admin rejected the last receipt: {reason}",
-  "@feeRejectedReason": { "placeholders": { "reason": { "type": "String" } } },
-  "feeHonestyNote": "Only upload a real receipt for money that was actually paid. Every receipt is checked against the account statement."
+  "@feeRejectedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "feeHonestyNote": "Only upload a real receipt for money that was actually paid. Every receipt is checked against the account statement.",
+  "quickUpdateButton": "Call done? Update",
+  "quickUpdateTitle": "Update status & next call",
+  "quickUpdateStatus": "New status",
+  "quickUpdateNextCall": "Next call date",
+  "quickUpdateNoCallNeeded": "No next call is needed for this status.",
+  "quickUpdateNote": "What happened on the call? (optional)",
+  "quickUpdateSave": "Save",
+  "quickUpdateSaved": "Saved. Status and next call updated.",
+  "followUpLate": "{count} days late",
+  "@followUpLate": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "followUpToday": "Call today",
+  "followUpOn": "Next call: {date}",
+  "@followUpOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "followUpNone": "No call date",
+  "leadStatusCardTitle": "Lead status",
+  "clientsCallsDue": "Calls due",
+  "dashMyLeads": "My leads",
+  "dashTapToSee": "Tap a card to see its clients below",
+  "dashSeeAll": "See all",
+  "dashPanelEmpty": "No clients here right now."
 }
