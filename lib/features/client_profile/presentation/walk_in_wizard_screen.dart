@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/input/smart_input.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/support/height_label.dart';
 import '../../../core/support/representative_contact.dart';
@@ -549,6 +550,7 @@ class _BasicStepState extends State<_BasicStep> {
               controller: _childrenCountController,
               decoration: const InputDecoration(labelText: 'Number of Children'),
               keyboardType: TextInputType.number,
+              inputFormatters: wholeNumberFormatters(maxDigits: 2),
               onChanged: (v) => fields['children_count'] = v,
             ),
           ],
@@ -591,11 +593,14 @@ class _DatePickerField extends StatelessWidget {
       onTap: () async {
         // Opens on the stored date when there is one, not "25 years ago".
         final existing = value != null ? DateTime.tryParse(value!) : null;
-        final picked = await showDatePicker(
-          context: context,
-          initialDate: existing ?? DateTime.now().subtract(const Duration(days: 365 * 25)),
-          firstDate: DateTime.now().subtract(const Duration(days: 365 * 100)),
-          lastDate: DateTime.now().subtract(const Duration(days: 365 * 18)),
+        // Owner 24 Dec 2026: day / month / year scroll wheels.
+        final picked = await pickDateOfBirthWheel(
+          context,
+          initial: existing,
+          minAge: 18,
+          maxAge: 100,
+          title: label,
+          doneLabel: AppLocalizations.of(context)!.pickerDone,
         );
         if (picked != null) {
           onChanged('${picked.year}-${picked.month.toString().padLeft(2, '0')}-${picked.day.toString().padLeft(2, '0')}');
@@ -712,9 +717,12 @@ class _FamilyGuardianStepState extends State<_FamilyGuardianStep> {
         const SizedBox(height: 12),
         TextFormField(
           initialValue: fields['guardian_contact'] as String?,
-          decoration: InputDecoration(labelText: l10n.walkInGuardianContactLabel),
+          decoration: InputDecoration(labelText: l10n.walkInGuardianContactLabel, helperText: l10n.phoneFormatHint),
           keyboardType: TextInputType.phone,
-          onChanged: (v) => fields['guardian_contact'] = v,
+          inputFormatters: [PhoneInputFormatter()],
+          autovalidateMode: AutovalidateMode.onUserInteraction,
+          validator: (v) => (v == null || v.trim().isEmpty || normalizePhone(v) != null) ? null : l10n.phoneInvalidMessage,
+          onChanged: (v) => fields['guardian_contact'] = normalizePhone(v) ?? v,
         ),
         const SizedBox(height: 12),
         PickerField(
@@ -806,7 +814,7 @@ class _AboutPrefsStepState extends State<_AboutPrefsStep> {
                 initialValue: fields['pref_min_age'] as String?,
                 decoration: InputDecoration(labelText: '${l10n.walkInPrefMinAge} *'),
                 keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                inputFormatters: wholeNumberFormatters(maxDigits: 2),
                 onChanged: (v) => fields['pref_min_age'] = v,
               ),
             ),
@@ -816,7 +824,7 @@ class _AboutPrefsStepState extends State<_AboutPrefsStep> {
                 initialValue: fields['pref_max_age'] as String?,
                 decoration: InputDecoration(labelText: '${l10n.walkInPrefMaxAge} *'),
                 keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                inputFormatters: wholeNumberFormatters(maxDigits: 2),
                 onChanged: (v) => fields['pref_max_age'] = v,
               ),
             ),

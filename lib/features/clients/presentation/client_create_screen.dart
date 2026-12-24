@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/input/smart_input.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/data/enum_repository.dart';
 import '../../../core/theme/matchmaker_theme.dart';
@@ -56,7 +57,7 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
       final data = await ref.read(clientRepositoryProvider).create({
         'name': _nameController.text.trim(),
         'gender': _gender,
-        'phone': _phoneController.text.trim().isEmpty ? null : _phoneController.text.trim(),
+        'phone': _phoneController.text.trim().isEmpty ? null : (normalizePhone(_phoneController.text) ?? _phoneController.text.trim()),
         'email': _emailController.text.trim().isEmpty ? null : _emailController.text.trim(),
         'looking_for': _lookingFor,
         'source': _source,
@@ -120,8 +121,11 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
                 TextFormField(
                   controller: _phoneController,
                   style: const TextStyle(fontSize: 18, letterSpacing: 1),
-                  decoration: InputDecoration(labelText: l10n.clientPhoneLabel, hintText: '03XX XXXXXXX', prefixIcon: const Icon(Icons.call_rounded)),
+                  decoration: InputDecoration(labelText: l10n.clientPhoneLabel, hintText: '03XX XXXXXXX', helperText: l10n.phoneFormatHint, prefixIcon: const Icon(Icons.call_rounded)),
                   keyboardType: TextInputType.phone,
+                  inputFormatters: [PhoneInputFormatter()],
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (v) => (v == null || v.trim().isEmpty || normalizePhone(v) != null) ? null : l10n.phoneInvalidMessage,
                 ),
                 const SizedBox(height: 20),
                 Text(l10n.clientGenderLabel, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
