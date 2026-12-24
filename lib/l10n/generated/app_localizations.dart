@@ -78,8 +78,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -87,9 +86,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -2935,6 +2932,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No clients here right now.'**
   String get dashPanelEmpty;
+
+  /// No description provided for @pickerDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get pickerDone;
+
+  /// No description provided for @applyAgeTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to choose your date of birth; the age is filled in for you'**
+  String get applyAgeTapHint;
+
+  /// No description provided for @applyDobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth'**
+  String get applyDobTitle;
+
+  /// No description provided for @phoneFormatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 0300 1234567 or +44 7700 900123'**
+  String get phoneFormatHint;
+
+  /// No description provided for @phoneInvalidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a correct mobile number (Pakistan: 03XX XXXXXXX; abroad: with the country code, e.g. +44)'**
+  String get phoneInvalidMessage;
+
+  /// No description provided for @cnicFormatHint.
+  ///
+  /// In en, this message translates to:
+  /// **'13 digits, dashes are added for you'**
+  String get cnicFormatHint;
+
+  /// No description provided for @cnicInvalidMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'CNIC must have 13 digits'**
+  String get cnicInvalidMessage;
 }
 
 class _AppLocalizationsDelegate

@@ -1541,4 +1541,28 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get dashPanelEmpty => 'ابھی یہاں کوئی کلائنٹ نہیں۔';
+
+  @override
+  String get pickerDone => 'ٹھیک ہے';
+
+  @override
+  String get applyAgeTapHint =>
+      'تاریخ پیدائش چننے کے لیے دبائیں، عمر خود لکھی جائے گی';
+
+  @override
+  String get applyDobTitle => 'تاریخ پیدائش';
+
+  @override
+  String get phoneFormatHint =>
+      'مثلاً 0300 1234567 یا بیرون ملک +44 7700 900123';
+
+  @override
+  String get phoneInvalidMessage =>
+      'درست موبائل نمبر لکھیں (پاکستان: 03XX XXXXXXX، بیرون ملک: ملک کے کوڈ کے ساتھ، جیسے +44)';
+
+  @override
+  String get cnicFormatHint => '13 ہندسے، ڈیش خود لگ جائیں گے';
+
+  @override
+  String get cnicInvalidMessage => 'شناختی کارڈ نمبر 13 ہندسوں کا ہونا چاہیے';
 }
