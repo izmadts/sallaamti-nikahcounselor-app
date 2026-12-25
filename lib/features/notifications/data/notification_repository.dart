@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/api/api_client.dart';
@@ -66,15 +67,22 @@ final notificationRepositoryProvider = Provider((ref) => NotificationRepository(
 // widget tree) into Riverpod's provider graph just for this.
 final unreadNotificationCountProvider = StreamProvider.autoDispose<int>((ref) async* {
   final repo = ref.watch(notificationRepositoryProvider);
+  // Every 20 s from each open phone was the biggest single source of
+  // requests on the shared host (Dec 2026), so check every 90 s and only
+  // while the app is on screen. Opening the notifications list still
+  // refreshes right away.
   while (true) {
-    try {
-      yield await repo.unreadCount();
-    } catch (_) {
-      // Transient network hiccup — keep the last-known count on screen and
-      // just try again next tick rather than surfacing an error state for
-      // what's a minor badge number.
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (state == null || state == AppLifecycleState.resumed) {
+      try {
+        yield await repo.unreadCount();
+      } catch (_) {
+        // Transient network hiccup — keep the last-known count on screen and
+        // just try again next tick rather than surfacing an error state for
+        // what's a minor badge number.
+      }
     }
-    await Future.delayed(const Duration(seconds: 20));
+    await Future.delayed(const Duration(seconds: 90));
   }
 });
 
