@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../shared/input/smart_input.dart';
 import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/password_field.dart';
 import '../../../shared/widgets/picker_field.dart';
@@ -228,16 +229,16 @@ class _ApplyScreenState extends ConsumerState<ApplyScreen> {
       await ref.read(applyRepositoryProvider).submit({
         'full_name': _fullNameController.text.trim(),
         'guardian_name': _guardianNameController.text.trim(),
-        'mobile_number': _mobileController.text.trim(),
+        'mobile_number': normalizePhone(_mobileController.text) ?? _mobileController.text.trim(),
         'email': _emailController.text.trim(),
-        'whatsapp_number': _whatsappController.text.trim().isEmpty ? null : _whatsappController.text.trim(),
+        'whatsapp_number': _whatsappController.text.trim().isEmpty ? null : (normalizePhone(_whatsappController.text) ?? _whatsappController.text.trim()),
         'gender': _gender,
         'age': _ageController.text.trim(),
         'marital_status': _maritalStatus,
         'qualification': _qualification,
         'qualification_other': _qualificationOtherController.text.trim().isEmpty ? null : _qualificationOtherController.text.trim(),
         'selfie_photo_path': _selfiePhotoPath,
-        'cnic_number': _cnicNumberController.text.trim(),
+        'cnic_number': normalizeCnic(_cnicNumberController.text) ?? _cnicNumberController.text.trim(),
         'area': _areaController.text.trim().isEmpty ? null : _areaController.text.trim(),
         'address': _addressController.text.trim().isEmpty ? null : _addressController.text.trim(),
         'payout_method': _payoutMethod,
@@ -310,7 +311,7 @@ class _ApplyScreenState extends ConsumerState<ApplyScreen> {
                   const SizedBox(height: 12),
                   TextFormField(controller: _guardianNameController, decoration: InputDecoration(labelText: l10n.walkInGuardianNameLabel), validator: _required(l10n)),
                   const SizedBox(height: 12),
-                  TextFormField(controller: _mobileController, decoration: InputDecoration(labelText: l10n.clientPhoneLabel), keyboardType: TextInputType.phone, validator: _phone(l10n)),
+                  TextFormField(controller: _mobileController, decoration: InputDecoration(labelText: l10n.clientPhoneLabel, helperText: l10n.phoneFormatHint), keyboardType: TextInputType.phone, inputFormatters: [PhoneInputFormatter()], autovalidateMode: AutovalidateMode.onUserInteraction, validator: _phone(l10n)),
                   const SizedBox(height: 12),
                   // Required so certification can attach to an existing
                   // Sallaamti account (matched by this email) instead of
@@ -318,11 +319,28 @@ class _ApplyScreenState extends ConsumerState<ApplyScreen> {
                   // certify() comment for the bug this closes.
                   TextFormField(controller: _emailController, decoration: InputDecoration(labelText: l10n.clientEmailLabel), keyboardType: TextInputType.emailAddress, validator: _email(l10n)),
                   const SizedBox(height: 12),
-                  TextFormField(controller: _whatsappController, decoration: InputDecoration(labelText: l10n.applyWhatsappLabel), keyboardType: TextInputType.phone),
+                  TextFormField(controller: _whatsappController, decoration: InputDecoration(labelText: l10n.applyWhatsappLabel, helperText: l10n.phoneFormatHint), keyboardType: TextInputType.phone, inputFormatters: [PhoneInputFormatter()], autovalidateMode: AutovalidateMode.onUserInteraction, validator: (v) => (v == null || v.trim().isEmpty || normalizePhone(v) != null) ? null : l10n.phoneInvalidMessage),
                   const SizedBox(height: 12),
                   PickerField(label: l10n.clientGenderLabel, value: _gender, options: const {'male': 'Male', 'female': 'Female'}, required: true, onChanged: (v) { setState(() => _gender = v); _scheduleDraftSave(); }),
                   const SizedBox(height: 12),
-                  TextFormField(controller: _ageController, decoration: InputDecoration(labelText: l10n.applyAgeLabel), keyboardType: TextInputType.number, validator: _age(l10n)),
+                  // Owner 24 Dec 2026: no typing for age. Date of birth on day/month/year
+                  // scroll wheels; the age is worked out and shown here.
+                  TextFormField(
+                    controller: _ageController,
+                    readOnly: true,
+                    decoration: InputDecoration(
+                      labelText: l10n.applyAgeLabel,
+                      helperText: l10n.applyAgeTapHint,
+                      suffixIcon: const Icon(Icons.calendar_month_outlined),
+                    ),
+                    validator: _age(l10n),
+                    onTap: () async {
+                      final dob = await pickDateOfBirthWheel(context, minAge: 21, maxAge: 70, title: l10n.applyDobTitle, doneLabel: l10n.pickerDone);
+                      if (dob == null) return;
+                      setState(() => _ageController.text = '${ageFrom(dob)}');
+                      _scheduleDraftSave();
+                    },
+                  ),
                   const SizedBox(height: 12),
                   PickerField(label: l10n.applyMaritalStatusLabel, value: _maritalStatus, options: maritalStatuses, required: true, onChanged: (v) { setState(() => _maritalStatus = v); _scheduleDraftSave(); }),
                   const SizedBox(height: 12),
@@ -332,7 +350,7 @@ class _ApplyScreenState extends ConsumerState<ApplyScreen> {
                     TextFormField(controller: _qualificationOtherController, decoration: InputDecoration(labelText: l10n.applyQualificationLabel)),
                   ],
                   const SizedBox(height: 12),
-                  TextFormField(controller: _cnicNumberController, decoration: InputDecoration(labelText: l10n.walkInCnicNumberLabel)),
+                  TextFormField(controller: _cnicNumberController, decoration: InputDecoration(labelText: l10n.walkInCnicNumberLabel, hintText: '12345-1234567-1', helperText: l10n.cnicFormatHint), keyboardType: TextInputType.number, inputFormatters: [CnicInputFormatter()], autovalidateMode: AutovalidateMode.onUserInteraction, validator: (v) => (v == null || v.trim().isEmpty || normalizeCnic(v) != null) ? null : l10n.cnicInvalidMessage),
                   const SizedBox(height: 16),
                   _ImageTile(
                     label: l10n.applySelfieLabel,
@@ -440,8 +458,7 @@ class _ApplyScreenState extends ConsumerState<ApplyScreen> {
   String? Function(String?) _phone(AppLocalizations l10n) => (v) {
         final value = v?.trim() ?? '';
         if (value.isEmpty) return l10n.errorGeneric;
-        final stripped = value.replaceAll(RegExp(r'[\s-]'), '');
-        if (!RegExp(r'^\+?\d{7,15}$').hasMatch(stripped)) return l10n.applyInvalidNumber;
+        if (normalizePhone(value) == null) return l10n.phoneInvalidMessage;
         return null;
       };
 

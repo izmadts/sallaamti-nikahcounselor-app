@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../shared/input/smart_input.dart';
 import '../../../core/api/api_exception.dart';
 import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
@@ -287,6 +288,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
                     initialValue: filters['min_age'],
                     decoration: const InputDecoration(labelText: 'Min Age', isDense: true),
                     keyboardType: TextInputType.number,
+                    inputFormatters: wholeNumberFormatters(maxDigits: 2),
                     onFieldSubmitted: (v) => ref.read(browseFilterProvider.notifier).state = {...filters, 'min_age': v},
                   ),
                 ),
@@ -297,6 +299,7 @@ class _BrowseScreenState extends ConsumerState<BrowseScreen> {
                     initialValue: filters['max_age'],
                     decoration: const InputDecoration(labelText: 'Max Age', isDense: true),
                     keyboardType: TextInputType.number,
+                    inputFormatters: wholeNumberFormatters(maxDigits: 2),
                     onFieldSubmitted: (v) => ref.read(browseFilterProvider.notifier).state = {...filters, 'max_age': v},
                   ),
                 ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../shared/input/smart_input.dart';
 import '../../../../core/api/api_exception.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/widgets/async_value_view.dart';
@@ -182,6 +183,7 @@ class _RequirementsTabState extends ConsumerState<RequirementsTab> {
                     child: TextFormField(
                       controller: _minAgeController,
                       keyboardType: TextInputType.number,
+                      inputFormatters: wholeNumberFormatters(maxDigits: 2),
                       decoration: InputDecoration(labelText: l10n.reqMinAge),
                     ),
                   ),
@@ -190,6 +192,7 @@ class _RequirementsTabState extends ConsumerState<RequirementsTab> {
                     child: TextFormField(
                       controller: _maxAgeController,
                       keyboardType: TextInputType.number,
+                      inputFormatters: wholeNumberFormatters(maxDigits: 2),
                       decoration: InputDecoration(labelText: l10n.reqMaxAge),
                     ),
                   ),

@@ -1539,4 +1539,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dashPanelEmpty => 'No clients here right now.';
+
+  @override
+  String get pickerDone => 'Done';
+
+  @override
+  String get applyAgeTapHint =>
+      'Tap to choose your date of birth; the age is filled in for you';
+
+  @override
+  String get applyDobTitle => 'Date of birth';
+
+  @override
+  String get phoneFormatHint => 'e.g. 0300 1234567 or +44 7700 900123';
+
+  @override
+  String get phoneInvalidMessage =>
+      'Please enter a correct mobile number (Pakistan: 03XX XXXXXXX; abroad: with the country code, e.g. +44)';
+
+  @override
+  String get cnicFormatHint => '13 digits, dashes are added for you';
+
+  @override
+  String get cnicInvalidMessage => 'CNIC must have 13 digits';
 }
