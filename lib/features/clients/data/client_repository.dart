@@ -24,12 +24,21 @@ class ClientRepository {
       });
 
   // "Call done? Update": status + next call date + note in one step.
-  Future<Map<String, dynamic>> quickUpdate(int leadId, {required String status, String? nextFollowUpAt, String? callNote}) =>
+  // A counselor's close (Closed / Not Interested / Wrong Number) needs a
+  // reason and becomes a request for the admin: the reply then has
+  // close_requested: true and the lead keeps its status (25 Dec 2026).
+  Future<Map<String, dynamic>> quickUpdate(int leadId, {required String status, String? nextFollowUpAt, String? callNote, String? closeReason}) =>
       _client.post('/matchmaker/clients/$leadId/quick-update', data: {
         'status': status,
         if (nextFollowUpAt != null) 'next_follow_up_at': nextFollowUpAt,
         if (callNote != null && callNote.isNotEmpty) 'call_note': callNote,
+        if (closeReason != null && closeReason.isNotEmpty) 'close_reason': closeReason,
       });
+
+  // Every Call / WhatsApp tap on a client is logged on the server; a New
+  // lead turns Contacted on the first one.
+  Future<Map<String, dynamic>> logContact(int leadId, String action) =>
+      _client.post('/matchmaker/clients/$leadId/contact', data: {'action': action});
 
   Future<Map<String, dynamic>> create(Map<String, dynamic> fields) => _client.post('/matchmaker/clients', data: fields);
 

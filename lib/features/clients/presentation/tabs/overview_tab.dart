@@ -10,6 +10,7 @@ import '../../../../core/data/enum_repository.dart';
 import '../../../../core/theme/matchmaker_theme.dart';
 import '../../../../l10n/generated/app_localizations.dart';
 import '../../../../shared/widgets/async_value_view.dart';
+import '../../../../shared/input/smart_input.dart';
 import '../../../../shared/widgets/first_visit_coach.dart';
 import '../../../../shared/widgets/set_login_password_flow.dart';
 import '../../../../shared/widgets/phone_actions.dart';
@@ -41,6 +42,12 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
   bool _saving = false;
   String? _error;
 
+  // Owner, 25 Dec 2026: the details the office entered (name, phone, email,
+  // source, gender) can't be changed by a counselor; an empty one can be
+  // filled. The server lists them in locked_fields and refuses changes.
+  Set<String> get _locked => {for (final f in (widget.client['locked_fields'] as List? ?? const [])) f.toString()};
+  bool _isLocked(String field) => _locked.contains(field);
+
   @override
   void initState() {
     super.initState();
@@ -68,11 +75,12 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
       _error = null;
     });
     try {
+      final phone = _phoneController.text.trim();
       await ref.read(clientRepositoryProvider).update(widget.leadId, {
         'name': _nameController.text.trim(),
-        'gender': _gender,
-        'phone': _phoneController.text.trim().isEmpty ? null : _phoneController.text.trim(),
-        'email': _emailController.text.trim().isEmpty ? null : _emailController.text.trim(),
+        if (!_isLocked('gender')) 'gender': _gender,
+        if (!_isLocked('phone')) 'phone': phone.isEmpty ? null : (normalizePhone(phone) ?? phone),
+        if (!_isLocked('email')) 'email': _emailController.text.trim().isEmpty ? null : _emailController.text.trim(),
         'source': _source,
         'notes': _notesController.text.trim().isEmpty ? null : _notesController.text.trim(),
       });
@@ -125,7 +133,12 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
               if ((widget.client['phone'] as String?)?.isNotEmpty ?? false)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),
-                  child: PhoneActions(phone: widget.client['phone'] as String, large: true),
+                  child: PhoneActions(
+                    phone: widget.client['phone'] as String,
+                    large: true,
+                    display: widget.client['phone_display'] as String?,
+                    onContact: (action) => logLeadContact(ref, widget.client, action),
+                  ),
                 ),
               // Owner, 24 Dec 2026: status + next call up front, changed in
               // one tap, in the status colour.
@@ -172,9 +185,17 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
                   title: Text(l10n.clientDetailsSection, style: const TextStyle(fontWeight: FontWeight.w700)),
                   childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                   children: [
+              if (_locked.isNotEmpty)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(color: Colors.orange.shade50, borderRadius: BorderRadius.circular(10)),
+                  child: Text('🔒 ${l10n.clientDetailsLocked}', style: TextStyle(color: Colors.orange.shade900, fontSize: 12, fontWeight: FontWeight.w600)),
+                ),
               TextFormField(
                 controller: _nameController,
-                decoration: InputDecoration(labelText: l10n.clientNameLabel),
+                readOnly: _isLocked('name'),
+                decoration: InputDecoration(labelText: l10n.clientNameLabel, suffixIcon: _isLocked('name') ? const Icon(Icons.lock_rounded, size: 18) : null),
                 validator: (v) => (v == null || v.trim().isEmpty) ? l10n.errorGeneric : null,
               ),
               const SizedBox(height: 12),
@@ -182,18 +203,39 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
               // here — also what Browse's pick-mode now defaults its
               // gender filter against (opposite gender), so a client with
               // no gender recorded gets no automatic narrowing there either.
-              PickerField(
-                label: l10n.clientGenderLabel,
-                value: _gender,
-                options: {'male': l10n.genderMale, 'female': l10n.genderFemale},
-                onChanged: (v) => setState(() => _gender = v),
+              if (_isLocked('gender'))
+                _LockedField(label: l10n.clientGenderLabel, value: _gender == 'male' ? l10n.genderMale : l10n.genderFemale)
+              else
+                PickerField(
+                  label: l10n.clientGenderLabel,
+                  value: _gender,
+                  options: {'male': l10n.genderMale, 'female': l10n.genderFemale},
+                  onChanged: (v) => setState(() => _gender = v),
+                ),
+              const SizedBox(height: 12),
+              if (_isLocked('phone'))
+                _LockedField(label: l10n.clientPhoneLabel, value: widget.client['phone_display'] as String? ?? '')
+              else
+                TextFormField(
+                  controller: _phoneController,
+                  decoration: InputDecoration(labelText: l10n.clientPhoneLabel, helperText: l10n.phoneFormatHint),
+                  keyboardType: TextInputType.phone,
+                  inputFormatters: [PhoneInputFormatter()],
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (v) => (v == null || v.trim().isEmpty || normalizePhone(v) != null) ? null : l10n.phoneInvalidMessage,
+                ),
+              const SizedBox(height: 12),
+              TextFormField(
+                controller: _emailController,
+                readOnly: _isLocked('email'),
+                keyboardType: TextInputType.emailAddress,
+                decoration: InputDecoration(labelText: l10n.clientEmailLabel, suffixIcon: _isLocked('email') ? const Icon(Icons.lock_rounded, size: 18) : null),
               ),
               const SizedBox(height: 12),
-              TextFormField(controller: _phoneController, decoration: InputDecoration(labelText: l10n.clientPhoneLabel)),
-              const SizedBox(height: 12),
-              TextFormField(controller: _emailController, decoration: InputDecoration(labelText: l10n.clientEmailLabel)),
-              const SizedBox(height: 12),
-              PickerField(label: l10n.clientSourceLabel, value: _source, options: enums.leadSources, onChanged: (v) => setState(() => _source = v)),
+              if (_isLocked('source'))
+                _LockedField(label: l10n.clientSourceLabel, value: enums.leadSources[_source] ?? _source ?? '')
+              else
+                PickerField(label: l10n.clientSourceLabel, value: _source, options: enums.leadSources, onChanged: (v) => setState(() => _source = v)),
               const SizedBox(height: 12),
               TextFormField(controller: _notesController, decoration: InputDecoration(labelText: l10n.clientNotesLabel), maxLines: 3),
               const SizedBox(height: 16),
@@ -454,7 +496,16 @@ class _LeadStatusCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 8),
-          FollowUpBadge(client: client),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              FollowUpBadge(client: client),
+              if (!StatusChip.noFollowUpStatuses.contains(status)) FollowUpCountText(client: client),
+            ],
+          ),
+          CloseRequestNote(client: client),
           if (status != 'verified') ...[
             const SizedBox(height: 10),
             SizedBox(
@@ -470,6 +521,21 @@ class _LeadStatusCard extends ConsumerWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+// A detail the office entered: shown, not editable (owner, 25 Dec 2026).
+class _LockedField extends StatelessWidget {
+  final String label;
+  final String value;
+  const _LockedField({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return InputDecorator(
+      decoration: InputDecoration(labelText: label, suffixIcon: const Icon(Icons.lock_rounded, size: 18), filled: true, fillColor: Colors.grey.shade100),
+      child: Text(value, style: TextStyle(color: Colors.grey.shade800)),
     );
   }
 }

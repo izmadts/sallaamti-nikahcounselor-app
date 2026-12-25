@@ -1562,4 +1562,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cnicInvalidMessage => 'CNIC must have 13 digits';
+
+  @override
+  String get callButton => 'Call';
+
+  @override
+  String get callOpenFailed => 'Could not open the phone dialer.';
+
+  @override
+  String get closeRequestPending => 'Close request waiting for the admin';
+
+  @override
+  String get closeRequestRejected =>
+      'Admin did not approve the close: keep working on this lead.';
+
+  @override
+  String get closeRequestApproved => 'Admin approved the close.';
+
+  @override
+  String get closeRequestSent =>
+      'Close request sent to the admin. The lead stays open until it is approved.';
+
+  @override
+  String get closeNeedsApproval =>
+      'Closing needs the admin\'s approval. Write why (at least 10 letters); the admin may call the client to check.';
+
+  @override
+  String get closeReasonLabel => 'Why should this lead be closed?';
+
+  @override
+  String get closeReasonTooShort =>
+      'Write the reason for closing (at least 10 letters).';
+
+  @override
+  String get followUpRules =>
+      'Up to 3 follow-ups per lead, each at most 30 days ahead. After that the admin decides.';
+
+  @override
+  String get clientDetailsLocked =>
+      'The client\'s name, phone, email, gender and source come from the office and cannot be changed. If something is wrong, ask the admin. An empty one you can fill.';
+
+  @override
+  String followUpCount(int count, int limit) {
+    return 'Follow-ups: $count of $limit';
+  }
 }

@@ -2977,6 +2977,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'CNIC must have 13 digits'**
   String get cnicInvalidMessage;
+
+  /// No description provided for @callButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get callButton;
+
+  /// No description provided for @callOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the phone dialer.'**
+  String get callOpenFailed;
+
+  /// No description provided for @closeRequestPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Close request waiting for the admin'**
+  String get closeRequestPending;
+
+  /// No description provided for @closeRequestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin did not approve the close: keep working on this lead.'**
+  String get closeRequestRejected;
+
+  /// No description provided for @closeRequestApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin approved the close.'**
+  String get closeRequestApproved;
+
+  /// No description provided for @closeRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Close request sent to the admin. The lead stays open until it is approved.'**
+  String get closeRequestSent;
+
+  /// No description provided for @closeNeedsApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing needs the admin\'s approval. Write why (at least 10 letters); the admin may call the client to check.'**
+  String get closeNeedsApproval;
+
+  /// No description provided for @closeReasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Why should this lead be closed?'**
+  String get closeReasonLabel;
+
+  /// No description provided for @closeReasonTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the reason for closing (at least 10 letters).'**
+  String get closeReasonTooShort;
+
+  /// No description provided for @followUpRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 3 follow-ups per lead, each at most 30 days ahead. After that the admin decides.'**
+  String get followUpRules;
+
+  /// No description provided for @clientDetailsLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The client\'s name, phone, email, gender and source come from the office and cannot be changed. If something is wrong, ask the admin. An empty one you can fill.'**
+  String get clientDetailsLocked;
+
+  /// No description provided for @followUpCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups: {count} of {limit}'**
+  String followUpCount(int count, int limit);
 }
 
 class _AppLocalizationsDelegate

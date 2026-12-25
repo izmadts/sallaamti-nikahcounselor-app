@@ -63,6 +63,75 @@ class FollowUpBadge extends StatelessWidget {
   }
 }
 
+/// Reports a Call / WhatsApp tap to the server (who contacted whom, when).
+/// A New lead becomes Contacted there, so the lists are refreshed then.
+Future<void> logLeadContact(WidgetRef ref, Map<String, dynamic> client, String action) async {
+  final leadId = client['id'] as int;
+  try {
+    await ref.read(clientRepositoryProvider).logContact(leadId, action);
+    if (client['status'] == 'new') {
+      ref.invalidate(clientListProvider);
+      ref.invalidate(clientDetailProvider(leadId));
+      ref.invalidate(dashboardProvider);
+      ref.invalidate(dashboardPanelProvider);
+    }
+  } catch (_) {
+    // Offline, or the card was closed meanwhile: the call itself still goes ahead.
+  }
+}
+
+/// "⏳ Close request waiting for the admin" / "❌ Admin did not approve the
+/// close" (with the admin's note), from the server's close_request.
+class CloseRequestNote extends StatelessWidget {
+  final Map<String, dynamic> client;
+  const CloseRequestNote({super.key, required this.client});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final request = client['close_request'];
+    if (request is! Map) return const SizedBox.shrink();
+    final state = request['state'] as String?;
+    final note = request['review_note'] as String?;
+    final (text, color) = switch (state) {
+      'pending' => ('⏳ ${l10n.closeRequestPending}', Colors.orange.shade800),
+      'rejected' => ('❌ ${l10n.closeRequestRejected}', Colors.red.shade700),
+      'approved' => ('✅ ${l10n.closeRequestApproved}', Colors.green.shade700),
+      _ => ('', Colors.grey),
+    };
+    if (text.isEmpty) return const SizedBox.shrink();
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(color: color.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(8)),
+      child: Text(
+        note != null && note.isNotEmpty && state != 'pending' ? '$text\n“$note”' : text,
+        style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 12),
+      ),
+    );
+  }
+}
+
+/// "Follow-ups: 2 of 3" (red on the last one).
+class FollowUpCountText extends StatelessWidget {
+  final Map<String, dynamic> client;
+  const FollowUpCountText({super.key, required this.client});
+
+  @override
+  Widget build(BuildContext context) {
+    final limit = client['follow_up_limit'] as int?;
+    if (limit == null) return const SizedBox.shrink();
+    final count = client['follow_up_count'] as int? ?? 0;
+    final last = count >= limit - 1;
+    return Text(
+      AppLocalizations.of(context)!.followUpCount(count, limit),
+      style: TextStyle(fontSize: 12, fontWeight: last ? FontWeight.w800 : FontWeight.w500, color: last ? Colors.red.shade700 : Colors.grey.shade700),
+    );
+  }
+}
+
 /// A client row in the status colour: coloured stripe + tint, status pill,
 /// next-call badge, phone actions and the "Call done? Update" button.
 class LeadCard extends ConsumerWidget {
@@ -115,7 +184,12 @@ class LeadCard extends ConsumerWidget {
                         ],
                       ),
                       const SizedBox(height: 6),
-                      if (phone != null && phone.isNotEmpty) PhoneActions(phone: phone),
+                      if (phone != null && phone.isNotEmpty)
+                        PhoneActions(
+                          phone: phone,
+                          display: client['phone_display'] as String?,
+                          onContact: (action) => logLeadContact(ref, client, action),
+                        ),
                       if (profileId != null)
                         Padding(
                           padding: const EdgeInsets.only(top: 2),
@@ -129,8 +203,10 @@ class LeadCard extends ConsumerWidget {
                         children: [
                           FollowUpBadge(client: client),
                           VerificationChip(state: VerificationState.of(client)),
+                          if (open) FollowUpCountText(client: client),
                         ],
                       ),
+                      CloseRequestNote(client: client),
                       if (open) ...[
                         const SizedBox(height: 8),
                         SizedBox(
@@ -163,13 +239,13 @@ class LeadCard extends ConsumerWidget {
 /// Bottom sheet: pick the new status, the next call date (not needed for a
 /// closing status) and an optional note. Returns true when saved.
 Future<bool> showLeadQuickUpdate(BuildContext context, WidgetRef ref, Map<String, dynamic> client) async {
-  final saved = await showModalBottomSheet<bool>(
+  final saved = await showModalBottomSheet<String>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (_) => _QuickUpdateSheet(client: client),
   );
-  if (saved == true) {
+  if (saved != null) {
     final leadId = client['id'] as int;
     ref.invalidate(clientListProvider);
     ref.invalidate(clientDetailProvider(leadId));
@@ -177,12 +253,12 @@ Future<bool> showLeadQuickUpdate(BuildContext context, WidgetRef ref, Map<String
     ref.invalidate(dashboardPanelProvider);
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-        content: Text(AppLocalizations.of(context)!.quickUpdateSaved),
+        content: Text(saved.isNotEmpty ? saved : AppLocalizations.of(context)!.quickUpdateSaved),
         backgroundColor: Colors.green.shade700,
       ));
     }
   }
-  return saved == true;
+  return saved != null;
 }
 
 class _QuickUpdateSheet extends ConsumerStatefulWidget {
@@ -197,6 +273,7 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
   late String _status;
   late DateTime _next;
   final _note = TextEditingController();
+  final _reason = TextEditingController();
   bool _saving = false;
   String? _error;
 
@@ -210,10 +287,16 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
   @override
   void dispose() {
     _note.dispose();
+    _reason.dispose();
     super.dispose();
   }
 
   bool get _closing => StatusChip.noFollowUpStatuses.contains(_status);
+
+  // Closed / Not Interested / Wrong Number by a counselor: a reason for the
+  // admin, who approves (or not) and may call the client to check.
+  static const _closeStatuses = {'closed', 'not_interested', 'number_not_valid'};
+  bool get _needsReason => _closeStatuses.contains(_status) && _status != widget.client['status'];
 
   Future<void> _pickDate() async {
     final tomorrow = DateUtils.dateOnly(DateTime.now()).add(const Duration(days: 1));
@@ -221,28 +304,36 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
       context: context,
       initialDate: _next.isBefore(tomorrow) ? tomorrow : _next,
       firstDate: tomorrow,
-      lastDate: tomorrow.add(const Duration(days: 365)),
+      // The server allows a next call at most 30 days ahead.
+      lastDate: DateUtils.dateOnly(DateTime.now()).add(const Duration(days: 30)),
     );
     if (picked != null) setState(() => _next = picked);
   }
 
   Future<void> _save() async {
+    final l10n = AppLocalizations.of(context)!;
+    if (_needsReason && _reason.text.trim().length < 10) {
+      setState(() => _error = l10n.closeReasonTooShort);
+      return;
+    }
     setState(() {
       _saving = true;
       _error = null;
     });
     try {
-      await ref.read(clientRepositoryProvider).quickUpdate(
+      final result = await ref.read(clientRepositoryProvider).quickUpdate(
             widget.client['id'] as int,
             status: _status,
             nextFollowUpAt: _closing ? null : DateFormat('yyyy-MM-dd').format(_next),
             callNote: _note.text.trim(),
+            closeReason: _needsReason ? _reason.text.trim() : null,
           );
-      if (mounted) Navigator.of(context).pop(true);
+      final requested = result['close_requested'] == true;
+      if (mounted) Navigator.of(context).pop(requested ? (result['message'] as String? ?? l10n.closeRequestSent) : '');
     } on ApiException catch (e) {
       setState(() => _error = e.displayMessage);
     } catch (_) {
-      setState(() => _error = AppLocalizations.of(context)!.errorGeneric);
+      setState(() => _error = l10n.errorGeneric);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -292,12 +383,36 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
             const SizedBox(height: 8),
             if (_closing)
               Text(l10n.quickUpdateNoCallNeeded, style: TextStyle(color: Colors.grey.shade700))
-            else
+            else ...[
               OutlinedButton.icon(
                 icon: const Icon(Icons.event_rounded),
                 label: Text(DateFormat('EEE, d MMM yyyy').format(_next), style: const TextStyle(fontWeight: FontWeight.w700)),
                 onPressed: _pickDate,
               ),
+              const SizedBox(height: 6),
+              Text(l10n.followUpRules, style: TextStyle(color: Colors.grey.shade700, fontSize: 12)),
+              FollowUpCountText(client: widget.client),
+            ],
+            if (_needsReason) ...[
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(color: Colors.orange.shade50, borderRadius: BorderRadius.circular(10)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('🔒 ${l10n.closeNeedsApproval}', style: TextStyle(color: Colors.orange.shade900, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _reason,
+                      maxLength: 1000,
+                      maxLines: 3,
+                      decoration: InputDecoration(labelText: l10n.closeReasonLabel, filled: true, fillColor: Colors.white),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             const SizedBox(height: 16),
             TextField(
               controller: _note,

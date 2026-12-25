@@ -21,7 +21,8 @@ String? resolveNotificationRoute({String? url, String? type, Map<String, dynamic
     final leadId = int.tryParse(data['lead_id']?.toString() ?? '');
     if (leadId != null) return '/clients/$leadId';
   }
-  if (type == 'leads_batch_assigned') return '/clients';
+  // Daily "finish your leads" nudge (leads:remind-counselors, 25 Dec 2026).
+  if (type == 'leads_batch_assigned' || type == 'leads_reminder') return '/clients';
   if (type == 'commission_earned') return '/commission';
   if (type == 'level_promoted') return '/performance';
   if (type == 'counselor_certified' || type == 'training_assessment_passed') return '/dashboard';

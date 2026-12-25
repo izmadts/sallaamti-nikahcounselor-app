@@ -1565,4 +1565,47 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cnicInvalidMessage => 'شناختی کارڈ نمبر 13 ہندسوں کا ہونا چاہیے';
+
+  @override
+  String get callButton => 'کال';
+
+  @override
+  String get callOpenFailed => 'فون ڈائلر نہیں کھل سکا۔';
+
+  @override
+  String get closeRequestPending => 'بند کرنے کی درخواست ایڈمن کے پاس ہے';
+
+  @override
+  String get closeRequestRejected =>
+      'ایڈمن نے بند کرنے کی منظوری نہیں دی: اس لیڈ پر کام جاری رکھیں۔';
+
+  @override
+  String get closeRequestApproved => 'ایڈمن نے بند کرنے کی منظوری دے دی۔';
+
+  @override
+  String get closeRequestSent =>
+      'بند کرنے کی درخواست ایڈمن کو بھیج دی گئی۔ منظوری تک لیڈ کھلی رہے گی۔';
+
+  @override
+  String get closeNeedsApproval =>
+      'لیڈ بند کرنے کے لیے ایڈمن کی منظوری چاہیے۔ وجہ لکھیں (کم از کم 10 حروف)؛ ایڈمن تصدیق کے لیے کلائنٹ کو کال کر سکتا ہے۔';
+
+  @override
+  String get closeReasonLabel => 'یہ لیڈ کیوں بند کی جائے؟';
+
+  @override
+  String get closeReasonTooShort => 'بند کرنے کی وجہ لکھیں (کم از کم 10 حروف)۔';
+
+  @override
+  String get followUpRules =>
+      'ہر لیڈ پر زیادہ سے زیادہ 3 فالو اپ، ہر ایک زیادہ سے زیادہ 30 دن آگے۔ اس کے بعد فیصلہ ایڈمن کرے گا۔';
+
+  @override
+  String get clientDetailsLocked =>
+      'کلائنٹ کا نام، فون، ای میل، جنس اور ذریعہ دفتر سے آئے ہیں، انہیں بدلا نہیں جا سکتا۔ کچھ غلط ہو تو ایڈمن سے کہیں۔ خالی خانہ آپ بھر سکتے ہیں۔';
+
+  @override
+  String followUpCount(int count, int limit) {
+    return 'فالو اپ: $limit میں سے $count';
+  }
 }

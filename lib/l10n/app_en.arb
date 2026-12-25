@@ -672,5 +672,27 @@
   "phoneFormatHint": "e.g. 0300 1234567 or +44 7700 900123",
   "phoneInvalidMessage": "Please enter a correct mobile number (Pakistan: 03XX XXXXXXX; abroad: with the country code, e.g. +44)",
   "cnicFormatHint": "13 digits, dashes are added for you",
-  "cnicInvalidMessage": "CNIC must have 13 digits"
+  "cnicInvalidMessage": "CNIC must have 13 digits",
+  "callButton": "Call",
+  "callOpenFailed": "Could not open the phone dialer.",
+  "closeRequestPending": "Close request waiting for the admin",
+  "closeRequestRejected": "Admin did not approve the close: keep working on this lead.",
+  "closeRequestApproved": "Admin approved the close.",
+  "closeRequestSent": "Close request sent to the admin. The lead stays open until it is approved.",
+  "closeNeedsApproval": "Closing needs the admin's approval. Write why (at least 10 letters); the admin may call the client to check.",
+  "closeReasonLabel": "Why should this lead be closed?",
+  "closeReasonTooShort": "Write the reason for closing (at least 10 letters).",
+  "followUpRules": "Up to 3 follow-ups per lead, each at most 30 days ahead. After that the admin decides.",
+  "clientDetailsLocked": "The client's name, phone, email, gender and source come from the office and cannot be changed. If something is wrong, ask the admin. An empty one you can fill.",
+  "followUpCount": "Follow-ups: {count} of {limit}",
+  "@followUpCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  }
 }
