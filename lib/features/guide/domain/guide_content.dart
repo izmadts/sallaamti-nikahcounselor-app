@@ -22,7 +22,7 @@ class GuideContent {
     GuideSection(title: 'Privacy & Security: Read This First', paragraphs: [
       'These aren\'t formalities. They\'re what makes clients trust the system enough to use it.',
       '• **CNIC, photos, and direct contact details are never shown to you.** You work from age, city, education, profession, and other profile fields, never CNIC images or a phone/email. Use **Request Contact** on a candidate\'s profile and let admin approve and facilitate an introduction.',
-      '• **A client\'s own phone number is also never shown on your screens.** You communicate with them through the in-app **Messages** tab on their client page, or over WhatsApp/phone using the number they gave you when you added them, never through documents you collect yourself.',
+      '• **A client\'s phone number shows partly hidden (0345•••4567).** Reach them with the **Call** / **WhatsApp** buttons on their card (each tap is recorded) or the in-app **Messages** tab, never through documents you collect yourself.',
       '• **Never contact a family directly outside the system.** Even once you know a name or general area, don\'t reach out yourself. That\'s what Request Contact and admin approval exist for.',
       '• **Requirements notes are working notes, not private chat.** Keep the language plain and respectful, describe what someone is looking for, not judgments about people.',
       '• **Some profiles won\'t show up when you search. That\'s intentional.** "Confidential" profiles are hidden from search/browse entirely, even from you. You can only work with one if it\'s already linked to a client you\'re handling.',
@@ -41,6 +41,16 @@ class GuideContent {
       'Most real leads arrive over WhatsApp or a Facebook/Instagram ad and never register themselves. Press **Add Client** and record their name, phone/email, gender, and source. They\'re assigned to you automatically.',
       'Update their **Status** as things move (New → Contacted → Interested → Registered, or Not Interested/Closed), and set a **Next Follow-up** date so it surfaces on your dashboard.',
       'Once they have a linked Nikah profile, their client page\'s Overview tab shows whether they\'re actually **using the member app**, green "Active in Member App" with a last-seen time, or grey "Not using the Member App" if there\'s nothing recent. If they\'re not active in-app, keep relying on WhatsApp/phone, in-app messages won\'t reach them yet.',
+    ]),
+    GuideSection(title: 'Calling a Lead & Closing It: The Rules', paragraphs: [
+      '• **Call and WhatsApp buttons.** The client\'s number shows partly hidden (0345•••4567). Use the **Call** or **WhatsApp** button on their card. Every tap is recorded for the office, and a **New** lead becomes **Contacted** on your first tap.',
+      '• **After each call press "Call done? Update"**, choose what happened and the next call date. The next call can be at most **30 days** ahead.',
+      '• **3 follow-ups per lead.** The card shows "Follow-ups: 1 of 3". After the 3rd, move the lead forward (account created / payment) or the admin decides whether to close it.',
+      '• **Closing needs the admin.** Closed, Not Interested or Wrong Number: write the reason (at least 10 letters). The lead stays open until the admin approves. The admin may call the client to check. If the admin does not approve, the note shows on the card: call the client again.',
+      '• **Account Created / Payment Pending** can only be chosen after the client\'s profile is registered.',
+      '• **The client\'s details from the office are locked** (name, phone, email, gender, source, and the guardian\'s number once filled). An empty one you can fill. If something is wrong, ask the admin.',
+      '• **Register the client with their own number** from the lead. To use another number, ask the admin first.',
+      '• Every morning you get a reminder of the calls due and the leads waiting on you. Finish your leads quickly.',
     ]),
     GuideSection(title: 'Step 2: Capture Requirements', paragraphs: [
       'On a client\'s Overview, open **Match preferences**: Minimum/Maximum Age, Preferred City, Sect, Education, Marital Status, Income, and Other Preferences. All optional, fill in whatever the client has actually told you.',
@@ -103,7 +113,7 @@ class GuideContent {
     GuideSection(title: 'رازداری اور سیکیورٹی — یہ پہلے پڑھیں', paragraphs: [
       'یہ محض رسمی باتیں نہیں — یہی وہ چیزیں ہیں جو کلائنٹس کو نظام پر اعتماد کے قابل بناتی ہیں۔',
       '• **شناختی کارڈ، تصاویر، اور رابطہ کی تفصیلات آپ کو کبھی نہیں دکھائی جاتیں۔** عمر، شہر، تعلیم، پیشہ جیسی تفصیلات سے کام لیں, کبھی CNIC یا فون/ای میل نہیں۔ تعارف کے لیے کسی امیدوار کی پروفائل پر **رابطے کی درخواست** استعمال کریں۔',
-      '• **کلائنٹ کا اپنا موبائل نمبر بھی آپ کی سکرین پر کبھی نہیں دکھایا جاتا۔** آپ ان سے کلائنٹ کے صفحے پر موجود **پیغامات** ٹیب کے ذریعے، یا کلائنٹ شامل کرتے وقت دیے گئے نمبر پر واٹس ایپ/فون کے ذریعے رابطہ کرتے ہیں — کبھی خود جمع کیے گئے دستاویزات سے نہیں۔',
+      '• **کلائنٹ کا موبائل نمبر آدھا چھپا نظر آتا ہے (0345•••4567)۔** ان سے کارڈ پر **کال** / **واٹس ایپ** بٹن (ہر بٹن ریکارڈ ہوتا ہے) یا **پیغامات** ٹیب کے ذریعے رابطہ کریں — کبھی خود جمع کیے گئے دستاویزات سے نہیں۔',
       '• **نظام سے باہر کبھی براہ راست رابطہ نہ کریں۔** رابطے کی درخواست اور ایڈمن کی منظوری کا نظام موجود ہے۔',
       '• **ضروریات کے نوٹس کام کے نوٹس ہیں، نجی چیٹ نہیں۔** زبان سادہ اور باوقار رکھیں۔',
       '• **کچھ پروفائلز تلاش میں نظر نہیں آئیں گی — یہ جان بوجھ کر ہے۔** "خفیہ" پروفائلز آپ سے بھی پوشیدہ ہوتی ہیں، سوائے اس کے کہ پہلے سے آپ کے کسی کلائنٹ سے منسلک ہوں۔',
@@ -122,6 +132,16 @@ class GuideContent {
       'زیادہ تر لیڈز واٹس ایپ یا فیس بک/انسٹاگرام سے آتی ہیں اور خود رجسٹر نہیں ہوتیں۔ **کلائنٹ شامل کریں** دبائیں اور نام، فون/ای میل، جنس، ذریعہ درج کریں — وہ خودکار طور پر آپ کو تفویض ہوں گے۔',
       '**حیثیت** اپ ڈیٹ کرتے رہیں اور **اگلا فالو اپ** تاریخ مقرر کریں۔',
       'جب ان کی نکاح پروفائل منسلک ہو جائے، تو ان کے صفحے کے خلاصہ ٹیب پر نظر آئے گا کہ کیا وہ واقعی **ممبر ایپ استعمال کر رہے ہیں** — سبز "ممبر ایپ میں فعال" آخری وقت کے ساتھ، یا سرمئی "ممبر ایپ استعمال نہیں کر رہے" اگر کچھ حالیہ نہیں۔ اگر وہ ایپ میں فعال نہیں تو واٹس ایپ/فون پر ہی رابطہ رکھیں۔',
+    ]),
+    GuideSection(title: 'لیڈ کو کال کرنا اور بند کرنا: اصول', paragraphs: [
+      '• **کال اور واٹس ایپ بٹن۔** کلائنٹ کا نمبر آدھا چھپا نظر آتا ہے (0345•••4567)۔ ان کے کارڈ پر **کال** یا **واٹس ایپ** بٹن استعمال کریں۔ ہر بٹن دبانا دفتر کے لیے ریکارڈ ہوتا ہے، اور **نئی** لیڈ آپ کے پہلے بٹن پر **رابطہ ہو گیا** بن جاتی ہے۔',
+      '• **ہر کال کے بعد "کال ہو گئی؟ اپ ڈیٹ کریں" دبائیں**، جو ہوا وہ چنیں اور اگلی کال کی تاریخ رکھیں۔ اگلی کال زیادہ سے زیادہ **30 دن** آگے ہو سکتی ہے۔',
+      '• **ہر لیڈ پر 3 فالو اپ۔** کارڈ پر "فالو اپ: 3 میں سے 1" لکھا ہوتا ہے۔ تیسرے کے بعد لیڈ کو آگے بڑھائیں (اکاؤنٹ / ادائیگی) ورنہ ایڈمن فیصلہ کرے گا کہ بند کرنی ہے یا نہیں۔',
+      '• **بند کرنے کے لیے ایڈمن کی منظوری۔** بند، دلچسپی نہیں یا غلط نمبر: وجہ لکھیں (کم از کم 10 حروف)۔ منظوری تک لیڈ کھلی رہتی ہے۔ ایڈمن تصدیق کے لیے کلائنٹ کو کال کر سکتا ہے۔ اگر منظوری نہ ملے تو کارڈ پر نوٹ آئے گا: کلائنٹ کو دوبارہ کال کریں۔',
+      '• **اکاؤنٹ بن گیا / ادائیگی باقی** صرف تب چن سکتے ہیں جب کلائنٹ کی پروفائل رجسٹر ہو چکی ہو۔',
+      '• **دفتر کی دی ہوئی کلائنٹ کی تفصیل لاک ہے** (نام، فون، ای میل، جنس، ذریعہ، اور سرپرست کا نمبر جب بھر دیا جائے)۔ خالی خانہ آپ بھر سکتے ہیں۔ کچھ غلط ہو تو ایڈمن سے کہیں۔',
+      '• **کلائنٹ کو اسی کے نمبر سے رجسٹر کریں** جو لیڈ میں ہے۔ دوسرا نمبر لگانا ہو تو پہلے ایڈمن سے کہیں۔',
+      '• ہر صبح آپ کو آج کی کالز اور باقی لیڈز کی یاد دہانی آئے گی۔ اپنی لیڈز جلد مکمل کریں۔',
     ]),
     GuideSection(title: 'مرحلہ 2 — ضروریات درج کریں', paragraphs: [
       'کلائنٹ کے خلاصہ میں **رشتے کی پسند** کھولیں — کم سے کم/زیادہ سے زیادہ عمر، ترجیحی شہر، فرقہ، تعلیم، ازدواجی حیثیت، آمدنی، اور دیگر ترجیحات۔ سب اختیاری ہیں — جو کلائنٹ نے بتایا ہو وہی درج کریں۔',

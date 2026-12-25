@@ -241,6 +241,8 @@ class LeadCard extends ConsumerWidget {
 Future<bool> showLeadQuickUpdate(BuildContext context, WidgetRef ref, Map<String, dynamic> client) async {
   final saved = await showModalBottomSheet<String>(
     context: context,
+    // Above the bottom tab bar, so Save is never hidden behind it.
+    useRootNavigator: true,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (_) => _QuickUpdateSheet(client: client),
@@ -344,7 +346,13 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
     final l10n = AppLocalizations.of(context)!;
     final current = widget.client['status'] as String?;
     // Customer service marks a client Verified, never the counselor.
-    final choices = StatusChip.leadStatuses.where((s) => s != 'verified' || current == 'verified').toList();
+    // Account Created / Payment Pending only once the client has a profile
+    // (the server refuses them otherwise, 25 Dec 2026).
+    final hasProfile = widget.client['nikah_profile_id'] != null;
+    final choices = StatusChip.leadStatuses
+        .where((s) => s != 'verified' || current == 'verified')
+        .where((s) => hasProfile || current == s || (s != 'account_registered' && s != 'pending_payment'))
+        .toList();
 
     return Padding(
       padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
