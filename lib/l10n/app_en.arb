@@ -694,5 +694,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "notesAppendOnly": "Add your note after the existing text; what is already written stays."
 }

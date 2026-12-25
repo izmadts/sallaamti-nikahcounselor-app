@@ -3049,6 +3049,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow-ups: {count} of {limit}'**
   String followUpCount(int count, int limit);
+
+  /// No description provided for @notesAppendOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your note after the existing text; what is already written stays.'**
+  String get notesAppendOnly;
 }
 
 class _AppLocalizationsDelegate

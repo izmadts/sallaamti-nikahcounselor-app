@@ -1608,4 +1608,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String followUpCount(int count, int limit) {
     return 'فالو اپ: $limit میں سے $count';
   }
+
+  @override
+  String get notesAppendOnly =>
+      'اپنا نوٹ پہلے سے لکھے ہوئے کے بعد لکھیں؛ جو لکھا ہے وہ رہے گا۔';
 }

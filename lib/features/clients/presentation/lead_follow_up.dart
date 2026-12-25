@@ -278,6 +278,7 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
   final _reason = TextEditingController();
   bool _saving = false;
   String? _error;
+  String? _reasonError;
 
   @override
   void initState() {
@@ -315,12 +316,13 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
   Future<void> _save() async {
     final l10n = AppLocalizations.of(context)!;
     if (_needsReason && _reason.text.trim().length < 10) {
-      setState(() => _error = l10n.closeReasonTooShort);
+      setState(() => _reasonError = l10n.closeReasonTooShort);
       return;
     }
     setState(() {
       _saving = true;
       _error = null;
+      _reasonError = null;
     });
     try {
       final result = await ref.read(clientRepositoryProvider).quickUpdate(
@@ -355,7 +357,8 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
         .toList();
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom),
+      // Keyboard or the phone's own buttons: Save stays above both.
+      padding: EdgeInsets.fromLTRB(16, 0, 16, 16 + MediaQuery.of(context).viewInsets.bottom + MediaQuery.of(context).viewPadding.bottom),
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -415,7 +418,10 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
                       controller: _reason,
                       maxLength: 1000,
                       maxLines: 3,
-                      decoration: InputDecoration(labelText: l10n.closeReasonLabel, filled: true, fillColor: Colors.white),
+                      onChanged: (_) {
+                        if (_reasonError != null) setState(() => _reasonError = null);
+                      },
+                      decoration: InputDecoration(labelText: l10n.closeReasonLabel, filled: true, fillColor: Colors.white, errorText: _reasonError, errorMaxLines: 2),
                     ),
                   ],
                 ),

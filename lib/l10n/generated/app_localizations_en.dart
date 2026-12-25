@@ -1606,4 +1606,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String followUpCount(int count, int limit) {
     return 'Follow-ups: $count of $limit';
   }
+
+  @override
+  String get notesAppendOnly =>
+      'Add your note after the existing text; what is already written stays.';
 }

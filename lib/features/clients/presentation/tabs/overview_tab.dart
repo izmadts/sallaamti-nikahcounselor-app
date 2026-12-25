@@ -195,7 +195,12 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
               TextFormField(
                 controller: _nameController,
                 readOnly: _isLocked('name'),
-                decoration: InputDecoration(labelText: l10n.clientNameLabel, suffixIcon: _isLocked('name') ? const Icon(Icons.lock_rounded, size: 18) : null),
+                decoration: InputDecoration(
+                  labelText: l10n.clientNameLabel,
+                  suffixIcon: _isLocked('name') ? const Icon(Icons.lock_rounded, size: 18) : null,
+                  filled: _isLocked('name'),
+                  fillColor: Colors.grey.shade100,
+                ),
                 validator: (v) => (v == null || v.trim().isEmpty) ? l10n.errorGeneric : null,
               ),
               const SizedBox(height: 12),
@@ -229,7 +234,12 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
                 controller: _emailController,
                 readOnly: _isLocked('email'),
                 keyboardType: TextInputType.emailAddress,
-                decoration: InputDecoration(labelText: l10n.clientEmailLabel, suffixIcon: _isLocked('email') ? const Icon(Icons.lock_rounded, size: 18) : null),
+                decoration: InputDecoration(
+                  labelText: l10n.clientEmailLabel,
+                  suffixIcon: _isLocked('email') ? const Icon(Icons.lock_rounded, size: 18) : null,
+                  filled: _isLocked('email'),
+                  fillColor: Colors.grey.shade100,
+                ),
               ),
               const SizedBox(height: 12),
               if (_isLocked('source'))
@@ -237,7 +247,16 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
               else
                 PickerField(label: l10n.clientSourceLabel, value: _source, options: enums.leadSources, onChanged: (v) => setState(() => _source = v)),
               const SizedBox(height: 12),
-              TextFormField(controller: _notesController, decoration: InputDecoration(labelText: l10n.clientNotesLabel), maxLines: 3),
+              // The office's notes stay; a counselor adds after them (server rule, 25 Dec 2026).
+              TextFormField(
+                controller: _notesController,
+                decoration: InputDecoration(
+                  labelText: l10n.clientNotesLabel,
+                  helperText: _locked.isNotEmpty && ((widget.client['notes'] as String?)?.trim().isNotEmpty ?? false) ? l10n.notesAppendOnly : null,
+                  helperMaxLines: 2,
+                ),
+                maxLines: 3,
+              ),
               const SizedBox(height: 16),
               ElevatedButton(
                 onPressed: _saving ? null : _save,
