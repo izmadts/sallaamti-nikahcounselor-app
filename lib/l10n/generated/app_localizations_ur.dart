@@ -1612,4 +1612,90 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get notesAppendOnly =>
       'اپنا نوٹ پہلے سے لکھے ہوئے کے بعد لکھیں؛ جو لکھا ہے وہ رہے گا۔';
+
+  @override
+  String get interestsTabReceived => 'موصول';
+
+  @override
+  String get interestsTabSent => 'کلائنٹس نے بھیجے';
+
+  @override
+  String interestFor(String name) {
+    return '$name کے لیے رشتہ';
+  }
+
+  @override
+  String get interestFrom => 'رشتہ بھیجنے والا';
+
+  @override
+  String interestSentBy(String name) {
+    return '$name نے رشتہ بھیجا';
+  }
+
+  @override
+  String interestAgeCity(String age, String city) {
+    return '$age سال · $city';
+  }
+
+  @override
+  String get interestViewProfile => 'پروفائل دیکھیں';
+
+  @override
+  String get interestOpenClient => 'کلائنٹ کھولیں';
+
+  @override
+  String get interestVerifiedBadge => '✓ تصدیق شدہ';
+
+  @override
+  String get interestAskFamilyHint =>
+      'کلائنٹ یا فیملی سے پوچھ کر ہی قبول یا رد کریں۔';
+
+  @override
+  String interestAcceptConfirmTitle(String name) {
+    return '$name کی طرف سے قبول کریں؟';
+  }
+
+  @override
+  String get interestAcceptConfirmBody =>
+      'کیا کلائنٹ یا فیملی راضی ہے؟ قبول کرنے پر دونوں طرف سرپرست کا رابطہ نمبر کھل جائے گا۔';
+
+  @override
+  String interestDeclineConfirmTitle(String name) {
+    return '$name کی طرف سے رد کریں؟';
+  }
+
+  @override
+  String get interestDeclineConfirmBody =>
+      'کیا کلائنٹ یا فیملی نے انکار کیا ہے؟ دوسری طرف کو اطلاع دی جائے گی۔';
+
+  @override
+  String get interestStatusPending => 'جواب کا انتظار';
+
+  @override
+  String get interestStatusAccepted => 'قبول ہو گیا';
+
+  @override
+  String get interestStatusDeclined => 'رد ہو گیا';
+
+  @override
+  String get interestsSentEmpty =>
+      'پچھلے 60 دن میں آپ کے کلائنٹس نے کوئی رشتہ نہیں بھیجا۔';
+
+  @override
+  String get moreSetPhoto => 'اپنی تصویر لگائیں';
+
+  @override
+  String get moreChangePhoto => 'تصویر بدلیں';
+
+  @override
+  String get morePhotoHint => 'یہ تصویر کلائنٹس اور آفس کو نظر آتی ہے۔';
+
+  @override
+  String get morePhotoCamera => 'تصویر کھینچیں';
+
+  @override
+  String get morePhotoGallery => 'گیلری سے چنیں';
+
+  @override
+  String get morePhotoFailed => 'تصویر اپ لوڈ نہیں ہو سکی، دوبارہ کوشش کریں۔';
 }

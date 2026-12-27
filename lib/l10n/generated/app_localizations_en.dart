@@ -1610,4 +1610,91 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notesAppendOnly =>
       'Add your note after the existing text; what is already written stays.';
+
+  @override
+  String get interestsTabReceived => 'Received';
+
+  @override
+  String get interestsTabSent => 'Sent by my clients';
+
+  @override
+  String interestFor(String name) {
+    return 'Proposal for $name';
+  }
+
+  @override
+  String get interestFrom => 'Interest from';
+
+  @override
+  String interestSentBy(String name) {
+    return '$name sent interest to';
+  }
+
+  @override
+  String interestAgeCity(String age, String city) {
+    return '$age yrs · $city';
+  }
+
+  @override
+  String get interestViewProfile => 'View profile';
+
+  @override
+  String get interestOpenClient => 'Open client';
+
+  @override
+  String get interestVerifiedBadge => '✓ Verified';
+
+  @override
+  String get interestAskFamilyHint =>
+      'Ask the client or family first, then accept or decline.';
+
+  @override
+  String interestAcceptConfirmTitle(String name) {
+    return 'Accept for $name?';
+  }
+
+  @override
+  String get interestAcceptConfirmBody =>
+      'Did the client or family agree? Guardian contact details will open for both sides.';
+
+  @override
+  String interestDeclineConfirmTitle(String name) {
+    return 'Decline for $name?';
+  }
+
+  @override
+  String get interestDeclineConfirmBody =>
+      'Did the client or family say no? The other side will be told.';
+
+  @override
+  String get interestStatusPending => 'Waiting for answer';
+
+  @override
+  String get interestStatusAccepted => 'Accepted';
+
+  @override
+  String get interestStatusDeclined => 'Declined';
+
+  @override
+  String get interestsSentEmpty =>
+      'Your clients sent no interests in the last 60 days.';
+
+  @override
+  String get moreSetPhoto => 'Add your photo';
+
+  @override
+  String get moreChangePhoto => 'Change photo';
+
+  @override
+  String get morePhotoHint => 'Clients and the office see this picture.';
+
+  @override
+  String get morePhotoCamera => 'Take a photo';
+
+  @override
+  String get morePhotoGallery => 'Choose from gallery';
+
+  @override
+  String get morePhotoFailed =>
+      'Could not upload the picture. Please try again.';
 }

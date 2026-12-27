@@ -3055,6 +3055,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add your note after the existing text; what is already written stays.'**
   String get notesAppendOnly;
+
+  /// No description provided for @interestsTabReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get interestsTabReceived;
+
+  /// No description provided for @interestsTabSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent by my clients'**
+  String get interestsTabSent;
+
+  /// No description provided for @interestFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal for {name}'**
+  String interestFor(String name);
+
+  /// No description provided for @interestFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest from'**
+  String get interestFrom;
+
+  /// No description provided for @interestSentBy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent interest to'**
+  String interestSentBy(String name);
+
+  /// No description provided for @interestAgeCity.
+  ///
+  /// In en, this message translates to:
+  /// **'{age} yrs · {city}'**
+  String interestAgeCity(String age, String city);
+
+  /// No description provided for @interestViewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get interestViewProfile;
+
+  /// No description provided for @interestOpenClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Open client'**
+  String get interestOpenClient;
+
+  /// No description provided for @interestVerifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Verified'**
+  String get interestVerifiedBadge;
+
+  /// No description provided for @interestAskFamilyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the client or family first, then accept or decline.'**
+  String get interestAskFamilyHint;
+
+  /// No description provided for @interestAcceptConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept for {name}?'**
+  String interestAcceptConfirmTitle(String name);
+
+  /// No description provided for @interestAcceptConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Did the client or family agree? Guardian contact details will open for both sides.'**
+  String get interestAcceptConfirmBody;
+
+  /// No description provided for @interestDeclineConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline for {name}?'**
+  String interestDeclineConfirmTitle(String name);
+
+  /// No description provided for @interestDeclineConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Did the client or family say no? The other side will be told.'**
+  String get interestDeclineConfirmBody;
+
+  /// No description provided for @interestStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for answer'**
+  String get interestStatusPending;
+
+  /// No description provided for @interestStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get interestStatusAccepted;
+
+  /// No description provided for @interestStatusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get interestStatusDeclined;
+
+  /// No description provided for @interestsSentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your clients sent no interests in the last 60 days.'**
+  String get interestsSentEmpty;
+
+  /// No description provided for @moreSetPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your photo'**
+  String get moreSetPhoto;
+
+  /// No description provided for @moreChangePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get moreChangePhoto;
+
+  /// No description provided for @morePhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Clients and the office see this picture.'**
+  String get morePhotoHint;
+
+  /// No description provided for @morePhotoCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get morePhotoCamera;
+
+  /// No description provided for @morePhotoGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get morePhotoGallery;
+
+  /// No description provided for @morePhotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not upload the picture. Please try again.'**
+  String get morePhotoFailed;
 }
 
 class _AppLocalizationsDelegate
