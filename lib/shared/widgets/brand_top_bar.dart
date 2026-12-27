@@ -77,7 +77,7 @@ class BrandTopBar extends ConsumerWidget implements PreferredSizeWidget {
             child: Stack(
               clipBehavior: Clip.none,
               children: [
-                _AuthAvatar(url: user?.avatarUrl ?? '', name: user?.name ?? ''),
+                AuthAvatar(url: user?.avatarUrl ?? '', name: user?.name ?? ''),
                 Positioned(
                   bottom: -3,
                   right: -3,
@@ -124,16 +124,17 @@ class _CountDot extends StatelessWidget {
 // NetworkImage sent none, got a 401 and left an empty circle (the NC "DP
 // not showing" report, 28 Nov 2026). Falls back to the first letter of
 // their name if there's no picture or it fails to load.
-class _AuthAvatar extends StatefulWidget {
+class AuthAvatar extends StatefulWidget {
   final String url;
   final String name;
-  const _AuthAvatar({required this.url, required this.name});
+  final double radius;
+  const AuthAvatar({super.key, required this.url, required this.name, this.radius = 18});
 
   @override
-  State<_AuthAvatar> createState() => _AuthAvatarState();
+  State<AuthAvatar> createState() => AuthAvatarState();
 }
 
-class _AuthAvatarState extends State<_AuthAvatar> {
+class AuthAvatarState extends State<AuthAvatar> {
   String? _token;
   bool _failed = false;
 
@@ -148,9 +149,9 @@ class _AuthAvatarState extends State<_AuthAvatar> {
   }
 
   @override
-  void didUpdateWidget(_AuthAvatar old) {
-    super.didUpdateWidget(old);
-    if (old.url != widget.url) _failed = false;
+  void didUpdateWidget(AuthAvatar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.url != widget.url) _failed = false;
   }
 
   @override
@@ -159,7 +160,7 @@ class _AuthAvatarState extends State<_AuthAvatar> {
     final fallback = initial.isEmpty ? const Icon(Icons.person, color: Colors.white, size: 20) : Text(initial, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16));
     final canLoad = widget.url.isNotEmpty && !_failed;
     return CircleAvatar(
-      radius: 18,
+      radius: widget.radius,
       backgroundColor: MatchmakerTheme.plumDark,
       backgroundImage: canLoad ? NetworkImage(widget.url, headers: {if (_token != null) 'Authorization': 'Bearer $_token'}) : null,
       onBackgroundImageError: canLoad ? (_, _) => setState(() => _failed = true) : null,

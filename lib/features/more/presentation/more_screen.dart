@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 
+import '../../../core/api/api_exception.dart';
 import '../../../core/state/locale_controller.dart';
 import '../../../core/storage/secure_store.dart';
 import '../../../core/support/representative_contact.dart';
@@ -28,11 +32,7 @@ class MoreScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          if (user != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(user.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-            ),
+          if (user != null) _ProfilePhotoCard(name: user.name, avatarUrl: user.avatarUrl),
           // Help first (owner-approved plan): customer service on WhatsApp,
           // then the guide.
           Card(
@@ -87,6 +87,111 @@ class MoreScreen extends ConsumerWidget {
             onTap: () => ref.read(authControllerProvider.notifier).logout(),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// Owner, 27 Dec 2026: the counselor sets their own picture (DP) here.
+// Without one the server sends the Sallaamti "Nikah Counselor" badge; the
+// application selfie is never used (internal identity check only).
+class _ProfilePhotoCard extends ConsumerStatefulWidget {
+  final String name;
+  final String avatarUrl;
+  const _ProfilePhotoCard({required this.name, required this.avatarUrl});
+
+  @override
+  ConsumerState<_ProfilePhotoCard> createState() => _ProfilePhotoCardState();
+}
+
+class _ProfilePhotoCardState extends ConsumerState<_ProfilePhotoCard> {
+  bool _uploading = false;
+
+  // An uploaded picture is served by /api/v1/avatar/{id}; anything else is
+  // the default badge.
+  bool get _hasOwnPhoto => widget.avatarUrl.contains('/avatar/');
+
+  Future<void> _pick() async {
+    final l10n = AppLocalizations.of(context)!;
+    final source = await showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l10n.morePhotoCamera),
+              onTap: () => Navigator.pop(context, ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.morePhotoGallery),
+              onTap: () => Navigator.pop(context, ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (source == null) return;
+
+    final picked = await ImagePicker().pickImage(source: source, imageQuality: 85, maxWidth: 1024, maxHeight: 1024);
+    if (picked == null || !mounted) return;
+
+    setState(() => _uploading = true);
+    try {
+      final res = await ref.read(apiClientProvider).postMultipart('/profile/avatar', files: {'avatar': File(picked.path)});
+      await ref.read(authControllerProvider.notifier).refreshUser();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(res['message']?.toString() ?? l10n.moreChangePhoto)));
+      }
+    } on ApiException catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.displayMessage)));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.morePhotoFailed)));
+    } finally {
+      if (mounted) setState(() => _uploading = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          children: [
+            Stack(
+              children: [
+                AuthAvatar(key: ValueKey(widget.avatarUrl), url: widget.avatarUrl, name: widget.name, radius: 34),
+                if (_uploading)
+                  const Positioned.fill(
+                    child: CircleAvatar(backgroundColor: Colors.black38, child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))),
+                  ),
+              ],
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(widget.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 2),
+                  Text(l10n.morePhotoHint, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+                  const SizedBox(height: 8),
+                  FilledButton.icon(
+                    style: FilledButton.styleFrom(backgroundColor: MatchmakerTheme.plum, visualDensity: VisualDensity.compact),
+                    onPressed: _uploading ? null : _pick,
+                    icon: const Icon(Icons.photo_camera_outlined, size: 18),
+                    label: Text(_hasOwnPhoto ? l10n.moreChangePhoto : l10n.moreSetPhoto),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

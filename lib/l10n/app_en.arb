@@ -695,5 +695,67 @@
       }
     }
   },
-  "notesAppendOnly": "Add your note after the existing text; what is already written stays."
+  "notesAppendOnly": "Add your note after the existing text; what is already written stays.",
+  "interestsTabReceived": "Received",
+  "interestsTabSent": "Sent by my clients",
+  "interestFor": "Proposal for {name}",
+  "@interestFor": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interestFrom": "Interest from",
+  "interestSentBy": "{name} sent interest to",
+  "@interestSentBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interestAgeCity": "{age} yrs · {city}",
+  "@interestAgeCity": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "interestViewProfile": "View profile",
+  "interestOpenClient": "Open client",
+  "interestVerifiedBadge": "✓ Verified",
+  "interestAskFamilyHint": "Ask the client or family first, then accept or decline.",
+  "interestAcceptConfirmTitle": "Accept for {name}?",
+  "@interestAcceptConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interestAcceptConfirmBody": "Did the client or family agree? Guardian contact details will open for both sides.",
+  "interestDeclineConfirmTitle": "Decline for {name}?",
+  "@interestDeclineConfirmTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interestDeclineConfirmBody": "Did the client or family say no? The other side will be told.",
+  "interestStatusPending": "Waiting for answer",
+  "interestStatusAccepted": "Accepted",
+  "interestStatusDeclined": "Declined",
+  "interestsSentEmpty": "Your clients sent no interests in the last 60 days.",
+  "moreSetPhoto": "Add your photo",
+  "moreChangePhoto": "Change photo",
+  "morePhotoHint": "Clients and the office see this picture.",
+  "morePhotoCamera": "Take a photo",
+  "morePhotoGallery": "Choose from gallery",
+  "morePhotoFailed": "Could not upload the picture. Please try again."
 }
