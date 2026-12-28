@@ -202,6 +202,9 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
                 ),
                 _StatusFilterChip(label: l10n.clientsAll, value: '', selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
                 _StatusFilterChip(label: '⏰ ${l10n.clientsCallsDue}', value: ClientRepository.dueFilter, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
+                // Owner, 28 Dec 2026: today's leads apart from all the old "New" ones.
+                _StatusFilterChip(label: '📥 ${l10n.clientsGivenToday}', value: ClientRepository.todayAssignedFilter, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
+                _StatusFilterChip(label: '🔄 ${l10n.clientsChangedToday}', value: ClientRepository.todayChangedFilter, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
                 for (final s in StatusChip.leadStatuses)
                   _StatusFilterChip(label: StatusChip.leadStatusLabel(l10n, s), value: s, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
               ],

@@ -782,5 +782,25 @@
     }
   },
   "reopenOpenClient": "Open client",
-  "reopenRequestsEmpty": "You have no reopen requests."
+  "reopenRequestsEmpty": "You have no reopen requests.",
+  "attendanceConsentTitle": "How your work is recorded",
+  "attendanceConsentText": "While you work, the app records your activity: Online / Break / Offline, calls and status changes. Office counselors share their location only when they press Online. Nothing is tracked in secret.",
+  "attendanceIUnderstand": "I understand",
+  "attendanceNotNow": "Not now",
+  "attendanceLocationNeeded": "Turn on location so we can check you are at the office, then press Online again.",
+  "attendanceBreakWhy": "Why are you taking a break?",
+  "attendanceYouAreOnline": "You are Online",
+  "attendanceOnlineSub": "Your work time is counting.",
+  "attendanceOnBreak": "On a break",
+  "attendanceYouAreOffline": "You are Offline",
+  "attendanceOfflineSub": "Press Online when you start work.",
+  "attendanceOnline": "Online",
+  "attendanceBreak": "Break",
+  "attendanceOffline": "Offline",
+  "todayLeadsGiven": "Given today",
+  "todayLeadsTouched": "Touched today",
+  "todayVerified": "Verified today",
+  "todayFollowUpsLeft": "Follow-ups left",
+  "clientsGivenToday": "Given today",
+  "clientsChangedToday": "Changed today"
 }

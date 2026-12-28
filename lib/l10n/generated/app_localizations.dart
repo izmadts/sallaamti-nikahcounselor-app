@@ -3265,6 +3265,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have no reopen requests.'**
   String get reopenRequestsEmpty;
+
+  /// No description provided for @attendanceConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How your work is recorded'**
+  String get attendanceConsentTitle;
+
+  /// No description provided for @attendanceConsentText.
+  ///
+  /// In en, this message translates to:
+  /// **'While you work, the app records your activity: Online / Break / Offline, calls and status changes. Office counselors share their location only when they press Online. Nothing is tracked in secret.'**
+  String get attendanceConsentText;
+
+  /// No description provided for @attendanceIUnderstand.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand'**
+  String get attendanceIUnderstand;
+
+  /// No description provided for @attendanceNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get attendanceNotNow;
+
+  /// No description provided for @attendanceLocationNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location so we can check you are at the office, then press Online again.'**
+  String get attendanceLocationNeeded;
+
+  /// No description provided for @attendanceBreakWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you taking a break?'**
+  String get attendanceBreakWhy;
+
+  /// No description provided for @attendanceYouAreOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are Online'**
+  String get attendanceYouAreOnline;
+
+  /// No description provided for @attendanceOnlineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work time is counting.'**
+  String get attendanceOnlineSub;
+
+  /// No description provided for @attendanceOnBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'On a break'**
+  String get attendanceOnBreak;
+
+  /// No description provided for @attendanceYouAreOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are Offline'**
+  String get attendanceYouAreOffline;
+
+  /// No description provided for @attendanceOfflineSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Online when you start work.'**
+  String get attendanceOfflineSub;
+
+  /// No description provided for @attendanceOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get attendanceOnline;
+
+  /// No description provided for @attendanceBreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Break'**
+  String get attendanceBreak;
+
+  /// No description provided for @attendanceOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get attendanceOffline;
+
+  /// No description provided for @todayLeadsGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Given today'**
+  String get todayLeadsGiven;
+
+  /// No description provided for @todayLeadsTouched.
+  ///
+  /// In en, this message translates to:
+  /// **'Touched today'**
+  String get todayLeadsTouched;
+
+  /// No description provided for @todayVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified today'**
+  String get todayVerified;
+
+  /// No description provided for @todayFollowUpsLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow-ups left'**
+  String get todayFollowUpsLeft;
+
+  /// No description provided for @clientsGivenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Given today'**
+  String get clientsGivenToday;
+
+  /// No description provided for @clientsChangedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed today'**
+  String get clientsChangedToday;
 }
 
 class _AppLocalizationsDelegate

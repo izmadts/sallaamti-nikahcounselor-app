@@ -1736,4 +1736,66 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get reopenRequestsEmpty => 'آپ کی کوئی ری اوپن درخواست نہیں۔';
+
+  @override
+  String get attendanceConsentTitle => 'آپ کے کام کا ریکارڈ کیسے رکھا جاتا ہے';
+
+  @override
+  String get attendanceConsentText =>
+      'کام کے وقت ایپ آپ کی ایکٹیویٹی ریکارڈ کرتی ہے: آن لائن / وقفہ / آف لائن، کالز اور اسٹیٹس کی تبدیلی۔ دفتر والے کونسلر کی لوکیشن صرف آن لائن دباتے وقت لی جاتی ہے۔ چھپی ہوئی ٹریکنگ بالکل نہیں۔';
+
+  @override
+  String get attendanceIUnderstand => 'میں سمجھ گیا/گئی';
+
+  @override
+  String get attendanceNotNow => 'ابھی نہیں';
+
+  @override
+  String get attendanceLocationNeeded =>
+      'لوکیشن آن کریں تاکہ پتا چلے آپ دفتر میں ہیں، پھر دوبارہ آن لائن دبائیں۔';
+
+  @override
+  String get attendanceBreakWhy => 'وقفہ کس لیے؟';
+
+  @override
+  String get attendanceYouAreOnline => 'آپ آن لائن ہیں';
+
+  @override
+  String get attendanceOnlineSub => 'آپ کے کام کا وقت گنا جا رہا ہے۔';
+
+  @override
+  String get attendanceOnBreak => 'وقفے پر';
+
+  @override
+  String get attendanceYouAreOffline => 'آپ آف لائن ہیں';
+
+  @override
+  String get attendanceOfflineSub => 'کام شروع کرتے وقت آن لائن دبائیں۔';
+
+  @override
+  String get attendanceOnline => 'آن لائن';
+
+  @override
+  String get attendanceBreak => 'وقفہ';
+
+  @override
+  String get attendanceOffline => 'آف لائن';
+
+  @override
+  String get todayLeadsGiven => 'آج ملی';
+
+  @override
+  String get todayLeadsTouched => 'آج کام کیا';
+
+  @override
+  String get todayVerified => 'آج ویریفائیڈ';
+
+  @override
+  String get todayFollowUpsLeft => 'باقی فالو اپ';
+
+  @override
+  String get clientsGivenToday => 'آج ملی';
+
+  @override
+  String get clientsChangedToday => 'آج بدلی';
 }

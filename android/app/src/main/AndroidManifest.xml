@@ -3,6 +3,11 @@
          requestPermission() call — declaring it here is what makes that
          request possible at all. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- NC attendance (28 Dec 2026): an office counselor's location is read
+         once, in the foreground, when they press Online (office check).
+         Never in the background. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <application
         android:label="Nikah Counselor"
         android:name="${applicationName}"

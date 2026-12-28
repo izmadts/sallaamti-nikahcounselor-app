@@ -30,6 +30,7 @@ dependencies:
   # the force-update check (AppVersionChecker).
   package_info_plus: ^8.3.0
   in_app_update: ^5.0.0
+  geolocator: ^14.0.2
 
 dev_dependencies:
   flutter_test:

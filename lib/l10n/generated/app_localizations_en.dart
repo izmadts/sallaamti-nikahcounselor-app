@@ -1735,4 +1735,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reopenRequestsEmpty => 'You have no reopen requests.';
+
+  @override
+  String get attendanceConsentTitle => 'How your work is recorded';
+
+  @override
+  String get attendanceConsentText =>
+      'While you work, the app records your activity: Online / Break / Offline, calls and status changes. Office counselors share their location only when they press Online. Nothing is tracked in secret.';
+
+  @override
+  String get attendanceIUnderstand => 'I understand';
+
+  @override
+  String get attendanceNotNow => 'Not now';
+
+  @override
+  String get attendanceLocationNeeded =>
+      'Turn on location so we can check you are at the office, then press Online again.';
+
+  @override
+  String get attendanceBreakWhy => 'Why are you taking a break?';
+
+  @override
+  String get attendanceYouAreOnline => 'You are Online';
+
+  @override
+  String get attendanceOnlineSub => 'Your work time is counting.';
+
+  @override
+  String get attendanceOnBreak => 'On a break';
+
+  @override
+  String get attendanceYouAreOffline => 'You are Offline';
+
+  @override
+  String get attendanceOfflineSub => 'Press Online when you start work.';
+
+  @override
+  String get attendanceOnline => 'Online';
+
+  @override
+  String get attendanceBreak => 'Break';
+
+  @override
+  String get attendanceOffline => 'Offline';
+
+  @override
+  String get todayLeadsGiven => 'Given today';
+
+  @override
+  String get todayLeadsTouched => 'Touched today';
+
+  @override
+  String get todayVerified => 'Verified today';
+
+  @override
+  String get todayFollowUpsLeft => 'Follow-ups left';
+
+  @override
+  String get clientsGivenToday => 'Given today';
+
+  @override
+  String get clientsChangedToday => 'Changed today';
 }

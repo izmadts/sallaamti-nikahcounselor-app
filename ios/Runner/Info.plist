@@ -68,5 +68,7 @@
 		</array>
 		<key>UIStatusBarHidden</key>
 		<false/>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Office counselors share their location once, when they press Online, to check they are at the office.</string>
 	</dict>
 </plist>

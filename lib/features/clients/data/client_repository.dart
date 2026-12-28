@@ -12,6 +12,9 @@ class ClientRepository {
   static const dueFilter = '__due';
   static const registeredFilter = '__registered';
   static const activeBatchesFilter = '__active_batches';
+  // Owner, 28 Dec 2026: given to me today / status changed today.
+  static const todayAssignedFilter = '__today_assigned';
+  static const todayChangedFilter = '__today_changed';
 
   // My requests to reopen a closed lead, with the admin's answer (28 Dec 2026).
   Future<Map<String, dynamic>> reopenRequests() => _client.get('/matchmaker/reopen-requests');
@@ -21,6 +24,8 @@ class ClientRepository {
         if (status == dueFilter) 'due': 1
         else if (status == registeredFilter) 'registered': 1
         else if (status == activeBatchesFilter) 'active_batches': 1
+        else if (status == todayAssignedFilter) 'today': 'assigned'
+        else if (status == todayChangedFilter) 'today': 'changed'
         else if (status != null && status.isNotEmpty) 'status': status,
         if (search != null && search.isNotEmpty) 'search': search,
         'page': page,

@@ -9,6 +9,7 @@ import 'core/update/play_in_app_update.dart';
 import 'core/router/app_router.dart';
 import 'core/state/locale_controller.dart';
 import 'core/theme/matchmaker_theme.dart';
+import 'features/attendance/state/attendance_providers.dart';
 import 'l10n/generated/app_localizations.dart';
 
 Future<void> main() async {
@@ -25,6 +26,8 @@ class MatchmakerApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    // Keeps the attendance activity tracker alive for the whole app (28 Dec 2026).
+    ref.watch(activityTrackerProvider);
     final locale = ref.watch(localeControllerProvider);
 
     return MaterialApp.router(

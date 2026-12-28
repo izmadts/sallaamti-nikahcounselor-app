@@ -29,6 +29,8 @@ String? resolveNotificationRoute({String? url, String? type, Map<String, dynamic
   }
   // Daily "finish your leads" nudge (leads:remind-counselors, 25 Dec 2026).
   if (type == 'leads_batch_assigned' || type == 'leads_reminder') return '/clients';
+  // 'Are you still working?' (NC attendance, 28 Dec 2026): back to Today.
+  if (type == 'nc_inactivity') return '/dashboard';
   if (type == 'commission_earned') return '/commission';
   if (type == 'level_promoted') return '/performance';
   if (type == 'counselor_certified' || type == 'training_assessment_passed') return '/dashboard';

@@ -11,6 +11,8 @@ import '../../../shared/widgets/brand_top_bar.dart';
 import '../../../shared/widgets/first_visit_coach.dart';
 import '../../../shared/widgets/step_help.dart';
 import '../../../shared/widgets/verification_status.dart';
+import '../../attendance/presentation/presence_card.dart';
+import '../../attendance/state/attendance_providers.dart';
 import '../../auth/state/auth_controller.dart';
 import '../../guide/domain/step_help_content.dart';
 import '../../../core/api/api_exception.dart';
@@ -35,7 +37,10 @@ class DashboardScreen extends ConsumerWidget {
     return Scaffold(
       appBar: const BrandTopBar(),
       body: RefreshIndicator(
-        onRefresh: () => ref.refresh(dashboardProvider.future),
+        onRefresh: () {
+          ref.invalidate(presenceProvider);
+          return ref.refresh(dashboardProvider.future);
+        },
         child: AsyncValueView(
           loading: async.isLoading,
           error: async.error,
@@ -48,6 +53,8 @@ class DashboardScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             children: [
               KeyedSubtree(key: keys[0], child: const StepHelpStrip(step: HelpStep.today)),
+              // Online / Break / Offline and today's figures (28 Dec 2026).
+              const PresenceCard(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                 child: Text(
