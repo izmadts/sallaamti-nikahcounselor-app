@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 
@@ -10,7 +11,15 @@ import '../../l10n/generated/app_localizations.dart';
 class LeadFacts extends StatelessWidget {
   final Map<String, dynamic> client;
   final bool full;
-  const LeadFacts({super.key, required this.client, this.full = false});
+  // The "make / complete profile" button next to the stage tag.
+  final bool profileButton;
+  const LeadFacts({super.key, required this.client, this.full = false, this.profileButton = true});
+
+  static Color _hex(String? hex, Color fallback) {
+    final h = (hex ?? '').replaceFirst('#', '');
+    final v = h.length == 6 ? int.tryParse(h, radix: 16) : null;
+    return v == null ? fallback : Color(0xFF000000 | v);
+  }
 
   static String _date(String? iso) {
     final d = iso == null ? null : DateTime.tryParse(iso)?.toLocal();
@@ -26,6 +35,12 @@ class LeadFacts extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final facts = Map<String, dynamic>.from(f);
     final profile = facts['profile'] is Map ? Map<String, dynamic>.from(facts['profile'] as Map) : null;
+
+    // Owner, 28 Dec 2026: where the client is, one clear tag (server: Lead::clientStage).
+    final stage = facts['stage'] is Map ? Map<String, dynamic>.from(facts['stage'] as Map) : null;
+    final stageKey = stage?['key'] as String?;
+    final makeProfile = stageKey == 'no_account' || stageKey == 'account';
+    final completeProfile = stageKey == 'making_profile' || stageKey == 'fee_pending' || stageKey == 'rejected';
 
     final chips = <Widget>[
       if (profile == null) _chip(l10n.factsNoProfile, Colors.grey.shade200, Colors.grey.shade800),
@@ -63,6 +78,39 @@ class LeadFacts extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (stage != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    decoration: BoxDecoration(color: _hex(stage['bg'] as String?, Colors.grey.shade200), borderRadius: BorderRadius.circular(20)),
+                    child: Text(
+                      '${stage['icon'] ?? ''} ${stage['label'] ?? ''}${stage['percent'] != null ? ' · ${stage['percent']}%' : ''}',
+                      style: TextStyle(color: _hex(stage['fg'] as String?, Colors.black87), fontWeight: FontWeight.w800, fontSize: 12),
+                    ),
+                  ),
+                  if (profileButton && (makeProfile || completeProfile))
+                    SizedBox(
+                      height: 30,
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: makeProfile ? const Color(0xFFBE185D) : const Color(0xFFD97706),
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                        ),
+                        icon: Icon(makeProfile ? Icons.person_add_alt_1_rounded : Icons.edit_note_rounded, size: 16),
+                        label: Text(makeProfile ? l10n.factsMakeProfile : l10n.factsCompleteProfile),
+                        onPressed: () => context.push('/clients/${client['id']}/profile'),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           Wrap(spacing: 4, runSpacing: 4, children: chips),
           if (place.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 3), child: Text('📍 $place', style: small)),
           if (made.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 2), child: Text(made, style: small)),

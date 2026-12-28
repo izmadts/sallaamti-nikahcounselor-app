@@ -647,5 +647,7 @@
   "factsProposalSent": "پروپوزل بھیج دیا",
   "factsShortlisted": "شارٹ لسٹ ({n})",
   "factsRequirementsSet": "پسند لکھ دی",
-  "factsGivenOn": "ملی {date}"
+  "factsGivenOn": "ملی {date}",
+  "factsMakeProfile": "پروفائل بنائیں",
+  "factsCompleteProfile": "پروفائل مکمل کریں"
 }

@@ -3673,6 +3673,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'given {date}'**
   String factsGivenOn(String date);
+
+  /// No description provided for @factsMakeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Make profile'**
+  String get factsMakeProfile;
+
+  /// No description provided for @factsCompleteProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete profile'**
+  String get factsCompleteProfile;
 }
 
 class _AppLocalizationsDelegate

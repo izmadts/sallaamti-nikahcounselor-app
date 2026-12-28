@@ -1965,4 +1965,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String factsGivenOn(String date) {
     return 'given $date';
   }
+
+  @override
+  String get factsMakeProfile => 'Make profile';
+
+  @override
+  String get factsCompleteProfile => 'Complete profile';
 }

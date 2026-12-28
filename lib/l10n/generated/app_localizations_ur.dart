@@ -1966,4 +1966,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String factsGivenOn(String date) {
     return 'ملی $date';
   }
+
+  @override
+  String get factsMakeProfile => 'پروفائل بنائیں';
+
+  @override
+  String get factsCompleteProfile => 'پروفائل مکمل کریں';
 }

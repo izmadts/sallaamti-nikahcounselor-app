@@ -32,6 +32,7 @@ void main() {
       'source': 'facebook',
       'created_at': '2026-12-28T10:00:00+05:00',
       'facts': {
+        'stage': {'key': 'account', 'icon': '👤', 'label': 'Account made, no profile yet', 'bg': '#cffafe', 'fg': '#155e75', 'percent': null},
         'profile': {'id': 12, 'fee_due': false, 'fee_sent': true},
         'city': 'Multan',
         'who': 'Beti',
@@ -41,6 +42,8 @@ void main() {
         'shortlisted': 3,
       },
     })));
+    expect(find.textContaining('Account made, no profile yet'), findsOneWidget);
+    expect(find.text('Make profile'), findsOneWidget);
     expect(find.textContaining('Fee sent'), findsOneWidget);
     expect(find.textContaining('Shortlisted (3)'), findsOneWidget);
     expect(find.textContaining('Multan · Beti · Facebook'), findsOneWidget);

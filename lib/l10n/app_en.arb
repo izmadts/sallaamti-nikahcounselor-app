@@ -899,5 +899,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "factsMakeProfile": "Make profile",
+  "factsCompleteProfile": "Complete profile"
 }
