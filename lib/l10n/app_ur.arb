@@ -633,5 +633,19 @@
   "verifyPaymentNotConfirmed": "فیس ابھی کنفرم نہیں ہوئی",
   "verifyDuplicateReceipt": "یہی رسید یا ٹرانزیکشن آئی ڈی کسی اور پروفائل پر بھی ہے۔",
   "verifySave": "محفوظ کریں",
-  "verifySaved": "محفوظ ہو گیا"
+  "verifySaved": "محفوظ ہو گیا",
+  "closeReasonWrongNumber": "غلط نمبر",
+  "closeReasonNotInterested": "دلچسپی نہیں",
+  "closeReasonNoAnswer": "فون ہمیشہ بند / جواب نہیں",
+  "closeReasonMarried": "پہلے ہی شادی / رشتہ ہو گیا",
+  "factsNoProfile": "ابھی پروفائل نہیں",
+  "factsProfileDeleted": "پروفائل حذف",
+  "factsFeeDue": "فیس باقی",
+  "factsFeeSent": "فیس بھیج دی، ایڈمن چیک کر رہا ہے",
+  "factsPackagePaymentSent": "پیکج کی ادائیگی بھیج دی",
+  "factsMatched": "رشتہ طے",
+  "factsProposalSent": "پروپوزل بھیج دیا",
+  "factsShortlisted": "شارٹ لسٹ ({n})",
+  "factsRequirementsSet": "پسند لکھ دی",
+  "factsGivenOn": "ملی {date}"
 }

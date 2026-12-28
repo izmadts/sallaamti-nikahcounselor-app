@@ -871,5 +871,33 @@
   "verifyPaymentNotConfirmed": "Payment not confirmed yet",
   "verifyDuplicateReceipt": "This receipt or transaction ID is also on another profile.",
   "verifySave": "Save",
-  "verifySaved": "Saved"
+  "verifySaved": "Saved",
+  "closeReasonWrongNumber": "Wrong number",
+  "closeReasonNotInterested": "Not interested",
+  "closeReasonNoAnswer": "Phone always off / no answer",
+  "closeReasonMarried": "Already married / rishta done",
+  "factsNoProfile": "No profile yet",
+  "factsProfileDeleted": "Profile deleted",
+  "factsFeeDue": "Fee due",
+  "factsFeeSent": "Fee sent, admin checking",
+  "factsPackagePaymentSent": "Package payment sent",
+  "factsMatched": "Matched",
+  "factsProposalSent": "Proposal sent",
+  "factsShortlisted": "Shortlisted ({n})",
+  "@factsShortlisted": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "factsRequirementsSet": "Requirements set",
+  "factsGivenOn": "given {date}",
+  "@factsGivenOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

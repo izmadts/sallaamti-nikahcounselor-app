@@ -17,6 +17,7 @@ import '../../../../shared/widgets/phone_actions.dart';
 import '../../../../shared/widgets/picker_field.dart';
 import '../../../../shared/widgets/journey_road.dart';
 import '../../../../shared/widgets/status_chip.dart';
+import '../../../../shared/widgets/lead_facts.dart';
 import '../../../../shared/widgets/verification_status.dart';
 import '../lead_follow_up.dart';
 import '../../state/client_detail_provider.dart';
@@ -130,6 +131,12 @@ class _OverviewTabState extends ConsumerState<OverviewTab> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               InlineErrorBanner(message: _error),
+              // The admin's lead facts (29 Dec 2026).
+              if (widget.client['facts'] is Map)
+                Card(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  child: Padding(padding: const EdgeInsets.all(12), child: LeadFacts(client: widget.client, full: true)),
+                ),
               if ((widget.client['phone'] as String?)?.isNotEmpty ?? false)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 12),

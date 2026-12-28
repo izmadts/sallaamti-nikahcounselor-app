@@ -12,11 +12,12 @@ class StatusChip extends StatelessWidget {
   const StatusChip({super.key, required this.label, required this.color, this.filled = false});
 
   // The owner's lead statuses, in order (21 Nov 2026; Contacted, No
-  // WhatsApp, Not Interested and Wrong Number added 30 Nov 2026).
-  // 'contacted' is shown as Follow-up; 'reached' is Contacted.
+  // WhatsApp added 30 Nov 2026). 'contacted' is shown as Follow-up;
+  // 'reached' is Contacted. Not Interested and Wrong Number were removed on
+  // 29 Dec 2026 (Closed + a reason); old leads may still show their label.
   static const leadStatuses = [
     'new', 'reached', 'contacted', 'no_whatsapp', 'account_registered',
-    'pending_payment', 'verified', 'not_interested', 'number_not_valid', 'closed',
+    'pending_payment', 'verified', 'closed',
   ];
 
   // Display label only — the stored status value is never translated.

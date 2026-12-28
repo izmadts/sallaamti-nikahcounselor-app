@@ -1920,4 +1920,50 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get verifySaved => 'محفوظ ہو گیا';
+
+  @override
+  String get closeReasonWrongNumber => 'غلط نمبر';
+
+  @override
+  String get closeReasonNotInterested => 'دلچسپی نہیں';
+
+  @override
+  String get closeReasonNoAnswer => 'فون ہمیشہ بند / جواب نہیں';
+
+  @override
+  String get closeReasonMarried => 'پہلے ہی شادی / رشتہ ہو گیا';
+
+  @override
+  String get factsNoProfile => 'ابھی پروفائل نہیں';
+
+  @override
+  String get factsProfileDeleted => 'پروفائل حذف';
+
+  @override
+  String get factsFeeDue => 'فیس باقی';
+
+  @override
+  String get factsFeeSent => 'فیس بھیج دی، ایڈمن چیک کر رہا ہے';
+
+  @override
+  String get factsPackagePaymentSent => 'پیکج کی ادائیگی بھیج دی';
+
+  @override
+  String get factsMatched => 'رشتہ طے';
+
+  @override
+  String get factsProposalSent => 'پروپوزل بھیج دیا';
+
+  @override
+  String factsShortlisted(int n) {
+    return 'شارٹ لسٹ ($n)';
+  }
+
+  @override
+  String get factsRequirementsSet => 'پسند لکھ دی';
+
+  @override
+  String factsGivenOn(String date) {
+    return 'ملی $date';
+  }
 }

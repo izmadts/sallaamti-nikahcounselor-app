@@ -8,6 +8,7 @@ import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/phone_actions.dart';
 import '../../../shared/widgets/status_chip.dart';
+import '../../../shared/widgets/lead_facts.dart';
 import '../../../shared/widgets/verification_status.dart';
 import '../../dashboard/data/dashboard_repository.dart';
 import '../data/client_repository.dart';
@@ -195,6 +196,8 @@ class LeadCard extends ConsumerWidget {
                           padding: const EdgeInsets.only(top: 2),
                           child: Text(l10n.profileNumber(profileId.toString()), style: TextStyle(color: Colors.grey.shade700, fontSize: 12)),
                         ),
+                      // The admin's lead facts (29 Dec 2026).
+                      LeadFacts(client: client),
                       const SizedBox(height: 6),
                       Wrap(
                         spacing: 6,
@@ -413,6 +416,24 @@ class _QuickUpdateSheetState extends ConsumerState<_QuickUpdateSheet> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text('🔒 ${l10n.closeNeedsApproval}', style: TextStyle(color: Colors.orange.shade900, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 8),
+                    // Wrong Number / Not Interested are reasons now, not statuses (29 Dec 2026).
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        for (final r in [l10n.closeReasonWrongNumber, l10n.closeReasonNotInterested, l10n.closeReasonNoAnswer, l10n.closeReasonMarried])
+                          ActionChip(
+                            label: Text(r, style: TextStyle(color: Colors.orange.shade900, fontWeight: FontWeight.w700)),
+                            backgroundColor: Colors.white,
+                            side: BorderSide(color: Colors.orange.shade300),
+                            onPressed: () => setState(() {
+                              _reason.text = r;
+                              _reasonError = null;
+                            }),
+                          ),
+                      ],
+                    ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: _reason,

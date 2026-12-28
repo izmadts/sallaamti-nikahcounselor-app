@@ -1919,4 +1919,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifySaved => 'Saved';
+
+  @override
+  String get closeReasonWrongNumber => 'Wrong number';
+
+  @override
+  String get closeReasonNotInterested => 'Not interested';
+
+  @override
+  String get closeReasonNoAnswer => 'Phone always off / no answer';
+
+  @override
+  String get closeReasonMarried => 'Already married / rishta done';
+
+  @override
+  String get factsNoProfile => 'No profile yet';
+
+  @override
+  String get factsProfileDeleted => 'Profile deleted';
+
+  @override
+  String get factsFeeDue => 'Fee due';
+
+  @override
+  String get factsFeeSent => 'Fee sent, admin checking';
+
+  @override
+  String get factsPackagePaymentSent => 'Package payment sent';
+
+  @override
+  String get factsMatched => 'Matched';
+
+  @override
+  String get factsProposalSent => 'Proposal sent';
+
+  @override
+  String factsShortlisted(int n) {
+    return 'Shortlisted ($n)';
+  }
+
+  @override
+  String get factsRequirementsSet => 'Requirements set';
+
+  @override
+  String factsGivenOn(String date) {
+    return 'given $date';
+  }
 }

@@ -3589,6 +3589,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved'**
   String get verifySaved;
+
+  /// No description provided for @closeReasonWrongNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong number'**
+  String get closeReasonWrongNumber;
+
+  /// No description provided for @closeReasonNotInterested.
+  ///
+  /// In en, this message translates to:
+  /// **'Not interested'**
+  String get closeReasonNotInterested;
+
+  /// No description provided for @closeReasonNoAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone always off / no answer'**
+  String get closeReasonNoAnswer;
+
+  /// No description provided for @closeReasonMarried.
+  ///
+  /// In en, this message translates to:
+  /// **'Already married / rishta done'**
+  String get closeReasonMarried;
+
+  /// No description provided for @factsNoProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'No profile yet'**
+  String get factsNoProfile;
+
+  /// No description provided for @factsProfileDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile deleted'**
+  String get factsProfileDeleted;
+
+  /// No description provided for @factsFeeDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee due'**
+  String get factsFeeDue;
+
+  /// No description provided for @factsFeeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee sent, admin checking'**
+  String get factsFeeSent;
+
+  /// No description provided for @factsPackagePaymentSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Package payment sent'**
+  String get factsPackagePaymentSent;
+
+  /// No description provided for @factsMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get factsMatched;
+
+  /// No description provided for @factsProposalSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposal sent'**
+  String get factsProposalSent;
+
+  /// No description provided for @factsShortlisted.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortlisted ({n})'**
+  String factsShortlisted(int n);
+
+  /// No description provided for @factsRequirementsSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Requirements set'**
+  String get factsRequirementsSet;
+
+  /// No description provided for @factsGivenOn.
+  ///
+  /// In en, this message translates to:
+  /// **'given {date}'**
+  String factsGivenOn(String date);
 }
 
 class _AppLocalizationsDelegate
