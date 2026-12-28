@@ -21,6 +21,12 @@ String? resolveNotificationRoute({String? url, String? type, Map<String, dynamic
     final leadId = int.tryParse(data['lead_id']?.toString() ?? '');
     if (leadId != null) return '/clients/$leadId';
   }
+  // Admin's answer on a reopen request (28 Dec 2026): approved opens the
+  // client, not approved opens the list with the admin's note.
+  if (type == 'lead_reopen_decided') {
+    final leadId = int.tryParse(data['lead_id']?.toString() ?? '');
+    return data['state'] == 'approved' && leadId != null ? '/clients/$leadId' : '/reopen-requests';
+  }
   // Daily "finish your leads" nudge (leads:remind-counselors, 25 Dec 2026).
   if (type == 'leads_batch_assigned' || type == 'leads_reminder') return '/clients';
   if (type == 'commission_earned') return '/commission';

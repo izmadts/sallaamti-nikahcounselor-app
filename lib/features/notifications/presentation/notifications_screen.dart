@@ -20,6 +20,7 @@ class NotificationsScreen extends ConsumerWidget {
   IconData _iconFor(String? type) {
     return switch (type) {
       'lead_assigned' => Icons.person_add_alt_1,
+      'lead_reopen_decided' => Icons.lock_open_rounded,
       'consent_responded' => Icons.fact_check_outlined,
       'mutual_interest' => Icons.favorite,
       'proposal_responded' => Icons.mail_outline,

@@ -1698,4 +1698,42 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get morePhotoFailed => 'تصویر اپ لوڈ نہیں ہو سکی، دوبارہ کوشش کریں۔';
+
+  @override
+  String get reopenRequestsTitle => 'میری ری اوپن درخواستیں';
+
+  @override
+  String get reopenRequestsHint =>
+      'بند کلائنٹس جنہیں دوبارہ کھولنے کی آپ نے درخواست کی، اور ایڈمن کا جواب (پچھلے 60 دن)۔';
+
+  @override
+  String get reopenRequestsChip => 'ری اوپن درخواستیں';
+
+  @override
+  String get reopenStatePending => 'ایڈمن کے جواب کا انتظار';
+
+  @override
+  String get reopenStateApproved => 'منظور';
+
+  @override
+  String get reopenStateRejected => 'منظور نہیں ہوئی';
+
+  @override
+  String get reopenStateCancelled => 'بند';
+
+  @override
+  String reopenAdminNote(String note) {
+    return 'ایڈمن: $note';
+  }
+
+  @override
+  String reopenAskedOn(String date) {
+    return 'درخواست: $date';
+  }
+
+  @override
+  String get reopenOpenClient => 'کلائنٹ کھولیں';
+
+  @override
+  String get reopenRequestsEmpty => 'آپ کی کوئی ری اوپن درخواست نہیں۔';
 }

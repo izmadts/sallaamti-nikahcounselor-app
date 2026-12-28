@@ -35,6 +35,9 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
   String _source = 'manual';
   bool _submitting = false;
   String? _error;
+  // The number belongs to someone else's closed lead: a reopen request went
+  // to the admin (28 Dec 2026), so offer the list of my requests.
+  bool _reopenRequested = false;
 
   @override
   void dispose() {
@@ -68,7 +71,12 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
       final client = Map<String, dynamic>.from(data['client'] as Map);
       context.pushReplacement('/clients/${client['id']}');
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = e.displayMessage);
+      if (mounted) {
+        setState(() {
+          _error = e.displayMessage;
+          _reopenRequested = e.fieldErrors.containsKey('reopen_requested');
+        });
+      }
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -111,6 +119,16 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 InlineErrorBanner(message: _error),
+                if (_error != null && _reopenRequested)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: FilledButton.icon(
+                      style: FilledButton.styleFrom(backgroundColor: const Color(0xFFD97706)),
+                      onPressed: () => context.push('/reopen-requests'),
+                      icon: const Icon(Icons.lock_open_rounded, size: 18),
+                      label: Text(l10n.reopenRequestsTitle),
+                    ),
+                  ),
                 TextFormField(
                   controller: _nameController,
                   style: const TextStyle(fontSize: 18),

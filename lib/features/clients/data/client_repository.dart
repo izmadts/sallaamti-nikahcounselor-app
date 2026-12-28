@@ -13,6 +13,9 @@ class ClientRepository {
   static const registeredFilter = '__registered';
   static const activeBatchesFilter = '__active_batches';
 
+  // My requests to reopen a closed lead, with the admin's answer (28 Dec 2026).
+  Future<Map<String, dynamic>> reopenRequests() => _client.get('/matchmaker/reopen-requests');
+
   Future<Map<String, dynamic>> index({String? status, String? search, int page = 1}) =>
       _client.get('/matchmaker/clients', query: {
         if (status == dueFilter) 'due': 1

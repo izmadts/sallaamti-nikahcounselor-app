@@ -757,5 +757,30 @@
   "morePhotoHint": "Clients and the office see this picture.",
   "morePhotoCamera": "Take a photo",
   "morePhotoGallery": "Choose from gallery",
-  "morePhotoFailed": "Could not upload the picture. Please try again."
+  "morePhotoFailed": "Could not upload the picture. Please try again.",
+  "reopenRequestsTitle": "My reopen requests",
+  "reopenRequestsHint": "Closed clients you asked to reopen, and the admin's answer (last 60 days).",
+  "reopenRequestsChip": "Reopen requests",
+  "reopenStatePending": "Waiting for the admin",
+  "reopenStateApproved": "Approved",
+  "reopenStateRejected": "Not approved",
+  "reopenStateCancelled": "Closed",
+  "reopenAdminNote": "Admin: {note}",
+  "@reopenAdminNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "reopenAskedOn": "Asked {date}",
+  "@reopenAskedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reopenOpenClient": "Open client",
+  "reopenRequestsEmpty": "You have no reopen requests."
 }

@@ -568,5 +568,16 @@
   "morePhotoHint": "یہ تصویر کلائنٹس اور آفس کو نظر آتی ہے۔",
   "morePhotoCamera": "تصویر کھینچیں",
   "morePhotoGallery": "گیلری سے چنیں",
-  "morePhotoFailed": "تصویر اپ لوڈ نہیں ہو سکی، دوبارہ کوشش کریں۔"
+  "morePhotoFailed": "تصویر اپ لوڈ نہیں ہو سکی، دوبارہ کوشش کریں۔",
+  "reopenRequestsTitle": "میری ری اوپن درخواستیں",
+  "reopenRequestsHint": "بند کلائنٹس جنہیں دوبارہ کھولنے کی آپ نے درخواست کی، اور ایڈمن کا جواب (پچھلے 60 دن)۔",
+  "reopenRequestsChip": "ری اوپن درخواستیں",
+  "reopenStatePending": "ایڈمن کے جواب کا انتظار",
+  "reopenStateApproved": "منظور",
+  "reopenStateRejected": "منظور نہیں ہوئی",
+  "reopenStateCancelled": "بند",
+  "reopenAdminNote": "ایڈمن: {note}",
+  "reopenAskedOn": "درخواست: {date}",
+  "reopenOpenClient": "کلائنٹ کھولیں",
+  "reopenRequestsEmpty": "آپ کی کوئی ری اوپن درخواست نہیں۔"
 }

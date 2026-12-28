@@ -189,6 +189,17 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 12),
               children: [
+                // My reopen requests (28 Dec 2026): opens the list, not a filter.
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 6),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.lock_open_rounded, size: 16, color: Colors.white),
+                    label: Text(l10n.reopenRequestsChip, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                    backgroundColor: const Color(0xFFD97706),
+                    side: BorderSide.none,
+                    onPressed: () => context.push('/reopen-requests'),
+                  ),
+                ),
                 _StatusFilterChip(label: l10n.clientsAll, value: '', selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
                 _StatusFilterChip(label: '⏰ ${l10n.clientsCallsDue}', value: ClientRepository.dueFilter, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
                 for (final s in StatusChip.leadStatuses)

@@ -1697,4 +1697,42 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get morePhotoFailed =>
       'Could not upload the picture. Please try again.';
+
+  @override
+  String get reopenRequestsTitle => 'My reopen requests';
+
+  @override
+  String get reopenRequestsHint =>
+      'Closed clients you asked to reopen, and the admin\'s answer (last 60 days).';
+
+  @override
+  String get reopenRequestsChip => 'Reopen requests';
+
+  @override
+  String get reopenStatePending => 'Waiting for the admin';
+
+  @override
+  String get reopenStateApproved => 'Approved';
+
+  @override
+  String get reopenStateRejected => 'Not approved';
+
+  @override
+  String get reopenStateCancelled => 'Closed';
+
+  @override
+  String reopenAdminNote(String note) {
+    return 'Admin: $note';
+  }
+
+  @override
+  String reopenAskedOn(String date) {
+    return 'Asked $date';
+  }
+
+  @override
+  String get reopenOpenClient => 'Open client';
+
+  @override
+  String get reopenRequestsEmpty => 'You have no reopen requests.';
 }

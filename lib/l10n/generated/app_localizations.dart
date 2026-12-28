@@ -3199,6 +3199,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not upload the picture. Please try again.'**
   String get morePhotoFailed;
+
+  /// No description provided for @reopenRequestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My reopen requests'**
+  String get reopenRequestsTitle;
+
+  /// No description provided for @reopenRequestsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed clients you asked to reopen, and the admin\'s answer (last 60 days).'**
+  String get reopenRequestsHint;
+
+  /// No description provided for @reopenRequestsChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen requests'**
+  String get reopenRequestsChip;
+
+  /// No description provided for @reopenStatePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the admin'**
+  String get reopenStatePending;
+
+  /// No description provided for @reopenStateApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get reopenStateApproved;
+
+  /// No description provided for @reopenStateRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get reopenStateRejected;
+
+  /// No description provided for @reopenStateCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get reopenStateCancelled;
+
+  /// No description provided for @reopenAdminNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin: {note}'**
+  String reopenAdminNote(String note);
+
+  /// No description provided for @reopenAskedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked {date}'**
+  String reopenAskedOn(String date);
+
+  /// No description provided for @reopenOpenClient.
+  ///
+  /// In en, this message translates to:
+  /// **'Open client'**
+  String get reopenOpenClient;
+
+  /// No description provided for @reopenRequestsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no reopen requests.'**
+  String get reopenRequestsEmpty;
 }
 
 class _AppLocalizationsDelegate

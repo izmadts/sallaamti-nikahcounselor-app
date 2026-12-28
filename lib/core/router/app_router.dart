@@ -13,6 +13,7 @@ import '../../features/auth/presentation/update_required_screen.dart';
 import '../../features/auth/state/auth_controller.dart';
 import '../../features/browse/presentation/browse_screen.dart';
 import '../../features/browse/presentation/candidate_detail_screen.dart';
+import '../../features/clients/presentation/reopen_requests_screen.dart';
 import '../../features/client_profile/presentation/walk_in_wizard_screen.dart';
 import '../../features/clients/presentation/client_create_screen.dart';
 import '../../features/clients/presentation/client_detail_screen.dart';
@@ -156,6 +157,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/packages', builder: (context, state) => const PackagesScreen()),
 
       GoRoute(path: '/clients/new', builder: (context, state) => const ClientCreateScreen()),
+      GoRoute(path: '/reopen-requests', builder: (context, state) => const ReopenRequestsScreen()),
       GoRoute(
         path: '/clients/:id',
         builder: (context, state) => ClientDetailScreen(leadId: int.parse(state.pathParameters['id']!)),
