@@ -831,21 +831,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vsNotRegisteredExplain =>
-      'This client is not registered yet. Register them first. Then customer service will verify them.';
+      'This client is not registered yet. Make their profile first, then collect the verification fee.';
 
   @override
   String get vsRegisterButton => 'Register';
 
   @override
   String get vsPendingExplain =>
-      'Customer service hasn\'t verified this client yet. Don\'t send matches yet. Ask customer service to verify them and take the payment.';
+      'This client isn\'t verified yet. Don\'t send matches yet. Collect the fee and upload the receipt (CR checks, the admin verifies), or tell customer service.';
 
   @override
   String get vsTellRepresentative => 'Tell representative';
 
   @override
   String get vsRejectedExplain =>
-      'Customer service rejected this verification. Talk to them to find out why and fix it.';
+      'This verification was rejected. Talk to customer service to find out why and fix it.';
 
   @override
   String get vsVerifiedExplain =>
@@ -856,7 +856,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vsLockedExplain =>
-      'Matches can only be chosen and sent once customer service has verified this client.';
+      'Matches can only be chosen and sent once this client is verified.';
 
   @override
   String get helpWhatToDo => 'What to do here';
@@ -1073,7 +1073,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get walkInPendingExplain =>
-      'Customer service will now call the client, verify them and take the verification payment. Until then, don\'t send matches. Press the button below to tell customer service.';
+      'Now the verification fee: if you collected it, upload the receipt on the client\'s page (CR checks it, the admin verifies). If not, press the button below to tell customer service. Don\'t send matches until the client is verified.';
 
   @override
   String get walkInFillPreferences => 'Fill match preferences now';
@@ -1189,7 +1189,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskRegisterSub => 'Not registered yet';
 
   @override
-  String get taskVerifySub => 'Waiting for customer service to verify';
+  String get taskVerifySub => 'Waiting for the fee and verification';
 
   @override
   String get taskRequirements => 'Ask preferences';

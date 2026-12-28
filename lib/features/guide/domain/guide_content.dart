@@ -1,10 +1,11 @@
-// This app's own reference guide — kept in sync with its actual screens
-// (Dashboard/Clients/Browse/Interests/More, and each client's Overview/
-// Shortlist/Proposals/Messages tabs, Requirements inside Overview), not with the web
-// matchmaker panel's separate "one secure link" workflow (see guide/
-// partials/matchmaker.blade.php on the website — a different system this
-// app doesn't use). **word** renders bold; a paragraph starting with "• "
-// renders as a bullet.
+// This app's own reference guide, kept in sync with its actual screens
+// (29 Dec 2026): bottom bar Today's work / Clients / Matches / Help & more,
+// each client's Overview / Shortlist / Proposals / Messages tabs, the
+// attendance card, My work, the stage tag with Make / Complete profile,
+// New Nikah Profile, one lead per person, and the counselor collecting the
+// verification fee (CR checks, admin verifies). The website's guide
+// (guide/partials/matchmaker.blade.php) says the same things.
+// **word** renders bold; a paragraph starting with "• " renders as a bullet.
 class GuideSection {
   final String title;
   final List<String> paragraphs;
@@ -16,183 +17,181 @@ class GuideContent {
 
   static const _en = <GuideSection>[
     GuideSection(title: 'Your Role', paragraphs: [
-      'As a Nikah Counselor, you help connect families on Sallaamti: capturing leads from WhatsApp/Facebook/Instagram, helping them register, understanding what they\'re actually looking for, and putting together proposals for candidates who genuinely fit.',
-      'This app is your own workspace. Everything in it is scoped to the clients assigned to you.',
+      'As a Nikah Counselor you help families find a match on Sallaamti: you call the leads given to you, make their Nikah profile, collect the verification fee, learn what they are looking for, and send them suitable proposals.',
+      'This app is your own workspace. You only see the clients assigned to you.',
     ]),
     GuideSection(title: 'Privacy & Security: Read This First', paragraphs: [
-      'These aren\'t formalities. They\'re what makes clients trust the system enough to use it.',
-      '• **CNIC, photos, and direct contact details are never shown to you.** You work from age, city, education, profession, and other profile fields, never CNIC images or a phone/email. Use **Request Contact** on a candidate\'s profile and let admin approve and facilitate an introduction.',
-      '• **A client\'s phone number shows partly hidden (0345•••4567).** Reach them with the **Call** / **WhatsApp** buttons on their card (each tap is recorded) or the in-app **Messages** tab, never through documents you collect yourself.',
-      '• **Never contact a family directly outside the system.** Even once you know a name or general area, don\'t reach out yourself. That\'s what Request Contact and admin approval exist for.',
-      '• **Requirements notes are working notes, not private chat.** Keep the language plain and respectful, describe what someone is looking for, not judgments about people.',
-      '• **Some profiles won\'t show up when you search. That\'s intentional.** "Confidential" profiles are hidden from search/browse entirely, even from you. You can only work with one if it\'s already linked to a client you\'re handling.',
+      '• **CNIC, photos and contact details of candidates are never shown to you.** Work from age, city, education, profession and the other profile fields. For an introduction use **Request Contact** on the candidate\'s profile; the admin approves it.',
+      '• **A client\'s phone number shows partly hidden (0345•••4567).** Use the **Call** / **WhatsApp** buttons on their card, or the **Messages** tab. Every tap is recorded for the office.',
+      '• **Never contact a family outside the system**, even if you know a name or area.',
+      '• **Requirements notes are working notes.** Keep the words plain and respectful.',
+      '• **Some profiles never appear in search. That is intentional** ("confidential" profiles).',
     ]),
-    GuideSection(title: 'Your Dashboard, Explained', paragraphs: [
-      'Logging in takes you straight to your own dashboard.',
-      '• **New Leads / Registered**, where your assigned clients currently stand.',
-      '• **Follow-ups Due**, clients with a follow-up date that\'s arrived. Check this first each day.',
-      '• **Active Batches**, proposal batches you\'ve sent that are still waiting on a full response.',
-      '• **Awaiting Response**, individual candidates you\'ve sent that the client hasn\'t replied to yet.',
-      '• **Interested This Week**. A quick pulse on recent positive responses.',
-      'Your avatar in the top bar carries a small badge showing your current level (🥉 Nikah Counselor → 🥈 Certified → 🥇 Senior → ⭐ Regional Coordinator). Tap it any time to open **My Performance**.',
-      'The bottom bar covers everything: **Dashboard**, **Clients**, **Browse**, **Interests** (candidates who liked one of your clients\' profiles: accept or decline on the client\'s behalf), and **More** (Commission, Performance, Referral, Certification, Logout).',
+    GuideSection(title: 'Start of the Day: Online, Break, Offline', paragraphs: [
+      'The card at the top of **Today\'s work** is your attendance. Press **Online** when you start work, **Break** when you step away (say why), and **Offline** when you finish.',
+      'Office counselors share their location only at the moment they press Online. Nothing is tracked in secret.',
+    ]),
+    GuideSection(title: 'Today\'s Work, Explained', paragraphs: [
+      '• **My work**: what you did in the chosen period (Today, Yesterday, 7 days, 30 days…), compared with the period before. The bar shows your verified clients against your daily target. Tap it to see the list.',
+      '• **💍 New Nikah Profile**: for a new person who wants a profile right now. Fill in their details, then the profile wizard opens.',
+      '• **Tasks**: the work waiting for you, most urgent first. Press the big button on each task.',
+      '• **Your leads**: Calls Due Today, New Leads, Registered and Active batches. Tap a tile to see those clients.',
+      'The bottom bar: **Today\'s work**, **Clients**, **Matches** (candidates and interests) and **Help & more** (this guide, commission, performance, certification, logout).',
+    ]),
+    GuideSection(title: 'My Clients, Explained', paragraphs: [
+      '• The chips at the top filter the list: **All**, **Calls due**, **Given today** (leads the office gave you today), **Changed today**, and each status.',
+      '• Every card shows the client\'s **stage tag**: no profile yet, profile pending, fee due, fee sent, verified. If the profile is missing or unfinished, the card has a **Make profile** / **Complete profile** button.',
+      '• The card also shows the office\'s facts about the lead (city, source, notes) and **Follow-ups 1 of 3**.',
+    ]),
+    GuideSection(title: 'The Lead Statuses', paragraphs: [
+      '• **New** → **Contacted** (you reached them) → **Follow-up** (call again) → **No WhatsApp** (only phone works).',
+      '• **Account Created** → **Profile · Payment Pending** → **Verified**. These come once the client has a profile.',
+      '• **Closed**: the lead ends. Wrong numbers and "not interested" are closed too, with the reason.',
+      '• After each call press **Call done? Update**, choose what happened and the next call date (at most **30 days** ahead). Each lead has **3 follow-ups**; after the 3rd move it forward or the admin decides.',
+      '• **Closing needs the admin.** Write the reason (at least 10 letters). The lead stays open until the admin approves. If the admin does not approve, a note on the card asks you to call again.',
+      '• The office\'s details of a lead (name, phone, email, gender, source) are locked. An empty one you may fill. In Notes you can add, not remove.',
     ]),
     GuideSection(title: 'Step 1: Add a Client', paragraphs: [
-      'Most real leads arrive over WhatsApp or a Facebook/Instagram ad and never register themselves. Press **Add Client** and record their name, phone/email, gender, and source. They\'re assigned to you automatically.',
-      'Update their **Status** as things move (New → Contacted → Interested → Registered, or Not Interested/Closed), and set a **Next Follow-up** date so it surfaces on your dashboard.',
-      'Once they have a linked Nikah profile, their client page\'s Overview tab shows whether they\'re actually **using the member app**, green "Active in Member App" with a last-seen time, or grey "Not using the Member App" if there\'s nothing recent. If they\'re not active in-app, keep relying on WhatsApp/phone, in-app messages won\'t reach them yet.',
+      'Press **Add Client** and enter the name, phone number and gender. The client is assigned to you.',
+      '**One lead per person.** If the number or email is already on a lead, the app refuses and shows that lead (number, status and counselor). Open that lead instead of making a second one. If it is with another counselor, ask the admin.',
     ]),
-    GuideSection(title: 'Calling a Lead & Closing It: The Rules', paragraphs: [
-      '• **Call and WhatsApp buttons.** The client\'s number shows partly hidden (0345•••4567). Use the **Call** or **WhatsApp** button on their card. Every tap is recorded for the office, and a **New** lead becomes **Contacted** on your first tap.',
-      '• **After each call press "Call done? Update"**, choose what happened and the next call date. The next call can be at most **30 days** ahead.',
-      '• **3 follow-ups per lead.** The card shows "Follow-ups: 1 of 3". After the 3rd, move the lead forward (account created / payment) or the admin decides whether to close it.',
-      '• **Closing needs the admin.** Closed, Not Interested or Wrong Number: write the reason (at least 10 letters). The lead stays open until the admin approves. The admin may call the client to check. If the admin does not approve, the note shows on the card: call the client again.',
-      '• **Account Created / Payment Pending** can only be chosen after the client\'s profile is registered.',
-      '• **The client\'s details from the office are locked** (name, phone, email, gender, source, and the guardian\'s number once filled). An empty one you can fill. In **Notes** you can add after the existing text, not remove it. If something is wrong, ask the admin.',
-      '• **Register the client with their own number** from the lead. To use another number, ask the admin first.',
-      '• Every morning you get a reminder of the calls due and the leads waiting on you. Finish your leads quickly.',
+    GuideSection(title: 'Step 2: Make the Nikah Profile', paragraphs: [
+      'On the client\'s card or page press **Make profile** (or **Complete profile** to finish one). Fill each part and press **Save & continue**; every part saves on its own.',
+      'Register the client with **their own number** from the lead. If they already have a Sallaamti account with that number, the app uses that account (and its profile, if it has one) instead of saying "already registered". If another person\'s account has the number, the app names it: ask the admin.',
+      'A brand-new account gets a login password at the end. Copy it and send it to the client.',
     ]),
-    GuideSection(title: 'Step 2: Capture Requirements', paragraphs: [
-      'On a client\'s Overview, open **Match preferences**: Minimum/Maximum Age, Preferred City, Sect, Education, Marital Status, Income, and Other Preferences. All optional, fill in whatever the client has actually told you.',
-      'This isn\'t shown to the client; it\'s what the **Shortlist** tab automatically filters by once you save it.',
+    GuideSection(title: 'Step 3: Verification and the Fee', paragraphs: [
+      'Every member must be verified before matchmaking starts.',
+      '• You may collect the verification fee yourself: on the client\'s page press **Upload fee receipt**, choose JazzCash or bank, enter the TID and attach a clear photo of the receipt.',
+      '• **Customer service (CR) checks** the receipt, then **the admin confirms the payment and verifies the profile**. You can\'t confirm it yourself.',
+      '• While the fee or the check is waiting, the client shows orange (**Verification pending**) and their Shortlist and Proposals stay locked. If no upload button shows, press **Tell representative**.',
+      '• Clients who come from Sallaamti itself may arrive already green (**Verified**): call them, ask their preferences and offer a package.',
     ]),
-    GuideSection(title: 'Step 3: Build a Shortlist', paragraphs: [
-      'In the **Shortlist** tab, press **+ Add to Shortlist** to search verified profiles. If you\'ve already saved Requirements, the city/age/sect/etc. Filters are pre-applied for you automatically. You can still adjust or clear them.',
-      'Each candidate you add appears here with its match score. From here you can:',
-      '• **Share on WhatsApp**, copies the candidate\'s details (age, city, sect, education, profession, marital status, height, never anything identity-revealing) so you can paste it straight into your chat with the client.',
-      '• **Mark Final**: once the client confirms they like this candidate (over WhatsApp, a call, in person), this moves the candidate straight into **Proposals**, sets a 7-day follow-up automatically, and removes it from the shortlist.',
+    GuideSection(title: 'Step 4: Capture Requirements', paragraphs: [
+      'On the client\'s Overview open **Match preferences**: age, city, sect, education, marital status, income and other preferences. Fill only what the client told you.',
+      'The client doesn\'t see this. The Shortlist search and Matches use it as filters.',
     ]),
-    GuideSection(title: 'Verification: Done by Customer Service', paragraphs: [
-      'You don\'t verify clients or collect the verification fee. After you register a client, **customer service** (0339 111 4962) calls them, verifies them and takes the verification payment.',
-      'Until then the client shows an orange **Verification pending** marker and their Shortlist and Proposals stay locked, don\'t work them yet. Press **Tell representative** on their page to ask customer service to verify them quickly.',
-      'Clients that come from Sallaamti itself are verified by customer service first, then assigned to you already green (**Verified**), call them, ask their preferences and offer a package.',
+    GuideSection(title: 'Step 5: Shortlist and Proposals', paragraphs: [
+      'In the **Shortlist** tab press **+ Add to Shortlist**. Your saved preferences are already applied as filters.',
+      '• **Share on WhatsApp** copies safe details only (age, city, sect, education, profession, marital status, height).',
+      '• **Mark Final** when the client likes a candidate: it moves to **Proposals** with a 7-day follow-up.',
+      'In **Proposals** you can send batches (up to 5 candidates each). When the client says yes, a **💍 Final Match** card appears at the top.',
+      'In **Matches** you only see candidates who fit one of your verified clients. **Interests** shows people who liked your client\'s profile: ask your client, then Accept or Decline.',
     ]),
-    GuideSection(title: 'Step 4: Sell a Package', paragraphs: [
-      'Once a client is verified, tell them about the packages and press **Select package** on their Overview. If they paid you directly, attach the payment receipt. Only admin confirms a payment as final.',
-      'Packages are your whole job now. Your Quality Score and level are built from the packages you sell.',
-    ]),
-    GuideSection(title: 'Proposals: Where Finalized Candidates Land', paragraphs: [
-      'The **Proposals** tab shows every batch you\'ve sent. Once the client responds **interested** to any candidate (through their own account, or recorded for them via Mark Final), a prominent **💍 Final Match** card appears at the top. That\'s the headline result for this client.',
-      'You can still manage batches manually below it: **New Batch**, **Add Candidate** (up to 5 per batch), and **Send Batch**, useful if you\'re proposing more than one candidate before narrowing down.',
-    ]),
-    GuideSection(title: 'Step 5: Registering a New Client', paragraphs: [
-      'If someone\'s ready to register, open their client page and press **Register Nikah Profile**. This opens the walk-in wizard with their name and phone/email already filled in.',
+    GuideSection(title: 'Step 6: Sell a Package', paragraphs: [
+      'Once a client is verified, tell them about the packages and press **Select package**. If they paid you, attach the receipt. Only the admin confirms a payment.',
+      'Your Quality Score and level are built from the packages you sell.',
     ]),
     GuideSection(title: 'Staying in Touch', paragraphs: [
-      'Each client page has a **Messages** tab: a private, moderated conversation with that client, same as what they see under "My Counselor" in their own member app, if they\'re using it (see the app-activity note in Step 1). If they\'re not, keep using WhatsApp/phone with the number on file for them.',
-      'Need a candidate\'s guardian contact shared for an introduction? Open that candidate\'s profile from Browse and press **Request Contact**, admin reviews and approves it, and it\'s tracked against the right client automatically if you opened it from that client\'s pick-a-candidate flow.',
-    ]),
-    GuideSection(title: 'Reading the Activity Timeline', paragraphs: [
-      'Every meaningful action, lead received, status change, profile linked, requirements saved, candidate shortlisted, candidate finalized, consent recorded, batch sent, client response, payment submitted/confirmed, logs automatically. Use it to pick up a client\'s history at a glance.',
+      'Each client page has a **Messages** tab, a moderated chat the client sees in their member app. If the client doesn\'t use the app (see the app-activity badge on Overview), use the Call / WhatsApp buttons.',
+      'Every action is logged in the client\'s **Activity timeline**, so you can pick up their history at a glance.',
     ]),
     GuideSection(title: 'Your Level & Performance', paragraphs: [
-      'Tap your avatar (or open **My Performance**) to see your Quality Score, the share of your verified clients who bought a package: plus a real progress breakdown toward your next level: how many more packages, how much quality score, and how many more days you need.',
-      'Levels are promoted automatically once you clear all three for a level. Nothing to request. **Higher levels earn a higher commission rate on every sale**. See the Commission by Level table on your Performance page for the exact current rates.',
+      'Tap your avatar or open **My Performance** to see your Quality Score and what you still need for the next level. Levels go up automatically, and higher levels earn a higher commission on every sale.',
     ]),
     GuideSection(title: 'What\'s Outside Your Access', paragraphs: [
-      'Approving/rejecting profiles, **confirming** a submitted verification or package payment (you can submit proof, but only admin confirms it), viewing CNIC images or a client\'s real phone number, and reviewing safety reports need the full Admin role. Flag anything that needs that level of action to an admin.',
+      'Approving profiles, **confirming** a verification or package payment, closing a lead without approval, merging duplicate leads, seeing CNIC images or a client\'s full number: these are the admin\'s. Ask an admin when you need one of them.',
     ]),
     GuideSection(title: 'Quick Checklist', paragraphs: [
-      '• New lead comes in → **Add Client**, set a follow-up date.',
-      '• Understand what they want → fill in **Requirements**.',
-      '• Find candidates → **Shortlist** tab, **+ Add to Shortlist** (auto-filtered from Requirements).',
-      '• Client likes one → **Mark Final** on it, moves it to Proposals and sets a 7-day follow-up.',
-      '• Orange Verification pending? → **Tell representative**, customer service verifies, you don\'t.',
-      '• Want to share a profile first? Use **Share on WhatsApp** on the shortlist item.',
-      '• Client responded interested → check the **💍 Final Match** card at the top of Proposals.',
-      '• Need an intro facilitated? **Request Contact** on the candidate\'s profile from Browse.',
-      '• Not sure if they\'ll see an in-app message? Check the **app-activity badge** on their Overview tab.',
+      '• Start work → press **Online**.',
+      '• Check **Calls Due Today** first, then **Given today**.',
+      '• After each call → **Call done? Update** with the next date.',
+      '• New person → **Add Client** (or **💍 New Nikah Profile**). Already on a lead? Open that one.',
+      '• Card says Make profile → make it with the client\'s own number.',
+      '• Fee collected → **Upload fee receipt** with the TID. CR checks, admin verifies.',
+      '• Verified → preferences, Shortlist, **Mark Final**, package.',
+      '• Want to close a lead → write the reason; the admin approves.',
+      '• Done for the day → press **Offline**.',
     ]),
   ];
 
   static const _ur = <GuideSection>[
     GuideSection(title: 'آپ کا کردار', paragraphs: [
-      'ایک نکاح مشیر کے طور پر، آپ سلامتی پر خاندانوں کو جوڑنے میں مدد کرتے ہیں — واٹس ایپ/فیس بک/انسٹاگرام سے لیڈز حاصل کرنا، رجسٹریشن میں مدد، یہ سمجھنا کہ وہ اصل میں کیا تلاش کر رہے ہیں، اور موزوں امیدواروں کے لیے تجاویز تیار کرنا۔',
-      'یہ ایپ آپ کا اپنا ورک اسپیس ہے — اس میں جو کچھ بھی ہے وہ صرف آپ کو تفویض کردہ کلائنٹس تک محدود ہے۔',
+      'نکاح کونسلر کے طور پر آپ سلامتی پر خاندانوں کو رشتہ ڈھونڈنے میں مدد کرتے ہیں: آپ کو دی گئی لیڈز کو کال کرنا، ان کی نکاح پروفائل بنانا، تصدیقی فیس لینا، یہ سمجھنا کہ وہ کیسا رشتہ چاہتے ہیں، اور مناسب رشتے بھیجنا۔',
+      'یہ ایپ آپ کا اپنا ورک اسپیس ہے۔ اس میں صرف آپ کو دیے گئے کلائنٹ نظر آتے ہیں۔',
     ]),
-    GuideSection(title: 'رازداری اور سیکیورٹی — یہ پہلے پڑھیں', paragraphs: [
-      'یہ محض رسمی باتیں نہیں — یہی وہ چیزیں ہیں جو کلائنٹس کو نظام پر اعتماد کے قابل بناتی ہیں۔',
-      '• **شناختی کارڈ، تصاویر، اور رابطہ کی تفصیلات آپ کو کبھی نہیں دکھائی جاتیں۔** عمر، شہر، تعلیم، پیشہ جیسی تفصیلات سے کام لیں, کبھی CNIC یا فون/ای میل نہیں۔ تعارف کے لیے کسی امیدوار کی پروفائل پر **رابطے کی درخواست** استعمال کریں۔',
-      '• **کلائنٹ کا موبائل نمبر آدھا چھپا نظر آتا ہے (0345•••4567)۔** ان سے کارڈ پر **کال** / **واٹس ایپ** بٹن (ہر بٹن ریکارڈ ہوتا ہے) یا **پیغامات** ٹیب کے ذریعے رابطہ کریں — کبھی خود جمع کیے گئے دستاویزات سے نہیں۔',
-      '• **نظام سے باہر کبھی براہ راست رابطہ نہ کریں۔** رابطے کی درخواست اور ایڈمن کی منظوری کا نظام موجود ہے۔',
-      '• **ضروریات کے نوٹس کام کے نوٹس ہیں، نجی چیٹ نہیں۔** زبان سادہ اور باوقار رکھیں۔',
-      '• **کچھ پروفائلز تلاش میں نظر نہیں آئیں گی — یہ جان بوجھ کر ہے۔** "خفیہ" پروفائلز آپ سے بھی پوشیدہ ہوتی ہیں، سوائے اس کے کہ پہلے سے آپ کے کسی کلائنٹ سے منسلک ہوں۔',
+    GuideSection(title: 'رازداری اور حفاظت: یہ پہلے پڑھیں', paragraphs: [
+      '• **رشتوں کا شناختی کارڈ، تصاویر اور رابطہ نمبر آپ کو کبھی نظر نہیں آتے۔** عمر، شہر، تعلیم، پیشہ اور دوسری تفصیل سے کام لیں۔ تعارف کے لیے رشتے کی پروفائل پر **رابطے کی درخواست** دیں؛ ایڈمن منظوری دیتا ہے۔',
+      '• **کلائنٹ کا نمبر آدھا چھپا نظر آتا ہے (0345•••4567)۔** کارڈ پر **کال** / **واٹس ایپ** بٹن یا **پیغامات** ٹیب استعمال کریں۔ ہر بٹن دفتر کے لیے ریکارڈ ہوتا ہے۔',
+      '• **سسٹم سے باہر کسی خاندان سے رابطہ نہ کریں**، چاہے نام یا علاقہ معلوم ہو۔',
+      '• **رشتے کی پسند کے نوٹس کام کے نوٹس ہیں۔** الفاظ سادہ اور باادب رکھیں۔',
+      '• **کچھ پروفائلز تلاش میں کبھی نہیں آتیں۔ یہ جان بوجھ کر ہے** ("خفیہ" پروفائلز)۔',
     ]),
-    GuideSection(title: 'آپ کا ڈیش بورڈ سمجھیں', paragraphs: [
-      'لاگ اِن کرنے پر آپ براہ راست اپنے ڈیش بورڈ پر پہنچتے ہیں۔',
-      '• **نئی لیڈز / رجسٹرڈ** — آپ کے کلائنٹس اس وقت کہاں کھڑے ہیں۔',
-      '• **فالو اپ باقی** — جن کلائنٹس کی فالو اپ تاریخ آ چکی ہے — ہر روز سب سے پہلے یہ دیکھیں۔',
-      '• **فعال بیچز** — بھیجے گئے بیچز جن کا مکمل جواب باقی ہے۔',
-      '• **جواب کا انتظار** — بھیجے گئے امیدوار جن کا جواب نہیں آیا۔',
-      '• **اس ہفتے دلچسپی** — حالیہ مثبت جوابات پر ایک نظر۔',
-      'اوپر بار میں آپ کی تصویر پر آپ کی موجودہ سطح کا چھوٹا نشان ہوتا ہے (🥉 → 🥈 → 🥇 → ⭐) — کسی بھی وقت **میری کارکردگی** کھولنے کے لیے دبائیں۔',
-      'نیچے کا بار سب کچھ دیتا ہے: **ڈیش بورڈ**، **کلائنٹس**، **براؤز**، **دلچسپی** (وہ امیدوار جنہوں نے آپ کے کسی کلائنٹ کی پروفائل پسند کی — کلائنٹ کی طرف سے قبول یا رد کریں)، اور **مزید** (کمیشن، کارکردگی، ریفرل، سرٹیفیکیشن، لاگ آؤٹ)۔',
+    GuideSection(title: 'دن کا آغاز: آن لائن، وقفہ، آف لائن', paragraphs: [
+      '**آج کا کام** کے اوپر والا کارڈ آپ کی حاضری ہے۔ کام شروع کریں تو **آن لائن** دبائیں، کچھ دیر کے لیے جائیں تو **وقفہ** (وجہ بتائیں)، اور کام ختم ہو تو **آف لائن**۔',
+      'دفتر کے کونسلر کی لوکیشن صرف آن لائن دبانے کے وقت لی جاتی ہے۔ چھپ کر کچھ ریکارڈ نہیں ہوتا۔',
     ]),
-    GuideSection(title: 'مرحلہ 1 — کلائنٹ شامل کریں', paragraphs: [
-      'زیادہ تر لیڈز واٹس ایپ یا فیس بک/انسٹاگرام سے آتی ہیں اور خود رجسٹر نہیں ہوتیں۔ **کلائنٹ شامل کریں** دبائیں اور نام، فون/ای میل، جنس، ذریعہ درج کریں — وہ خودکار طور پر آپ کو تفویض ہوں گے۔',
-      '**حیثیت** اپ ڈیٹ کرتے رہیں اور **اگلا فالو اپ** تاریخ مقرر کریں۔',
-      'جب ان کی نکاح پروفائل منسلک ہو جائے، تو ان کے صفحے کے خلاصہ ٹیب پر نظر آئے گا کہ کیا وہ واقعی **ممبر ایپ استعمال کر رہے ہیں** — سبز "ممبر ایپ میں فعال" آخری وقت کے ساتھ، یا سرمئی "ممبر ایپ استعمال نہیں کر رہے" اگر کچھ حالیہ نہیں۔ اگر وہ ایپ میں فعال نہیں تو واٹس ایپ/فون پر ہی رابطہ رکھیں۔',
+    GuideSection(title: 'آج کا کام سمجھیں', paragraphs: [
+      '• **میرا کام**: چنے ہوئے وقت (آج، کل، 7 دن، 30 دن…) میں آپ نے کیا کیا، پچھلے وقت کے مقابلے میں۔ پٹی آپ کے تصدیق شدہ کلائنٹ روزانہ ہدف کے مقابلے میں دکھاتی ہے۔ دبائیں تو فہرست کھلتی ہے۔',
+      '• **💍 نیا نکاح پروفائل**: نئے شخص کے لیے جو ابھی پروفائل بنوانا چاہتا ہے۔ اس کی تفصیل بھریں، پھر پروفائل فارم کھلے گا۔',
+      '• **کام**: آپ کے انتظار میں کام، سب سے ضروری پہلے۔ ہر کام پر بڑا بٹن دبائیں۔',
+      '• **آپ کی لیڈز**: آج کی کالز، نئے کلائنٹس، رجسٹرڈ اور جاری تجاویز۔ کسی خانے پر دبا کر وہ کلائنٹ دیکھیں۔',
+      'نیچے کا بار: **آج کا کام**، **کلائنٹس**، **رشتے** (امیدوار اور دلچسپیاں) اور **مدد اور مزید** (یہ گائیڈ، کمیشن، کارکردگی، سرٹیفیکیشن، لاگ آؤٹ)۔',
     ]),
-    GuideSection(title: 'لیڈ کو کال کرنا اور بند کرنا: اصول', paragraphs: [
-      '• **کال اور واٹس ایپ بٹن۔** کلائنٹ کا نمبر آدھا چھپا نظر آتا ہے (0345•••4567)۔ ان کے کارڈ پر **کال** یا **واٹس ایپ** بٹن استعمال کریں۔ ہر بٹن دبانا دفتر کے لیے ریکارڈ ہوتا ہے، اور **نئی** لیڈ آپ کے پہلے بٹن پر **رابطہ ہو گیا** بن جاتی ہے۔',
-      '• **ہر کال کے بعد "کال ہو گئی؟ اپ ڈیٹ کریں" دبائیں**، جو ہوا وہ چنیں اور اگلی کال کی تاریخ رکھیں۔ اگلی کال زیادہ سے زیادہ **30 دن** آگے ہو سکتی ہے۔',
-      '• **ہر لیڈ پر 3 فالو اپ۔** کارڈ پر "فالو اپ: 3 میں سے 1" لکھا ہوتا ہے۔ تیسرے کے بعد لیڈ کو آگے بڑھائیں (اکاؤنٹ / ادائیگی) ورنہ ایڈمن فیصلہ کرے گا کہ بند کرنی ہے یا نہیں۔',
-      '• **بند کرنے کے لیے ایڈمن کی منظوری۔** بند، دلچسپی نہیں یا غلط نمبر: وجہ لکھیں (کم از کم 10 حروف)۔ منظوری تک لیڈ کھلی رہتی ہے۔ ایڈمن تصدیق کے لیے کلائنٹ کو کال کر سکتا ہے۔ اگر منظوری نہ ملے تو کارڈ پر نوٹ آئے گا: کلائنٹ کو دوبارہ کال کریں۔',
-      '• **اکاؤنٹ بن گیا / ادائیگی باقی** صرف تب چن سکتے ہیں جب کلائنٹ کی پروفائل رجسٹر ہو چکی ہو۔',
-      '• **دفتر کی دی ہوئی کلائنٹ کی تفصیل لاک ہے** (نام، فون، ای میل، جنس، ذریعہ، اور سرپرست کا نمبر جب بھر دیا جائے)۔ خالی خانہ آپ بھر سکتے ہیں۔ **نوٹس** میں پہلے لکھے کے بعد لکھ سکتے ہیں، مٹا نہیں سکتے۔ کچھ غلط ہو تو ایڈمن سے کہیں۔',
-      '• **کلائنٹ کو اسی کے نمبر سے رجسٹر کریں** جو لیڈ میں ہے۔ دوسرا نمبر لگانا ہو تو پہلے ایڈمن سے کہیں۔',
-      '• ہر صبح آپ کو آج کی کالز اور باقی لیڈز کی یاد دہانی آئے گی۔ اپنی لیڈز جلد مکمل کریں۔',
+    GuideSection(title: 'میرے کلائنٹ سمجھیں', paragraphs: [
+      '• اوپر کے بٹن فہرست چھانٹتے ہیں: **سب**، **کالیں باقی**، **آج ملی** (آج دفتر نے دی ہوئی لیڈز)، **آج بدلی**، اور ہر اسٹیٹس۔',
+      '• ہر کارڈ پر کلائنٹ کا **مرحلہ** لکھا ہوتا ہے: ابھی پروفائل نہیں، پروفائل باقی، فیس باقی، فیس بھیج دی، تصدیق شدہ۔ پروفائل نہ ہو یا ادھوری ہو تو کارڈ پر **پروفائل بنائیں** / **پروفائل مکمل کریں** بٹن ہوتا ہے۔',
+      '• کارڈ پر دفتر کی دی ہوئی تفصیل (شہر، ذریعہ، نوٹس) اور **فالو اپ: 3 میں سے 1** بھی نظر آتا ہے۔',
     ]),
-    GuideSection(title: 'مرحلہ 2 — ضروریات درج کریں', paragraphs: [
-      'کلائنٹ کے خلاصہ میں **رشتے کی پسند** کھولیں — کم سے کم/زیادہ سے زیادہ عمر، ترجیحی شہر، فرقہ، تعلیم، ازدواجی حیثیت، آمدنی، اور دیگر ترجیحات۔ سب اختیاری ہیں — جو کلائنٹ نے بتایا ہو وہی درج کریں۔',
-      'یہ کلائنٹ کو نہیں دکھایا جاتا؛ محفوظ کرتے ہی **شارٹ لسٹ** ٹیب خودکار طور پر اسی کے مطابق فلٹر کرتا ہے۔',
+    GuideSection(title: 'لیڈ کے اسٹیٹس', paragraphs: [
+      '• **نیا** ← **رابطہ ہو گیا** ← **فالو اپ** (دوبارہ کال) ← **واٹس ایپ نہیں** (صرف فون چلتا ہے)۔',
+      '• **اکاؤنٹ بن گیا** ← **پروفائل · ادائیگی باقی** ← **تصدیق شدہ**۔ یہ تب آتے ہیں جب کلائنٹ کی پروفائل بن جائے۔',
+      '• **بند**: لیڈ ختم۔ غلط نمبر اور "دلچسپی نہیں" بھی وجہ لکھ کر بند ہی کی جاتی ہیں۔',
+      '• ہر کال کے بعد **کال ہو گئی؟ اپ ڈیٹ کریں** دبائیں، جو ہوا وہ چنیں اور اگلی کال کی تاریخ رکھیں (زیادہ سے زیادہ **30 دن** آگے)۔ ہر لیڈ پر **3 فالو اپ** ہیں؛ تیسرے کے بعد لیڈ آگے بڑھائیں ورنہ ایڈمن فیصلہ کرے گا۔',
+      '• **بند کرنے کے لیے ایڈمن کی منظوری چاہیے۔** وجہ لکھیں (کم از کم 10 حروف)۔ منظوری تک لیڈ کھلی رہتی ہے۔ منظوری نہ ملے تو کارڈ پر نوٹ آئے گا کہ دوبارہ کال کریں۔',
+      '• دفتر کی دی ہوئی تفصیل (نام، فون، ای میل، جنس، ذریعہ) لاک ہے۔ خالی خانہ آپ بھر سکتے ہیں۔ نوٹس میں اضافہ کر سکتے ہیں، مٹا نہیں سکتے۔',
     ]),
-    GuideSection(title: 'مرحلہ 3 — شارٹ لسٹ بنائیں', paragraphs: [
-      'شارٹ لسٹ ٹیب میں **+ شارٹ لسٹ میں شامل کریں** دبائیں۔ اگر ضروریات پہلے سے محفوظ ہیں تو شہر/عمر/فرقہ وغیرہ کے فلٹرز خودکار طور پر لگ جاتے ہیں — آپ پھر بھی تبدیل یا صاف کر سکتے ہیں۔',
-      'ہر شامل کردہ امیدوار یہاں میچ سکور کے ساتھ نظر آتا ہے۔ یہاں سے آپ:',
-      '• **واٹس ایپ پر شیئر کریں** — امیدوار کی تفصیلات (عمر، شہر، فرقہ، تعلیم، پیشہ، ازدواجی حیثیت، قد) کاپی کر کے سیدھا کلائنٹ کی چیٹ میں پیسٹ کر سکتے ہیں۔',
-      '• **حتمی قرار دیں** — جب کلائنٹ اس امیدوار کو پسند کرنے کی تصدیق کر دے، یہ امیدوار کو سیدھا **تجاویز** میں منتقل کرے گا، خودکار 7 دن کا فالو اپ مقرر کرے گا، اور شارٹ لسٹ سے ہٹا دے گا۔',
+    GuideSection(title: 'مرحلہ 1: کلائنٹ شامل کریں', paragraphs: [
+      '**نیا کلائنٹ شامل کریں** دبائیں اور نام، فون نمبر اور جنس لکھیں۔ کلائنٹ آپ کو مل جائے گا۔',
+      '**ایک شخص کی ایک ہی لیڈ۔** اگر نمبر یا ای میل پہلے سے کسی لیڈ پر ہو تو ایپ نہیں مانتی اور وہ لیڈ دکھاتی ہے (نمبر، اسٹیٹس اور کونسلر)۔ دوسری بنانے کی بجائے وہی لیڈ کھولیں۔ اگر وہ کسی اور کونسلر کے پاس ہو تو ایڈمن سے کہیں۔',
     ]),
-    GuideSection(title: 'تصدیق — کسٹمر سروس کرتی ہے', paragraphs: [
-      'آپ کلائنٹ کی تصدیق نہیں کرتے اور نہ تصدیقی فیس لیتے ہیں۔ رجسٹریشن کے بعد **کسٹمر سروس** (0339 111 4962) کلائنٹ کو فون کر کے تصدیق کرتی ہے اور فیس لیتی ہے۔',
-      'تب تک کلائنٹ پر نارنجی **تصدیق باقی** کا نشان ہوتا ہے اور اس کی شارٹ لسٹ اور تجاویز بند رہتی ہیں — ابھی اس پر کام نہ کریں۔ جلدی کے لیے اس کے صفحے پر **نمائندے کو بتائیں** دبائیں۔',
-      'جو کلائنٹ سلامتی کی طرف سے آتے ہیں، کسٹمر سروس پہلے ان کی تصدیق کرتی ہے، پھر وہ سبز (**تصدیق شدہ**) حالت میں آپ کو ملتے ہیں — انہیں فون کریں، پسند پوچھیں اور پیکج بتائیں۔',
+    GuideSection(title: 'مرحلہ 2: نکاح پروفائل بنائیں', paragraphs: [
+      'کلائنٹ کے کارڈ یا صفحے پر **پروفائل بنائیں** دبائیں (ادھوری ہو تو **پروفائل مکمل کریں**)۔ ہر حصہ بھر کر **محفوظ کریں اور آگے** دبائیں؛ ہر حصہ خود محفوظ ہو جاتا ہے۔',
+      'کلائنٹ کو **اسی کے نمبر** سے رجسٹر کریں جو لیڈ میں ہے۔ اگر اس نمبر پر اس کا سلامتی اکاؤنٹ پہلے سے ہو تو ایپ وہی اکاؤنٹ (اور اس کی پروفائل، اگر ہو) استعمال کرتی ہے، "پہلے سے رجسٹرڈ" نہیں کہتی۔ اگر نمبر کسی اور کے اکاؤنٹ پر ہو تو ایپ اس کا نام بتاتی ہے: ایڈمن سے کہیں۔',
+      'نئے اکاؤنٹ کا لاگ اِن پاس ورڈ آخر میں نظر آتا ہے۔ اسے کاپی کر کے کلائنٹ کو بھیجیں۔',
     ]),
-    GuideSection(title: 'مرحلہ 4 — پیکج بیچیں', paragraphs: [
-      'کلائنٹ کی تصدیق ہو جائے تو اسے پیکج بتائیں اور خلاصہ پر **پیکج منتخب کریں** دبائیں۔ اگر ادائیگی آپ کو ملی ہو تو رسید لگائیں۔ حتمی تصدیق صرف ایڈمن کرتا ہے۔',
-      'اب پیکج ہی آپ کا اصل کام ہے — آپ کا کوالٹی سکور اور لیول بکنے والے پیکجز سے بنتا ہے۔',
+    GuideSection(title: 'مرحلہ 3: تصدیق اور فیس', paragraphs: [
+      'رشتے کا کام شروع ہونے سے پہلے ہر ممبر کی تصدیق ضروری ہے۔',
+      '• تصدیقی فیس آپ خود لے سکتے ہیں: کلائنٹ کے صفحے پر **فیس کی رسید اپ لوڈ کریں** دبائیں، جاز کیش یا بینک چنیں، TID لکھیں اور رسید کی صاف تصویر لگائیں۔',
+      '• **کسٹمر سروس (CR) رسید چیک کرتی ہے**، پھر **ایڈمن ادائیگی کی تصدیق کر کے پروفائل تصدیق شدہ کرتا ہے**۔ آپ خود تصدیق نہیں کر سکتے۔',
+      '• جب تک فیس یا چیک باقی ہو، کلائنٹ نارنجی (**تصدیق باقی**) رہتا ہے اور اس کی شارٹ لسٹ اور تجاویز بند رہتی ہیں۔ اگر اپ لوڈ کا بٹن نظر نہ آئے تو **نمائندے کو بتائیں** دبائیں۔',
+      '• جو کلائنٹ سلامتی کی طرف سے آئیں وہ پہلے سے سبز (**تصدیق شدہ**) ہو سکتے ہیں: انہیں کال کریں، پسند پوچھیں اور پیکج بتائیں۔',
     ]),
-    GuideSection(title: 'تجاویز — حتمی امیدوار کہاں جاتے ہیں', paragraphs: [
-      '**تجاویز** ٹیب میں آپ کے بھیجے ہوئے تمام بیچز نظر آتے ہیں۔ جیسے ہی کلائنٹ کسی امیدوار کو "دلچسپی" میں جواب دے (اپنے اکاؤنٹ سے، یا حتمی قرار دیے جانے کے ذریعے)، اوپر ایک نمایاں **💍 حتمی رشتہ** کارڈ نظر آتا ہے — یہی اس کلائنٹ کا اہم نتیجہ ہے۔',
-      'نیچے بیچز کا دستی انتظام بھی جاری رہتا ہے: **نیا بیچ**، **امیدوار شامل کریں** (ہر بیچ میں 5 تک)، اور **بیچ بھیجیں**۔',
+    GuideSection(title: 'مرحلہ 4: رشتے کی پسند لکھیں', paragraphs: [
+      'کلائنٹ کے خلاصہ میں **رشتے کی پسند** کھولیں: عمر، شہر، مسلک، تعلیم، ازدواجی حیثیت، آمدنی اور دیگر پسند۔ صرف وہی لکھیں جو کلائنٹ نے بتایا۔',
+      'یہ کلائنٹ کو نظر نہیں آتا۔ شارٹ لسٹ کی تلاش اور رشتے اسی سے فلٹر ہوتے ہیں۔',
     ]),
-    GuideSection(title: 'مرحلہ 5 — نئے کلائنٹ کی رجسٹریشن', paragraphs: [
-      'اگر کوئی رجسٹریشن کے لیے تیار ہو، تو ان کا صفحہ کھولیں اور **نکاح پروفائل رجسٹر کریں** دبائیں — نام اور فون/ای میل پہلے سے بھرا ہوتا ہے۔',
+    GuideSection(title: 'مرحلہ 5: شارٹ لسٹ اور تجاویز', paragraphs: [
+      '**شارٹ لسٹ** ٹیب میں **+ شارٹ لسٹ میں شامل کریں** دبائیں۔ آپ کی محفوظ پسند کے فلٹر پہلے سے لگے ہوتے ہیں۔',
+      '• **واٹس ایپ پر شیئر کریں** صرف محفوظ تفصیل کاپی کرتا ہے (عمر، شہر، مسلک، تعلیم، پیشہ، ازدواجی حیثیت، قد)۔',
+      '• کلائنٹ کو رشتہ پسند آئے تو **حتمی قرار دیں**: رشتہ 7 دن کے فالو اپ کے ساتھ **تجاویز** میں چلا جاتا ہے۔',
+      '**تجاویز** میں گروپ بنا کر بھیج سکتے ہیں (ایک گروپ میں 5 تک)۔ کلائنٹ ہاں کہے تو اوپر **💍 حتمی رشتہ** کارڈ آ جاتا ہے۔',
+      '**رشتے** میں صرف وہ امیدوار نظر آتے ہیں جو آپ کے کسی تصدیق شدہ کلائنٹ کی پسند سے ملتے ہوں۔ **دلچسپیاں** میں وہ لوگ ہیں جنہوں نے آپ کے کلائنٹ کی پروفائل پسند کی: کلائنٹ سے پوچھ کر قبول یا رد کریں۔',
     ]),
-    GuideSection(title: 'رابطہ برقرار رکھنا', paragraphs: [
-      'ہر کلائنٹ کے صفحے پر ایک **پیغامات** ٹیب ہوتا ہے — ایک نجی، نگرانی شدہ گفتگو، بالکل ویسی ہی جو وہ اپنے ممبر ایپ میں "میرا مشیر" کے تحت دیکھتے ہیں (اگر وہ ایپ استعمال کر رہے ہوں)۔ اگر نہیں، تو درج شدہ نمبر پر واٹس ایپ/فون استعمال کرتے رہیں۔',
-      'کسی امیدوار کا سرپرست رابطہ چاہیے؟ براؤز سے اس کی پروفائل کھولیں اور **رابطے کی درخواست** دبائیں — ایڈمن جائزہ لے کر منظوری دیتا ہے، اور اگر آپ نے یہ کسی کلائنٹ کے لیے امیدوار چننے کے دوران کھولا تھا تو یہ خودکار طور پر اسی کلائنٹ سے منسلک ریکارڈ ہوتی ہے۔',
+    GuideSection(title: 'مرحلہ 6: پیکج بیچیں', paragraphs: [
+      'کلائنٹ کی تصدیق ہو جائے تو اسے پیکج بتائیں اور **پیکج منتخب کریں** دبائیں۔ ادائیگی آپ کو ملی ہو تو رسید لگائیں۔ ادائیگی کی تصدیق صرف ایڈمن کرتا ہے۔',
+      'آپ کا کوالٹی سکور اور لیول بکنے والے پیکجز سے بنتا ہے۔',
     ]),
-    GuideSection(title: 'سرگرمی کی ٹائم لائن', paragraphs: [
-      'ہر اہم عمل — لیڈ موصول ہونا، حیثیت کی تبدیلی، پروفائل کا منسلک ہونا، ضروریات محفوظ ہونا، امیدوار کا شارٹ لسٹ ہونا، حتمی قرار پانا، رضامندی ریکارڈ ہونا، بیچ بھیجا جانا، کلائنٹ کا جواب، ادائیگی جمع/تصدیق ہونا — خودکار طور پر ریکارڈ ہوتا ہے۔',
+    GuideSection(title: 'رابطہ رکھنا', paragraphs: [
+      'ہر کلائنٹ کے صفحے پر **پیغامات** ٹیب ہے، نگرانی والی چیٹ جو کلائنٹ اپنی ممبر ایپ میں دیکھتا ہے۔ اگر کلائنٹ ایپ استعمال نہیں کرتا (خلاصہ پر ایپ سرگرمی کا نشان دیکھیں) تو کال / واٹس ایپ بٹن استعمال کریں۔',
+      'ہر کام کلائنٹ کی **سرگرمی کی ٹائم لائن** میں لکھا جاتا ہے، تاکہ اس کی پوری کہانی ایک نظر میں مل جائے۔',
     ]),
-    GuideSection(title: 'آپ کی سطح اور کارکردگی', paragraphs: [
-      'اپنی تصویر پر دبائیں (یا **میری کارکردگی** کھولیں) تاکہ کوالٹی سکور (آپ کے تصدیق شدہ کلائنٹس میں سے کتنوں نے پیکج لیا) اور اگلی سطح کی طرف پیش رفت دیکھ سکیں — کتنے مزید پیکج، کتنا سکور، کتنے دن چاہئیں۔',
-      'تینوں شرائط پوری ہوتے ہی سطح خودکار بڑھ جاتی ہے۔ **اونچی سطحیں ہر فروخت پر زیادہ کمیشن کماتی ہیں** — درست موجودہ شرحوں کے لیے کارکردگی صفحے پر "سطح کے مطابق کمیشن" جدول دیکھیں۔',
+    GuideSection(title: 'آپ کا لیول اور کارکردگی', paragraphs: [
+      'اپنی تصویر پر دبائیں یا **میری کارکردگی** کھولیں: کوالٹی سکور اور اگلے لیول کے لیے کیا باقی ہے۔ لیول خود بڑھتا ہے، اور اونچے لیول پر ہر فروخت پر زیادہ کمیشن ملتا ہے۔',
     ]),
-    GuideSection(title: 'آپ کی رسائی سے باہر کیا ہے', paragraphs: [
-      'پروفائلز کی منظوری، ادائیگی کی **تصدیق** (آپ صرف ثبوت جمع کروا سکتے ہیں)، CNIC یا اصل موبائل نمبر دیکھنا، اور حفاظتی رپورٹس, یہ سب مکمل ایڈمن کردار کے لیے ہیں۔',
+    GuideSection(title: 'آپ کی رسائی سے باہر', paragraphs: [
+      'پروفائل منظور کرنا، تصدیقی یا پیکج کی ادائیگی کی **تصدیق**، منظوری کے بغیر لیڈ بند کرنا، دوہری لیڈز ملانا، شناختی کارڈ یا کلائنٹ کا پورا نمبر دیکھنا: یہ ایڈمن کے کام ہیں۔ ضرورت ہو تو ایڈمن سے کہیں۔',
     ]),
     GuideSection(title: 'فوری چیک لسٹ', paragraphs: [
-      '• نئی لیڈ → **کلائنٹ شامل کریں**، فالو اپ تاریخ مقرر کریں۔',
-      '• سمجھیں وہ کیا چاہتے ہیں → **ضروریات** پُر کریں۔',
-      '• امیدوار تلاش کریں → **شارٹ لسٹ** ٹیب، **+ شارٹ لسٹ میں شامل کریں** (ضروریات سے خودکار فلٹر)۔',
-      '• کلائنٹ کو پسند آئے → اس پر **حتمی قرار دیں** — تجاویز میں منتقلی اور 7 دن فالو اپ۔',
-      '• نارنجی تصدیق باقی؟ → **نمائندے کو بتائیں** — تصدیق کسٹمر سروس کرتی ہے، آپ نہیں۔',
-      '• پہلے پروفائل شیئر کرنی ہو؟ شارٹ لسٹ آئٹم پر **واٹس ایپ پر شیئر کریں** استعمال کریں۔',
-      '• کلائنٹ نے دلچسپی دکھائی → تجاویز کے اوپر **💍 حتمی رشتہ** کارڈ دیکھیں۔',
-      '• تعارف کروانا ہو؟ براؤز سے امیدوار کی پروفائل پر **رابطے کی درخواست** دیں۔',
-      '• یقین نہیں کہ ایپ میسج پہنچے گا؟ خلاصہ ٹیب پر **ایپ سرگرمی کا نشان** دیکھیں۔',
+      '• کام شروع ← **آن لائن** دبائیں۔',
+      '• سب سے پہلے **آج کی کالز**، پھر **آج ملی** دیکھیں۔',
+      '• ہر کال کے بعد ← **کال ہو گئی؟ اپ ڈیٹ کریں** اور اگلی تاریخ۔',
+      '• نیا شخص ← **نیا کلائنٹ شامل کریں** (یا **💍 نیا نکاح پروفائل**)۔ پہلے سے لیڈ ہو؟ وہی کھولیں۔',
+      '• کارڈ پر پروفائل بنائیں ← کلائنٹ کے اپنے نمبر سے بنائیں۔',
+      '• فیس مل گئی ← **فیس کی رسید اپ لوڈ کریں** TID کے ساتھ۔ CR چیک کرے گی، ایڈمن تصدیق کرے گا۔',
+      '• تصدیق ہو گئی ← پسند، شارٹ لسٹ، **حتمی قرار دیں**، پیکج۔',
+      '• لیڈ بند کرنی ہو ← وجہ لکھیں؛ ایڈمن منظوری دے گا۔',
+      '• دن ختم ← **آف لائن** دبائیں۔',
     ]),
   ];
 }

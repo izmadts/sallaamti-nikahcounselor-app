@@ -833,21 +833,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vsNotRegisteredExplain =>
-      'یہ کلائنٹ ابھی رجسٹر نہیں ہوا۔ پہلے رجسٹر کریں، پھر کسٹمر سروس تصدیق کرے گی۔';
+      'یہ کلائنٹ ابھی رجسٹر نہیں ہوا۔ پہلے اس کی پروفائل بنائیں، پھر تصدیقی فیس لیں۔';
 
   @override
   String get vsRegisterButton => 'رجسٹر کریں';
 
   @override
   String get vsPendingExplain =>
-      'کسٹمر سروس نے ابھی اس کلائنٹ کی تصدیق نہیں کی۔ ابھی رشتے نہ بھیجیں، کسٹمر سروس سے تصدیق اور ادائیگی کروائیں۔';
+      'اس کلائنٹ کی ابھی تصدیق نہیں ہوئی۔ ابھی رشتے نہ بھیجیں۔ فیس لے کر رسید اپ لوڈ کریں (CR چیک کرے گی، ایڈمن تصدیق کرے گا)، یا کسٹمر سروس کو بتائیں۔';
 
   @override
   String get vsTellRepresentative => 'نمائندے کو بتائیں';
 
   @override
   String get vsRejectedExplain =>
-      'کسٹمر سروس نے تصدیق رد کر دی ہے۔ وجہ جاننے اور ٹھیک کرنے کے لیے ان سے بات کریں۔';
+      'یہ تصدیق رد ہو گئی ہے۔ وجہ جاننے اور ٹھیک کرنے کے لیے کسٹمر سروس سے بات کریں۔';
 
   @override
   String get vsVerifiedExplain =>
@@ -858,7 +858,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vsLockedExplain =>
-      'رشتے صرف تب چنے اور بھیجے جا سکتے ہیں جب کسٹمر سروس اس کلائنٹ کی تصدیق کر دے۔';
+      'رشتے صرف تب چنے اور بھیجے جا سکتے ہیں جب اس کلائنٹ کی تصدیق ہو جائے۔';
 
   @override
   String get helpWhatToDo => 'یہاں کیا کرنا ہے';
@@ -1075,7 +1075,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get walkInPendingExplain =>
-      'اب کسٹمر سروس کلائنٹ کو فون کر کے تصدیق کرے گی اور تصدیقی فیس لے گی۔ تب تک رشتے نہ بھیجیں۔ کسٹمر سروس کو بتانے کے لیے نیچے بٹن دبائیں۔';
+      'اب تصدیقی فیس: اگر آپ نے لی ہے تو کلائنٹ کے صفحے پر رسید اپ لوڈ کریں (CR چیک کرے گی، ایڈمن تصدیق کرے گا)۔ نہیں لی تو کسٹمر سروس کو بتانے کے لیے نیچے بٹن دبائیں۔ تصدیق تک رشتے نہ بھیجیں۔';
 
   @override
   String get walkInFillPreferences => 'ابھی رشتے کی پسند بھریں';
@@ -1191,7 +1191,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get taskRegisterSub => 'ابھی رجسٹر نہیں ہوا';
 
   @override
-  String get taskVerifySub => 'کسٹمر سروس کی تصدیق کا انتظار';
+  String get taskVerifySub => 'فیس اور تصدیق کا انتظار';
 
   @override
   String get taskRequirements => 'پسند پوچھیں';

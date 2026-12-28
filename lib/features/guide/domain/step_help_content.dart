@@ -22,7 +22,8 @@ class StepHelpContent {
       todo: [
         'یہاں آپ کے آج کے سارے کام لکھے ہیں — اوپر سے شروع کریں۔',
         'ہر کام پر بڑا بٹن دبائیں: فون، رجسٹر، یا رشتے۔',
-        'نارنجی نشان والے کلائنٹ کی تصدیق باقی ہے — "نمائندے کو بتائیں" دبائیں۔',
+        'نارنجی نشان والے کلائنٹ کی تصدیق باقی ہے — فیس لی ہو تو "فیس کی رسید اپ لوڈ کریں"، ورنہ "نمائندے کو بتائیں" دبائیں۔',
+        'دن شروع کریں تو اوپر "آن لائن" دبائیں، ختم ہو تو "آف لائن"۔',
       ],
       careful: [
         'کام ہو جائے تو کلائنٹ کی حیثیت ضرور بدلیں، ورنہ وہ کام یہاں دوبارہ آئے گا۔',
@@ -33,10 +34,11 @@ class StepHelpContent {
       todo: [
         'یہ آپ کے سارے کلائنٹ ہیں۔ کسی پر دبا کر اس کا صفحہ کھولیں۔',
         'نیا کلائنٹ ملا ہو تو نیچے "نیا کلائنٹ" بٹن دبائیں۔',
+        'اوپر کے بٹن: کالیں باقی، آج ملی، آج بدلی۔ کارڈ پر "پروفائل بنائیں" ہو تو پہلے پروفائل بنائیں۔',
         'رنگ دیکھیں: سبز = کام شروع کریں، نارنجی = تصدیق باقی، سرخ = تصدیق رد۔',
       ],
       careful: [
-        'نارنجی یا سرخ کلائنٹ کے لیے ابھی رشتے نہ بھیجیں — پہلے کسٹمر سروس سے تصدیق کروائیں۔',
+        'نارنجی یا سرخ کلائنٹ کے لیے ابھی رشتے نہ بھیجیں — پہلے فیس اور تصدیق مکمل کروائیں۔',
       ],
     ),
     HelpStep.addClient: StepHelp(
@@ -48,6 +50,7 @@ class StepHelpContent {
       careful: [
         'نمبر غور سے لکھیں — اسی نمبر پر آپ کلائنٹ سے بات کریں گے۔',
         'جو کلائنٹ آپ خود بنائیں وہ ہمیشہ آپ کا ہی رہتا ہے۔',
+        'ایک شخص کی ایک ہی لیڈ: نمبر پہلے سے ہو تو ایپ وہ لیڈ دکھائے گی — وہی کھولیں، دوسری نہ بنائیں۔',
       ],
     ),
     HelpStep.overview: StepHelp(
@@ -59,7 +62,8 @@ class StepHelpContent {
         'تصدیق ہو جائے تو کلائنٹ کو پیکج بتائیں اور "پیکج منتخب کریں" دبائیں۔',
       ],
       careful: [
-        'تصدیق اور اس کی فیس صرف کسٹمر سروس لیتی ہے — آپ صرف پیکج بیچتے ہیں۔',
+        'تصدیقی فیس آپ لے سکتے ہیں: "فیس کی رسید اپ لوڈ کریں" دبا کر TID اور صاف تصویر لگائیں۔ CR چیک کرتی ہے، ایڈمن تصدیق کرتا ہے۔',
+        'لیڈ بند کرنی ہو تو وجہ لکھیں — ایڈمن کی منظوری تک لیڈ کھلی رہتی ہے۔',
         'کلائنٹ کا شناختی کارڈ یا تصویر خود نہ مانگیں۔',
       ],
     ),
@@ -79,11 +83,12 @@ class StepHelpContent {
       todo: [
         'ہر حصہ بھر کر "محفوظ کریں اور آگے" دبائیں — ہر حصہ خود محفوظ ہو جاتا ہے۔',
         'آخر میں کلائنٹ کا لاگ اِن نظر آئے گا — اسے کاپی کر کے کلائنٹ کو بھیجیں۔',
-        'رجسٹریشن کے بعد کسٹمر سروس کلائنٹ کو فون کر کے تصدیق اور فیس لے گی۔',
+        'کلائنٹ کو اسی کے نمبر سے رجسٹر کریں۔ اس نمبر پر اس کا اکاؤنٹ پہلے سے ہو تو ایپ وہی استعمال کرتی ہے۔',
+        'رجسٹریشن کے بعد فیس لی ہو تو کلائنٹ کے صفحے پر "فیس کی رسید اپ لوڈ کریں" دبائیں۔',
       ],
       careful: [
         'رجسٹر کے بعد کلائنٹ "تصدیق باقی" (نارنجی) میں رہے گا — اس دوران رشتے نہیں بھیجے جا سکتے۔',
-        'جلدی کے لیے "نمائندے کو بتائیں" دبا کر کسٹمر سروس کو اطلاع دیں۔',
+        'فیس آپ نے نہیں لی تو "نمائندے کو بتائیں" دبا کر کسٹمر سروس کو اطلاع دیں۔',
       ],
     ),
     HelpStep.shortlist: StepHelp(
@@ -159,7 +164,8 @@ class StepHelpContent {
       todo: [
         'All your work for today is listed here, start from the top.',
         'Press the big button on each task: Call, Register or Matches.',
-        'An orange marker means verification is pending, press "Tell representative".',
+        'An orange marker means verification is pending: fee collected? Press "Upload fee receipt", otherwise "Tell representative".',
+        'Press "Online" at the top when you start, "Offline" when you finish.',
       ],
       careful: [
         "Once a task is done, update the client's status, or the task will keep coming back here.",
@@ -170,10 +176,11 @@ class StepHelpContent {
       todo: [
         'These are all your clients. Tap one to open their page.',
         'Got a new client? Press "Add client" at the bottom.',
+        'Chips at the top: Calls due, Given today, Changed today. A card that says "Make profile" needs its profile first.',
         'Read the colours: green = start working, orange = verification pending, red = verification rejected.',
       ],
       careful: [
-        "Don't send matches to an orange or red client yet — get customer service to verify them first.",
+        "Don't send matches to an orange or red client yet — get the fee and verification done first.",
       ],
     ),
     HelpStep.addClient: StepHelp(
@@ -185,6 +192,7 @@ class StepHelpContent {
       careful: [
         "Type the number carefully — it's the number you'll use to talk to the client.",
         'A client you create yourself always stays yours.',
+        'One lead per person: if the number is already on a lead, the app shows that lead. Open it instead of making another.',
       ],
     ),
     HelpStep.overview: StepHelp(
@@ -196,7 +204,8 @@ class StepHelpContent {
         'Once verified, tell the client about the packages and press "Select package".',
       ],
       careful: [
-        'Only customer service handles verification and its fee. You sell packages only.',
+        'You may collect the verification fee: press "Upload fee receipt", add the TID and a clear photo. CR checks it, the admin verifies.',
+        'To close a lead, write the reason. It stays open until the admin approves.',
         "Don't ask the client for their CNIC or photo yourself.",
       ],
     ),
@@ -216,11 +225,12 @@ class StepHelpContent {
       todo: [
         'Fill each part and press "Save & continue" (every part saves on its own.)',
         "At the end you'll see the client's login — copy it and send it to the client.",
-        'After registration, customer service calls the client to verify them and take the fee.',
+        "Register the client with their own number. If they already have an account with it, the app uses that account.",
+        'Fee collected? After registering press "Upload fee receipt" on the client\'s page.',
       ],
       careful: [
         'After registering, the client stays "Verification pending" (orange). No matches can be sent meanwhile.',
-        'To speed it up, press "Tell representative" to let customer service know.',
+        'If you did not collect the fee, press "Tell representative" to let customer service know.',
       ],
     ),
     HelpStep.shortlist: StepHelp(

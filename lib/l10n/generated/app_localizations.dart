@@ -1655,7 +1655,7 @@ abstract class AppLocalizations {
   /// No description provided for @vsNotRegisteredExplain.
   ///
   /// In en, this message translates to:
-  /// **'This client is not registered yet. Register them first. Then customer service will verify them.'**
+  /// **'This client is not registered yet. Make their profile first, then collect the verification fee.'**
   String get vsNotRegisteredExplain;
 
   /// No description provided for @vsRegisterButton.
@@ -1667,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @vsPendingExplain.
   ///
   /// In en, this message translates to:
-  /// **'Customer service hasn\'t verified this client yet. Don\'t send matches yet. Ask customer service to verify them and take the payment.'**
+  /// **'This client isn\'t verified yet. Don\'t send matches yet. Collect the fee and upload the receipt (CR checks, the admin verifies), or tell customer service.'**
   String get vsPendingExplain;
 
   /// No description provided for @vsTellRepresentative.
@@ -1679,7 +1679,7 @@ abstract class AppLocalizations {
   /// No description provided for @vsRejectedExplain.
   ///
   /// In en, this message translates to:
-  /// **'Customer service rejected this verification. Talk to them to find out why and fix it.'**
+  /// **'This verification was rejected. Talk to customer service to find out why and fix it.'**
   String get vsRejectedExplain;
 
   /// No description provided for @vsVerifiedExplain.
@@ -1697,7 +1697,7 @@ abstract class AppLocalizations {
   /// No description provided for @vsLockedExplain.
   ///
   /// In en, this message translates to:
-  /// **'Matches can only be chosen and sent once customer service has verified this client.'**
+  /// **'Matches can only be chosen and sent once this client is verified.'**
   String get vsLockedExplain;
 
   /// No description provided for @helpWhatToDo.
@@ -2093,7 +2093,7 @@ abstract class AppLocalizations {
   /// No description provided for @walkInPendingExplain.
   ///
   /// In en, this message translates to:
-  /// **'Customer service will now call the client, verify them and take the verification payment. Until then, don\'t send matches. Press the button below to tell customer service.'**
+  /// **'Now the verification fee: if you collected it, upload the receipt on the client\'s page (CR checks it, the admin verifies). If not, press the button below to tell customer service. Don\'t send matches until the client is verified.'**
   String get walkInPendingExplain;
 
   /// No description provided for @walkInFillPreferences.
@@ -2297,7 +2297,7 @@ abstract class AppLocalizations {
   /// No description provided for @taskVerifySub.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for customer service to verify'**
+  /// **'Waiting for the fee and verification'**
   String get taskVerifySub;
 
   /// No description provided for @taskRequirements.
