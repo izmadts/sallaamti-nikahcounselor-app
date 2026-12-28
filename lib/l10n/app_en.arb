@@ -802,5 +802,74 @@
   "todayVerified": "Verified today",
   "todayFollowUpsLeft": "Follow-ups left",
   "clientsGivenToday": "Given today",
-  "clientsChangedToday": "Changed today"
+  "clientsChangedToday": "Changed today",
+  "myWorkTitle": "My work",
+  "myWorkToday": "Today",
+  "myWorkComparedWith": "Compared with {dates}",
+  "@myWorkComparedWith": {
+    "placeholders": {
+      "dates": {
+        "type": "String"
+      }
+    }
+  },
+  "myWorkVerifiedTarget": "Verified against your target",
+  "myWorkTargetPerDay": "Target: {n} verified a day.",
+  "@myWorkTargetPerDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "myWorkWhatHappened": "What happened in this period",
+  "myWorkRightNow": "Your leads right now",
+  "myWorkOverdue": "{n} calls are late (date passed)",
+  "@myWorkOverdue": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "myWorkBefore": "before: {n}",
+  "@myWorkBefore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clientsTotal": "{n} clients",
+  "@clientsTotal": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "clientsMetricNote": "Only clients still with you are listed; closed or moved ones are counted on the dashboard but not shown.",
+  "clientsClearFilter": "Clear filter",
+  "verifyQueueTitle": "Verify queue",
+  "verifyQueueSub": "Check receipts and profiles; the admin verifies.",
+  "verifyQueueEmpty": "Nothing waiting. Every client with a receipt is verified.",
+  "verifyHowItWorks": "How it works",
+  "verifyStep1": "Open the receipt: is the amount right, is the transaction ID real, is it not used on another profile?",
+  "verifyStep2": "Check the profile: name, age, city and photo look real?",
+  "verifyStep3": "All good: press \"Checked\". Something wrong: press \"Problem\" and write what.",
+  "verifyStep4": "The admin then confirms the payment and verifies the profile.",
+  "verifyCheckedAllGood": "Checked, all good",
+  "verifyChecked": "Checked",
+  "verifyProblem": "Problem",
+  "verifyNoteOptional": "Note (optional)",
+  "verifyProblemHint": "What is wrong? e.g. amount is less, receipt is old, photo is not real",
+  "verifyProblemTooShort": "Please write what is wrong (at least 5 letters).",
+  "verifyYears": "yrs",
+  "verifyCounselor": "Counselor",
+  "verifyRef": "Ref",
+  "verifyPaymentConfirmed": "Payment confirmed by admin",
+  "verifyPaymentNotConfirmed": "Payment not confirmed yet",
+  "verifyDuplicateReceipt": "This receipt or transaction ID is also on another profile.",
+  "verifySave": "Save",
+  "verifySaved": "Saved"
 }

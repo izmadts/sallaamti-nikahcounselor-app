@@ -1797,4 +1797,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get clientsChangedToday => 'Changed today';
+
+  @override
+  String get myWorkTitle => 'My work';
+
+  @override
+  String get myWorkToday => 'Today';
+
+  @override
+  String myWorkComparedWith(String dates) {
+    return 'Compared with $dates';
+  }
+
+  @override
+  String get myWorkVerifiedTarget => 'Verified against your target';
+
+  @override
+  String myWorkTargetPerDay(int n) {
+    return 'Target: $n verified a day.';
+  }
+
+  @override
+  String get myWorkWhatHappened => 'What happened in this period';
+
+  @override
+  String get myWorkRightNow => 'Your leads right now';
+
+  @override
+  String myWorkOverdue(int n) {
+    return '$n calls are late (date passed)';
+  }
+
+  @override
+  String myWorkBefore(int n) {
+    return 'before: $n';
+  }
+
+  @override
+  String clientsTotal(int n) {
+    return '$n clients';
+  }
+
+  @override
+  String get clientsMetricNote =>
+      'Only clients still with you are listed; closed or moved ones are counted on the dashboard but not shown.';
+
+  @override
+  String get clientsClearFilter => 'Clear filter';
+
+  @override
+  String get verifyQueueTitle => 'Verify queue';
+
+  @override
+  String get verifyQueueSub =>
+      'Check receipts and profiles; the admin verifies.';
+
+  @override
+  String get verifyQueueEmpty =>
+      'Nothing waiting. Every client with a receipt is verified.';
+
+  @override
+  String get verifyHowItWorks => 'How it works';
+
+  @override
+  String get verifyStep1 =>
+      'Open the receipt: is the amount right, is the transaction ID real, is it not used on another profile?';
+
+  @override
+  String get verifyStep2 =>
+      'Check the profile: name, age, city and photo look real?';
+
+  @override
+  String get verifyStep3 =>
+      'All good: press \"Checked\". Something wrong: press \"Problem\" and write what.';
+
+  @override
+  String get verifyStep4 =>
+      'The admin then confirms the payment and verifies the profile.';
+
+  @override
+  String get verifyCheckedAllGood => 'Checked, all good';
+
+  @override
+  String get verifyChecked => 'Checked';
+
+  @override
+  String get verifyProblem => 'Problem';
+
+  @override
+  String get verifyNoteOptional => 'Note (optional)';
+
+  @override
+  String get verifyProblemHint =>
+      'What is wrong? e.g. amount is less, receipt is old, photo is not real';
+
+  @override
+  String get verifyProblemTooShort =>
+      'Please write what is wrong (at least 5 letters).';
+
+  @override
+  String get verifyYears => 'yrs';
+
+  @override
+  String get verifyCounselor => 'Counselor';
+
+  @override
+  String get verifyRef => 'Ref';
+
+  @override
+  String get verifyPaymentConfirmed => 'Payment confirmed by admin';
+
+  @override
+  String get verifyPaymentNotConfirmed => 'Payment not confirmed yet';
+
+  @override
+  String get verifyDuplicateReceipt =>
+      'This receipt or transaction ID is also on another profile.';
+
+  @override
+  String get verifySave => 'Save';
+
+  @override
+  String get verifySaved => 'Saved';
 }

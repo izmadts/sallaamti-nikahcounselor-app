@@ -15,13 +15,26 @@ class ClientRepository {
   // Owner, 28 Dec 2026: given to me today / status changed today.
   static const todayAssignedFilter = '__today_assigned';
   static const todayChangedFilter = '__today_changed';
+  // Owner, 29 Dec 2026: a "My work" number opens its clients, e.g.
+  // verified this week: '__m:verified:this_week' (custom: '__m:x:custom:from:to').
+  static const metricPrefix = '__m:';
+  static String metricFilter(String metric, String range, {String? from, String? to}) =>
+      '$metricPrefix$metric:$range:${from ?? ''}:${to ?? ''}';
+  static bool isMetricFilter(String? status) => status != null && status.startsWith(metricPrefix);
 
   // My requests to reopen a closed lead, with the admin's answer (28 Dec 2026).
   Future<Map<String, dynamic>> reopenRequests() => _client.get('/matchmaker/reopen-requests');
 
-  Future<Map<String, dynamic>> index({String? status, String? search, int page = 1}) =>
-      _client.get('/matchmaker/clients', query: {
-        if (status == dueFilter) 'due': 1
+  Future<Map<String, dynamic>> index({String? status, String? search, int page = 1}) {
+    final m = isMetricFilter(status) ? status!.substring(metricPrefix.length).split(':') : const <String>[];
+    return _client.get('/matchmaker/clients', query: {
+        if (m.isNotEmpty) ...{
+          'metric': m[0],
+          if (m.length > 1 && m[1].isNotEmpty) 'range': m[1],
+          if (m.length > 2 && m[2].isNotEmpty) 'from': m[2],
+          if (m.length > 3 && m[3].isNotEmpty) 'to': m[3],
+        }
+        else if (status == dueFilter) 'due': 1
         else if (status == registeredFilter) 'registered': 1
         else if (status == activeBatchesFilter) 'active_batches': 1
         else if (status == todayAssignedFilter) 'today': 'assigned'
@@ -30,6 +43,20 @@ class ClientRepository {
         if (search != null && search.isNotEmpty) 'search': search,
         'page': page,
       });
+  }
+
+  // "My work" (29 Dec 2026): the counselor's numbers for a period.
+  Future<Map<String, dynamic>> overview({required String range, String? from, String? to}) =>
+      _client.get('/matchmaker/overview', query: {'range': range, if (from != null) 'from': from, if (to != null) 'to': to});
+
+  // Customer service (CR) verify queue: CR checks, the admin verifies.
+  Future<Map<String, dynamic>> verifyQueue({int page = 1}) => _client.get('/matchmaker/verify-queue', query: {'page': page});
+
+  Future<Map<String, dynamic>> csrChecked(int profileId, {String? note}) =>
+      _client.post('/matchmaker/verify/$profileId/approve', data: {if (note != null && note.isNotEmpty) 'note': note});
+
+  Future<Map<String, dynamic>> csrProblem(int profileId, String reason) =>
+      _client.post('/matchmaker/verify/$profileId/reject', data: {'rejection_reason': reason});
 
   // "Call done? Update": status + next call date + note in one step.
   // A counselor's close (Closed / Not Interested / Wrong Number) needs a

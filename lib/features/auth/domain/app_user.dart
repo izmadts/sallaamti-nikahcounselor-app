@@ -22,6 +22,9 @@ class AppUser {
   // Customer service (CSR, 20 Dec 2026): may upload a client's
   // verification-fee receipt. Admin still confirms it.
   final bool canCollectVerificationFee;
+  // Customer service (CR, 29 Dec 2026): checks receipts in the Verify
+  // queue; the admin gives the final verify.
+  final bool isCsr;
 
   AppUser({
     required this.id,
@@ -35,6 +38,7 @@ class AppUser {
     this.ncFeatures = const [],
     this.ncLeadCap,
     this.canCollectVerificationFee = false,
+    this.isCsr = false,
   });
 
   // 'matchmaker' meant "fully certified" before this addendum and still
@@ -58,6 +62,7 @@ class AppUser {
         ncFeatures: (json['nc_features'] as List? ?? []).map((e) => e.toString()).toList(),
         ncLeadCap: json['nc_lead_cap'] as int?,
         canCollectVerificationFee: json['can_collect_verification_fee'] == true,
+        isCsr: json['is_csr'] == true,
       );
 
   // Round-trips through SecureStore so a restored session has something to
@@ -76,5 +81,6 @@ class AppUser {
         'nc_features': ncFeatures,
         'nc_lead_cap': ncLeadCap,
         'can_collect_verification_fee': canCollectVerificationFee,
+        'is_csr': isCsr,
       };
 }

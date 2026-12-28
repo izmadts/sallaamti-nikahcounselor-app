@@ -234,7 +234,7 @@ class _PresenceCardState extends ConsumerState<PresenceCard> {
               decoration: BoxDecoration(color: Colors.red.shade50, borderRadius: BorderRadius.circular(10), border: Border.all(color: Colors.red.shade200)),
               child: Text(_error!, style: TextStyle(color: Colors.red.shade800, fontWeight: FontWeight.w600)),
             ),
-          if (presence['today'] is Map) TodayFigures(today: Map<String, dynamic>.from(presence['today'] as Map)),
+          // Today's figures now sit in "My work" right below (29 Dec 2026).
         ],
       ),
     );

@@ -3385,6 +3385,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Changed today'**
   String get clientsChangedToday;
+
+  /// No description provided for @myWorkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My work'**
+  String get myWorkTitle;
+
+  /// No description provided for @myWorkToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get myWorkToday;
+
+  /// No description provided for @myWorkComparedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with {dates}'**
+  String myWorkComparedWith(String dates);
+
+  /// No description provided for @myWorkVerifiedTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified against your target'**
+  String get myWorkVerifiedTarget;
+
+  /// No description provided for @myWorkTargetPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Target: {n} verified a day.'**
+  String myWorkTargetPerDay(int n);
+
+  /// No description provided for @myWorkWhatHappened.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened in this period'**
+  String get myWorkWhatHappened;
+
+  /// No description provided for @myWorkRightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your leads right now'**
+  String get myWorkRightNow;
+
+  /// No description provided for @myWorkOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} calls are late (date passed)'**
+  String myWorkOverdue(int n);
+
+  /// No description provided for @myWorkBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'before: {n}'**
+  String myWorkBefore(int n);
+
+  /// No description provided for @clientsTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} clients'**
+  String clientsTotal(int n);
+
+  /// No description provided for @clientsMetricNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Only clients still with you are listed; closed or moved ones are counted on the dashboard but not shown.'**
+  String get clientsMetricNote;
+
+  /// No description provided for @clientsClearFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filter'**
+  String get clientsClearFilter;
+
+  /// No description provided for @verifyQueueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify queue'**
+  String get verifyQueueTitle;
+
+  /// No description provided for @verifyQueueSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check receipts and profiles; the admin verifies.'**
+  String get verifyQueueSub;
+
+  /// No description provided for @verifyQueueEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing waiting. Every client with a receipt is verified.'**
+  String get verifyQueueEmpty;
+
+  /// No description provided for @verifyHowItWorks.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get verifyHowItWorks;
+
+  /// No description provided for @verifyStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the receipt: is the amount right, is the transaction ID real, is it not used on another profile?'**
+  String get verifyStep1;
+
+  /// No description provided for @verifyStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the profile: name, age, city and photo look real?'**
+  String get verifyStep2;
+
+  /// No description provided for @verifyStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'All good: press \"Checked\". Something wrong: press \"Problem\" and write what.'**
+  String get verifyStep3;
+
+  /// No description provided for @verifyStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'The admin then confirms the payment and verifies the profile.'**
+  String get verifyStep4;
+
+  /// No description provided for @verifyCheckedAllGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked, all good'**
+  String get verifyCheckedAllGood;
+
+  /// No description provided for @verifyChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked'**
+  String get verifyChecked;
+
+  /// No description provided for @verifyProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get verifyProblem;
+
+  /// No description provided for @verifyNoteOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get verifyNoteOptional;
+
+  /// No description provided for @verifyProblemHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong? e.g. amount is less, receipt is old, photo is not real'**
+  String get verifyProblemHint;
+
+  /// No description provided for @verifyProblemTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write what is wrong (at least 5 letters).'**
+  String get verifyProblemTooShort;
+
+  /// No description provided for @verifyYears.
+  ///
+  /// In en, this message translates to:
+  /// **'yrs'**
+  String get verifyYears;
+
+  /// No description provided for @verifyCounselor.
+  ///
+  /// In en, this message translates to:
+  /// **'Counselor'**
+  String get verifyCounselor;
+
+  /// No description provided for @verifyRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Ref'**
+  String get verifyRef;
+
+  /// No description provided for @verifyPaymentConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment confirmed by admin'**
+  String get verifyPaymentConfirmed;
+
+  /// No description provided for @verifyPaymentNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment not confirmed yet'**
+  String get verifyPaymentNotConfirmed;
+
+  /// No description provided for @verifyDuplicateReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'This receipt or transaction ID is also on another profile.'**
+  String get verifyDuplicateReceipt;
+
+  /// No description provided for @verifySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get verifySave;
+
+  /// No description provided for @verifySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get verifySaved;
 }
 
 class _AppLocalizationsDelegate

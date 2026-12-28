@@ -20,6 +20,7 @@ import '../../clients/data/client_repository.dart';
 import '../../clients/presentation/client_list_screen.dart';
 import '../../clients/presentation/lead_follow_up.dart';
 import '../data/dashboard_repository.dart';
+import 'my_work_card.dart';
 
 // "Aaj ka kaam" (owner-approved plan, 28 Nov 2026): instead of six number
 // tiles that need reading and interpreting, the home screen is a list of
@@ -39,6 +40,7 @@ class DashboardScreen extends ConsumerWidget {
       body: RefreshIndicator(
         onRefresh: () {
           ref.invalidate(presenceProvider);
+          ref.invalidate(myWorkProvider);
           return ref.refresh(dashboardProvider.future);
         },
         child: AsyncValueView(
@@ -55,6 +57,21 @@ class DashboardScreen extends ConsumerWidget {
               KeyedSubtree(key: keys[0], child: const StepHelpStrip(step: HelpStep.today)),
               // Online / Break / Offline and today's figures (28 Dec 2026).
               const PresenceCard(),
+              // "My work" with periods, like the website (29 Dec 2026).
+              const MyWorkCard(),
+              // Customer service: the Verify queue one tap away.
+              if (user?.isCsr ?? false)
+                Card(
+                  margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                  color: Colors.indigo.shade600,
+                  child: ListTile(
+                    leading: const Icon(Icons.fact_check_rounded, color: Colors.white),
+                    title: Text(l10n.verifyQueueTitle, style: const TextStyle(fontWeight: FontWeight.w800, color: Colors.white)),
+                    subtitle: Text(l10n.verifyQueueSub, style: const TextStyle(color: Colors.white70)),
+                    trailing: const Icon(Icons.chevron_right, color: Colors.white),
+                    onTap: () => context.push('/verify-queue'),
+                  ),
+                ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
                 child: Text(

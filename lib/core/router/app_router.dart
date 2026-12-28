@@ -28,6 +28,7 @@ import '../../features/interests/presentation/interests_screen.dart';
 import '../../features/more/presentation/more_screen.dart';
 import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/packages/presentation/packages_screen.dart';
+import '../../features/verify/presentation/verify_queue_screen.dart';
 import '../../features/payment_accounts/presentation/payment_accounts_screen.dart';
 import '../../features/performance/presentation/performance_screen.dart';
 import '../../features/training/presentation/training_guide_screen.dart';
@@ -158,6 +159,7 @@ final routerProvider = Provider<GoRouter>((ref) {
 
       GoRoute(path: '/clients/new', builder: (context, state) => const ClientCreateScreen()),
       GoRoute(path: '/reopen-requests', builder: (context, state) => const ReopenRequestsScreen()),
+      GoRoute(path: '/verify-queue', builder: (context, state) => const VerifyQueueScreen()),
       GoRoute(
         path: '/clients/:id',
         builder: (context, state) => ClientDetailScreen(leadId: int.parse(state.pathParameters['id']!)),

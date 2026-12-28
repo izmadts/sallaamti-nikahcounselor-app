@@ -45,6 +45,19 @@ class MoreScreen extends ConsumerWidget {
               onTap: () => contactRepresentative(context, ref),
             ),
           ),
+          // Customer service (CR, 29 Dec 2026): the Verify queue.
+          if (user?.isCsr ?? false)
+            Card(
+              color: Colors.indigo.shade600,
+              child: ListTile(
+                contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                leading: const CircleAvatar(backgroundColor: Colors.white, child: Icon(Icons.fact_check_rounded, color: Colors.indigo)),
+                title: Text(l10n.verifyQueueTitle, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: Colors.white)),
+                subtitle: Text(l10n.verifyQueueSub, style: const TextStyle(color: Colors.white70)),
+                trailing: const Icon(Icons.chevron_right, color: Colors.white),
+                onTap: () => context.push('/verify-queue'),
+              ),
+            ),
           _MoreTile(icon: Icons.menu_book_outlined, label: l10n.guideTitle, onTap: () => context.push('/guide')),
           _MoreTile(
             icon: Icons.touch_app_rounded,

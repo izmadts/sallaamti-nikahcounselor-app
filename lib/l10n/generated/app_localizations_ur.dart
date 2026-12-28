@@ -1798,4 +1798,126 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get clientsChangedToday => 'آج بدلی';
+
+  @override
+  String get myWorkTitle => 'میرا کام';
+
+  @override
+  String get myWorkToday => 'آج';
+
+  @override
+  String myWorkComparedWith(String dates) {
+    return 'مقابلہ: $dates';
+  }
+
+  @override
+  String get myWorkVerifiedTarget => 'ہدف کے مقابلے میں ویریفائیڈ';
+
+  @override
+  String myWorkTargetPerDay(int n) {
+    return 'ہدف: روزانہ $n ویریفائیڈ۔';
+  }
+
+  @override
+  String get myWorkWhatHappened => 'اس مدت میں کیا ہوا';
+
+  @override
+  String get myWorkRightNow => 'اس وقت آپ کی لیڈز';
+
+  @override
+  String myWorkOverdue(int n) {
+    return '$n کالز لیٹ ہیں (تاریخ گزر گئی)';
+  }
+
+  @override
+  String myWorkBefore(int n) {
+    return 'پہلے: $n';
+  }
+
+  @override
+  String clientsTotal(int n) {
+    return '$n کلائنٹس';
+  }
+
+  @override
+  String get clientsMetricNote =>
+      'یہاں صرف وہ کلائنٹس ہیں جو ابھی آپ کے پاس ہیں؛ بند یا منتقل ہونے والے ڈیش بورڈ پر گنے جاتے ہیں مگر یہاں نظر نہیں آتے۔';
+
+  @override
+  String get clientsClearFilter => 'فلٹر ہٹائیں';
+
+  @override
+  String get verifyQueueTitle => 'ویریفائی قطار';
+
+  @override
+  String get verifyQueueSub =>
+      'رسید اور پروفائل چیک کریں؛ ویریفائی ایڈمن کرے گا۔';
+
+  @override
+  String get verifyQueueEmpty =>
+      'کچھ باقی نہیں۔ رسید والے سب کلائنٹس ویریفائی ہو چکے ہیں۔';
+
+  @override
+  String get verifyHowItWorks => 'طریقہ کار';
+
+  @override
+  String get verifyStep1 =>
+      'رسید کھولیں: کیا رقم صحیح ہے، ٹرانزیکشن آئی ڈی اصلی ہے، کسی اور پروفائل پر تو استعمال نہیں ہوئی؟';
+
+  @override
+  String get verifyStep2 =>
+      'پروفائل چیک کریں: نام، عمر، شہر اور تصویر اصلی لگتے ہیں؟';
+
+  @override
+  String get verifyStep3 =>
+      'سب ٹھیک ہو تو \"چیک ہو گیا\" دبائیں۔ کچھ غلط ہو تو \"مسئلہ\" دبا کر لکھیں کیا۔';
+
+  @override
+  String get verifyStep4 =>
+      'اس کے بعد ایڈمن فیس کنفرم کر کے پروفائل ویریفائی کرتا ہے۔';
+
+  @override
+  String get verifyCheckedAllGood => 'چیک ہو گیا، سب ٹھیک';
+
+  @override
+  String get verifyChecked => 'چیک ہو گیا';
+
+  @override
+  String get verifyProblem => 'مسئلہ';
+
+  @override
+  String get verifyNoteOptional => 'نوٹ (اختیاری)';
+
+  @override
+  String get verifyProblemHint =>
+      'کیا غلط ہے؟ مثلاً رقم کم ہے، رسید پرانی ہے، تصویر اصلی نہیں';
+
+  @override
+  String get verifyProblemTooShort =>
+      'براہ کرم لکھیں کیا غلط ہے (کم از کم 5 حروف)۔';
+
+  @override
+  String get verifyYears => 'سال';
+
+  @override
+  String get verifyCounselor => 'کونسلر';
+
+  @override
+  String get verifyRef => 'حوالہ';
+
+  @override
+  String get verifyPaymentConfirmed => 'ایڈمن نے فیس کنفرم کر دی';
+
+  @override
+  String get verifyPaymentNotConfirmed => 'فیس ابھی کنفرم نہیں ہوئی';
+
+  @override
+  String get verifyDuplicateReceipt =>
+      'یہی رسید یا ٹرانزیکشن آئی ڈی کسی اور پروفائل پر بھی ہے۔';
+
+  @override
+  String get verifySave => 'محفوظ کریں';
+
+  @override
+  String get verifySaved => 'محفوظ ہو گیا';
 }
