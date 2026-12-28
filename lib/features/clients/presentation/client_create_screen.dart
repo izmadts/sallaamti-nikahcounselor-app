@@ -18,7 +18,10 @@ import 'client_list_screen.dart';
 // instead of dropdowns; email, "looking for" and notes fold away under
 // "More details". Same fields and API call as before.
 class ClientCreateScreen extends ConsumerStatefulWidget {
-  const ClientCreateScreen({super.key});
+  // Owner, 29 Dec 2026: "New Nikah Profile" = this form, then straight into
+  // the profile wizard (/clients/:id/profile) for the new client.
+  final bool forProfile;
+  const ClientCreateScreen({super.key, this.forProfile = false});
 
   @override
   ConsumerState<ClientCreateScreen> createState() => _ClientCreateScreenState();
@@ -69,7 +72,7 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
       ref.invalidate(clientListProvider);
       if (!mounted) return;
       final client = Map<String, dynamic>.from(data['client'] as Map);
-      context.pushReplacement('/clients/${client['id']}');
+      context.pushReplacement(widget.forProfile ? '/clients/${client['id']}/profile' : '/clients/${client['id']}');
     } on ApiException catch (e) {
       if (mounted) {
         setState(() {
@@ -103,7 +106,7 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.clientsAddNew),
+        title: Text(widget.forProfile ? '💍 ${l10n.newNikahProfile}' : l10n.clientsAddNew),
         actions: const [StepHelpButton(step: HelpStep.addClient)],
       ),
       body: AsyncValueView(
@@ -119,6 +122,13 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 InlineErrorBanner(message: _error),
+                if (widget.forProfile)
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(color: const Color(0xFFBE185D).withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
+                    child: Text(l10n.newNikahProfileSteps, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  ),
                 if (_error != null && _reopenRequested)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
@@ -233,7 +243,7 @@ class _ClientCreateScreenState extends ConsumerState<ClientCreateScreen> {
                     onPressed: _submitting ? null : _submit,
                     label: _submitting
                         ? const SizedBox(height: 22, width: 22, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white))
-                        : Text(l10n.clientSave),
+                        : Text(widget.forProfile ? l10n.newNikahProfileNext : l10n.clientSave),
                   ),
                 ),
               ],

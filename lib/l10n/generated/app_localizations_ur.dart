@@ -1972,4 +1972,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get factsCompleteProfile => 'پروفائل مکمل کریں';
+
+  @override
+  String get newNikahProfile => 'نیا نکاح پروفائل';
+
+  @override
+  String get newNikahProfileSteps =>
+      'پہلا قدم: کلائنٹ کون ہے۔ دوسرا قدم: پروفائل وزرڈ کھلے گا، یہ تفصیل پہلے سے بھری ہوگی، اور پروفائل اسی کلائنٹ سے جڑ جائے گی۔';
+
+  @override
+  String get newNikahProfileNext => 'آگے: پروفائل وزرڈ ←';
 }

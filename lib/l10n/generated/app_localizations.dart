@@ -3685,6 +3685,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Complete profile'**
   String get factsCompleteProfile;
+
+  /// No description provided for @newNikahProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'New Nikah Profile'**
+  String get newNikahProfile;
+
+  /// No description provided for @newNikahProfileSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1: who the client is. Step 2: the profile wizard opens with these details filled in, and the profile is linked to this client.'**
+  String get newNikahProfileSteps;
+
+  /// No description provided for @newNikahProfileNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: profile wizard →'**
+  String get newNikahProfileNext;
 }
 
 class _AppLocalizationsDelegate

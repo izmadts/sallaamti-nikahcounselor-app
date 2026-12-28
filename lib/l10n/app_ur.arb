@@ -649,5 +649,8 @@
   "factsRequirementsSet": "پسند لکھ دی",
   "factsGivenOn": "ملی {date}",
   "factsMakeProfile": "پروفائل بنائیں",
-  "factsCompleteProfile": "پروفائل مکمل کریں"
+  "factsCompleteProfile": "پروفائل مکمل کریں",
+  "newNikahProfile": "نیا نکاح پروفائل",
+  "newNikahProfileSteps": "پہلا قدم: کلائنٹ کون ہے۔ دوسرا قدم: پروفائل وزرڈ کھلے گا، یہ تفصیل پہلے سے بھری ہوگی، اور پروفائل اسی کلائنٹ سے جڑ جائے گی۔",
+  "newNikahProfileNext": "آگے: پروفائل وزرڈ ←"
 }

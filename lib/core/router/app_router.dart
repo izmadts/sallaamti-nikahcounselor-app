@@ -157,7 +157,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/payment-accounts', builder: (context, state) => const PaymentAccountsScreen()),
       GoRoute(path: '/packages', builder: (context, state) => const PackagesScreen()),
 
-      GoRoute(path: '/clients/new', builder: (context, state) => const ClientCreateScreen()),
+      GoRoute(path: '/clients/new', builder: (context, state) => ClientCreateScreen(forProfile: state.uri.queryParameters['profile'] == '1')),
       GoRoute(path: '/reopen-requests', builder: (context, state) => const ReopenRequestsScreen()),
       GoRoute(path: '/verify-queue', builder: (context, state) => const VerifyQueueScreen()),
       GoRoute(

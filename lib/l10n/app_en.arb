@@ -901,5 +901,8 @@
     }
   },
   "factsMakeProfile": "Make profile",
-  "factsCompleteProfile": "Complete profile"
+  "factsCompleteProfile": "Complete profile",
+  "newNikahProfile": "New Nikah Profile",
+  "newNikahProfileSteps": "Step 1: who the client is. Step 2: the profile wizard opens with these details filled in, and the profile is linked to this client.",
+  "newNikahProfileNext": "Next: profile wizard →"
 }

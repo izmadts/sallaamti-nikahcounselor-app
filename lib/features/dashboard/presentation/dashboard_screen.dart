@@ -59,6 +59,16 @@ class DashboardScreen extends ConsumerWidget {
               const PresenceCard(),
               // "My work" with periods, like the website (29 Dec 2026).
               const MyWorkCard(),
+              // Owner, 29 Dec 2026: a new client and their profile in one go.
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
+                child: FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: const Color(0xFFBE185D), padding: const EdgeInsets.symmetric(vertical: 14)),
+                  icon: const Icon(Icons.person_add_alt_1_rounded),
+                  label: Text('💍 ${l10n.newNikahProfile}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                  onPressed: () => context.push('/clients/new?profile=1'),
+                ),
+              ),
               // Customer service: the Verify queue one tap away.
               if (user?.isCsr ?? false)
                 Card(

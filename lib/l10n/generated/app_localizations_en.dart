@@ -1971,4 +1971,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get factsCompleteProfile => 'Complete profile';
+
+  @override
+  String get newNikahProfile => 'New Nikah Profile';
+
+  @override
+  String get newNikahProfileSteps =>
+      'Step 1: who the client is. Step 2: the profile wizard opens with these details filled in, and the profile is linked to this client.';
+
+  @override
+  String get newNikahProfileNext => 'Next: profile wizard →';
 }

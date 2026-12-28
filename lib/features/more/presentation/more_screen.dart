@@ -58,6 +58,7 @@ class MoreScreen extends ConsumerWidget {
                 onTap: () => context.push('/verify-queue'),
               ),
             ),
+          _MoreTile(icon: Icons.person_add_alt_1_rounded, label: '💍 ${l10n.newNikahProfile}', color: const Color(0xFFBE185D), onTap: () => context.push('/clients/new?profile=1')),
           _MoreTile(icon: Icons.menu_book_outlined, label: l10n.guideTitle, onTap: () => context.push('/guide')),
           _MoreTile(
             icon: Icons.touch_app_rounded,
