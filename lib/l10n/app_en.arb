@@ -85,7 +85,7 @@
   "navInterests": "Interests",
   "navMore": "More",
   "clientsTitle": "My Clients",
-  "clientsSearchHint": "Search name, phone or Profile #",
+  "clientsSearchHint": "Number in any form, name, city or #",
   "clientsFilterStatus": "Status",
   "clientsAll": "All",
   "clientsAddNew": "Add Client",

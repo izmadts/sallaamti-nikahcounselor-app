@@ -569,7 +569,7 @@ abstract class AppLocalizations {
   /// No description provided for @clientsSearchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search name, phone or Profile #'**
+  /// **'Number in any form, name, city or #'**
   String get clientsSearchHint;
 
   /// No description provided for @clientsFilterStatus.

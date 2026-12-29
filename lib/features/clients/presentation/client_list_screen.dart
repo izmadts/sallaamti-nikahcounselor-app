@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -156,6 +158,26 @@ class ClientListScreen extends ConsumerStatefulWidget {
 class _ClientListScreenState extends ConsumerState<ClientListScreen> {
   final _searchController = TextEditingController();
   final _scrollController = ScrollController();
+  // Smart search (owner, 29 Dec 2026): the list searches 400 ms after the
+  // counselor stops typing (3+ letters, or cleared); Enter still searches at once.
+  Timer? _searchDebounce;
+
+  void _search(String value, {bool now = false}) {
+    _searchDebounce?.cancel();
+    final v = value.trim();
+    if (!now && v.isNotEmpty && v.length < 3) return;
+    void run() {
+      if (!mounted) return;
+      final current = ref.read(clientListFilterProvider);
+      if (current.search == v) return;
+      ref.read(clientListFilterProvider.notifier).state = (status: current.status, search: v);
+    }
+    if (now) {
+      run();
+    } else {
+      _searchDebounce = Timer(const Duration(milliseconds: 400), run);
+    }
+  }
 
   @override
   void initState() {
@@ -173,6 +195,7 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
   void dispose() {
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
+    _searchDebounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
@@ -206,7 +229,9 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
                 prefixIcon: const Icon(Icons.search),
                 isDense: true,
               ),
-              onSubmitted: (v) => ref.read(clientListFilterProvider.notifier).state = (status: filter.status, search: v),
+              textInputAction: TextInputAction.search,
+              onChanged: _search,
+              onSubmitted: (v) => _search(v, now: true),
             ),
           ),
           SizedBox(

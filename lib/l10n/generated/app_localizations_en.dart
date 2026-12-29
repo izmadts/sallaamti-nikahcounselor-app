@@ -257,7 +257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clientsTitle => 'My Clients';
 
   @override
-  String get clientsSearchHint => 'Search name, phone or Profile #';
+  String get clientsSearchHint => 'Number in any form, name, city or #';
 
   @override
   String get clientsFilterStatus => 'Status';

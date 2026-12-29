@@ -258,7 +258,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get clientsTitle => 'میرے کلائنٹس';
 
   @override
-  String get clientsSearchHint => 'نام، فون یا پروفائل نمبر سے تلاش کریں';
+  String get clientsSearchHint => 'نمبر کسی بھی طرح، نام، شہر یا #';
 
   @override
   String get clientsFilterStatus => 'حالت';
