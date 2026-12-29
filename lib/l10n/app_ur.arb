@@ -390,6 +390,7 @@
   "walkInCnicNote": "شناختی کارڈ اور تصویر یہاں نہیں لی جاتی، کسٹمر سروس تصدیق کے لیے فون کرتے وقت خود لیتی ہے۔",
   "profileNumber": "پروفائل نمبر {id}",
   "leadStatusNew": "نیا",
+  "leadStatusLate": "لیٹ: رابطہ نہیں ہوا",
   "leadStatusContacted": "فالو اپ",
   "leadStatusReached": "رابطہ ہو گیا",
   "leadStatusNoWhatsapp": "واٹس ایپ نہیں",

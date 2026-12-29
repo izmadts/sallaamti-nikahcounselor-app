@@ -256,7 +256,7 @@ class _ClientListScreenState extends ConsumerState<ClientListScreen> {
                 // Owner, 28 Dec 2026: today's leads apart from all the old "New" ones.
                 _StatusFilterChip(label: '📥 ${l10n.clientsGivenToday}', count: async.countFor(ClientRepository.todayAssignedFilter), value: ClientRepository.todayAssignedFilter, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
                 _StatusFilterChip(label: '🔄 ${l10n.clientsChangedToday}', count: async.countFor(ClientRepository.todayChangedFilter), value: ClientRepository.todayChangedFilter, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
-                for (final s in StatusChip.leadStatuses)
+                for (final s in StatusChip.filterStatuses)
                   _StatusFilterChip(label: StatusChip.leadStatusLabel(l10n, s), count: async.countFor(s), value: s, selected: filter.status, onSelect: (v) => ref.read(clientListFilterProvider.notifier).state = (status: v, search: filter.search)),
               ],
             ),
@@ -403,7 +403,7 @@ class _StatusFilterChip extends StatelessWidget {
       child: ChoiceChip(
         label: Text(count == null ? label : '$label  $count'),
         selected: isSelected,
-        selectedColor: StatusChip.leadStatuses.contains(value) ? StatusChip.leadStatusColor(value) : MatchmakerTheme.plum,
+        selectedColor: StatusChip.filterStatuses.contains(value) ? StatusChip.leadStatusColor(value) : MatchmakerTheme.plum,
         labelStyle: TextStyle(color: isSelected ? Colors.white : null, fontWeight: FontWeight.w600),
         onSelected: (_) => onSelect(value),
       ),

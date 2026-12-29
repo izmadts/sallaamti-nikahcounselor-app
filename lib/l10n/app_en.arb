@@ -469,6 +469,7 @@
     }
   },
   "leadStatusNew": "New",
+  "leadStatusLate": "Late: no contact",
   "leadStatusContacted": "Follow-up",
   "leadStatusReached": "Contacted",
   "leadStatusNoWhatsapp": "No WhatsApp",

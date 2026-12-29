@@ -2126,6 +2126,12 @@ abstract class AppLocalizations {
   /// **'New'**
   String get leadStatusNew;
 
+  /// No description provided for @leadStatusLate.
+  ///
+  /// In en, this message translates to:
+  /// **'Late: no contact'**
+  String get leadStatusLate;
+
   /// No description provided for @leadStatusContacted.
   ///
   /// In en, this message translates to:

@@ -147,7 +147,8 @@ class LeadCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final status = client['status'] as String? ?? 'new';
-    final color = StatusChip.leadStatusColor(status);
+    final shown = StatusChip.shownStatus(client); // Late after 24 hours as New
+    final color = StatusChip.leadStatusColor(shown);
     final phone = client['phone'] as String?;
     final profileId = client['nikah_profile_id'] as int?;
     final open = !StatusChip.noFollowUpStatuses.contains(status);
@@ -181,7 +182,7 @@ class LeadCard extends ConsumerWidget {
                                 style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
                           ),
                           if (extraTrailing != null) ...[extraTrailing!, const SizedBox(width: 6)],
-                          StatusChip.filledLeadStatus(status, l10n),
+                          StatusChip.filledLeadStatus(shown, l10n),
                         ],
                       ),
                       const SizedBox(height: 6),

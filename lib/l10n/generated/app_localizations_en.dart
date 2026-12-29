@@ -1094,6 +1094,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get leadStatusNew => 'New';
 
   @override
+  String get leadStatusLate => 'Late: no contact';
+
+  @override
   String get leadStatusContacted => 'Follow-up';
 
   @override

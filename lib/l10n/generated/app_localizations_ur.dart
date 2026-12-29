@@ -1096,6 +1096,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get leadStatusNew => 'نیا';
 
   @override
+  String get leadStatusLate => 'لیٹ: رابطہ نہیں ہوا';
+
+  @override
   String get leadStatusContacted => 'فالو اپ';
 
   @override

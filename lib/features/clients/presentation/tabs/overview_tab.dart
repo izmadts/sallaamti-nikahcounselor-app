@@ -502,7 +502,8 @@ class _LeadStatusCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final status = client['status'] as String? ?? 'new';
-    final color = StatusChip.leadStatusColor(status);
+    final shown = StatusChip.shownStatus(client); // Late after 24 hours as New
+    final color = StatusChip.leadStatusColor(shown);
 
     return Container(
       padding: const EdgeInsets.all(14),
@@ -518,7 +519,7 @@ class _LeadStatusCard extends ConsumerWidget {
             children: [
               Text(l10n.leadStatusCardTitle, style: TextStyle(fontWeight: FontWeight.w700, color: Colors.grey.shade800)),
               const Spacer(),
-              StatusChip.filledLeadStatus(status, l10n),
+              StatusChip.filledLeadStatus(shown, l10n),
             ],
           ),
           const SizedBox(height: 8),

@@ -20,9 +20,22 @@ class StatusChip extends StatelessWidget {
     'pending_payment', 'verified', 'closed',
   ];
 
+  // The filter chips on My Clients: Late right after New (owner, 29 Dec
+  // 2026: a lead is New for 24 hours, then Late until someone calls).
+  // 'late' is never a status to save.
+  static const filterStatuses = [
+    'new', 'late', 'reached', 'contacted', 'no_whatsapp', 'account_registered',
+    'pending_payment', 'verified', 'closed',
+  ];
+
+  // The status to show for a client: 'late' when the server says so.
+  static String shownStatus(Map<String, dynamic> client) =>
+      client['is_late'] == true ? 'late' : (client['status'] as String? ?? 'new');
+
   // Display label only — the stored status value is never translated.
   static String leadStatusLabel(AppLocalizations l10n, String status) => switch (status) {
         'new' => l10n.leadStatusNew,
+        'late' => l10n.leadStatusLate,
         'reached' => l10n.leadStatusReached,
         'contacted' => l10n.leadStatusContacted,
         'no_whatsapp' => l10n.leadStatusNoWhatsapp,
@@ -39,6 +52,7 @@ class StatusChip extends StatelessWidget {
   // takes this colour, so a counselor tells statuses apart at a glance).
   static const _leadColors = <String, Color>{
     'new': Colors.blue,
+    'late': Color(0xFFDC2626),
     'reached': Colors.indigo,
     'contacted': Color(0xFFF59E0B),
     'no_whatsapp': Colors.purple,
