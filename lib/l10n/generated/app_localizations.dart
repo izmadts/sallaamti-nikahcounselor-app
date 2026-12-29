@@ -3548,6 +3548,12 @@ abstract class AppLocalizations {
   /// **'yrs'**
   String get verifyYears;
 
+  /// No description provided for @verifyEditProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get verifyEditProfile;
+
   /// No description provided for @verifyCounselor.
   ///
   /// In en, this message translates to:

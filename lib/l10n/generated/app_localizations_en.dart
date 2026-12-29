@@ -1899,6 +1899,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get verifyYears => 'yrs';
 
   @override
+  String get verifyEditProfile => 'Edit profile';
+
+  @override
   String get verifyCounselor => 'Counselor';
 
   @override

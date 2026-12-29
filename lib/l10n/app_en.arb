@@ -865,6 +865,7 @@
   "verifyProblemHint": "What is wrong? e.g. amount is less, receipt is old, photo is not real",
   "verifyProblemTooShort": "Please write what is wrong (at least 5 letters).",
   "verifyYears": "yrs",
+  "verifyEditProfile": "Edit profile",
   "verifyCounselor": "Counselor",
   "verifyRef": "Ref",
   "verifyPaymentConfirmed": "Payment confirmed by admin",

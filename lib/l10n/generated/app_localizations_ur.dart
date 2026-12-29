@@ -1900,6 +1900,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get verifyYears => 'سال';
 
   @override
+  String get verifyEditProfile => 'پروفائل بدلیں';
+
+  @override
   String get verifyCounselor => 'کونسلر';
 
   @override

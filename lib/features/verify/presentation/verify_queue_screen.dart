@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/api/api_exception.dart';
 import '../../../core/storage/secure_store.dart';
@@ -284,6 +285,21 @@ class _QueueCardState extends ConsumerState<_QueueCard> {
                 ),
               ],
             ),
+            // Owner, 29 Dec 2026: a CR edits the client's profile like the admin.
+            if (p['lead_id'] != null) ...[
+              const SizedBox(height: 8),
+              FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: Colors.indigo.shade600, padding: const EdgeInsets.symmetric(vertical: 12)),
+                onPressed: _busy
+                    ? null
+                    : () async {
+                        await context.push('/clients/${p['lead_id']}/profile');
+                        ref.invalidate(verifyQueueProvider);
+                      },
+                icon: const Icon(Icons.edit_rounded),
+                label: Text(l10n.verifyEditProfile),
+              ),
+            ],
             if (_busy) const Padding(padding: EdgeInsets.only(top: 6), child: LinearProgressIndicator(color: MatchmakerTheme.plum)),
           ],
         ),
