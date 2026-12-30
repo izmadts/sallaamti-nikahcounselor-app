@@ -1439,10 +1439,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get feeMethodOther => 'دیگر';
 
   @override
-  String get feeReferenceLabel => 'ٹرانزیکشن آئی ڈی (TID)';
+  String get feeReferenceLabel => 'ٹرانزیکشن آئی ڈی (TID)، اختیاری';
 
   @override
-  String get feeReferenceHint => 'رسید سے بالکل ویسی ہی لکھیں';
+  String get feeReferenceHint =>
+      'رسید کی تصویر کافی ہے۔ TID لکھیں تو رسید سے بالکل ویسی ہی لکھیں۔';
 
   @override
   String get feeReferenceRequired => 'رسید سے ٹرانزیکشن آئی ڈی درج کریں۔';

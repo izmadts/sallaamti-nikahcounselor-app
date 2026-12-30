@@ -34,8 +34,6 @@ class _VerificationPaymentScreenState extends ConsumerState<VerificationPaymentS
   String? _error;
   bool _submitted = false;
 
-  bool get _needsReference => _method == 'jazzcash' || _method == 'bank_transfer';
-
   @override
   void dispose() {
     _referenceController.dispose();
@@ -54,10 +52,7 @@ class _VerificationPaymentScreenState extends ConsumerState<VerificationPaymentS
 
   Future<void> _submit() async {
     final l10n = AppLocalizations.of(context)!;
-    if (_needsReference && _referenceController.text.trim().isEmpty) {
-      setState(() => _error = l10n.feeReferenceRequired);
-      return;
-    }
+    // Owner, 30 Dec 2026: the receipt is enough, the TID is optional.
     if (_receipt == null) {
       setState(() => _error = l10n.feeReceiptRequired);
       return;
@@ -168,7 +163,7 @@ class _VerificationPaymentScreenState extends ConsumerState<VerificationPaymentS
             TextFormField(
               controller: _referenceController,
               decoration: InputDecoration(
-                labelText: _needsReference ? '${l10n.feeReferenceLabel} *' : l10n.feeReferenceLabel,
+                labelText: l10n.feeReferenceLabel,
                 helperText: l10n.feeReferenceHint,
               ),
             ),

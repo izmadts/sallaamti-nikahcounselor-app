@@ -2753,13 +2753,13 @@ abstract class AppLocalizations {
   /// No description provided for @feeReferenceLabel.
   ///
   /// In en, this message translates to:
-  /// **'Transaction ID (TID)'**
+  /// **'Transaction ID (TID), optional'**
   String get feeReferenceLabel;
 
   /// No description provided for @feeReferenceHint.
   ///
   /// In en, this message translates to:
-  /// **'Copy it exactly from the receipt'**
+  /// **'The receipt photo is enough. If you add the TID, copy it exactly.'**
   String get feeReferenceHint;
 
   /// No description provided for @feeReferenceRequired.

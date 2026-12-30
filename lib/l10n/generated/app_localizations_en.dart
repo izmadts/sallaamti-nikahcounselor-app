@@ -1437,10 +1437,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feeMethodOther => 'Other';
 
   @override
-  String get feeReferenceLabel => 'Transaction ID (TID)';
+  String get feeReferenceLabel => 'Transaction ID (TID), optional';
 
   @override
-  String get feeReferenceHint => 'Copy it exactly from the receipt';
+  String get feeReferenceHint =>
+      'The receipt photo is enough. If you add the TID, copy it exactly.';
 
   @override
   String get feeReferenceRequired =>

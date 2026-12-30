@@ -62,7 +62,7 @@ class StepHelpContent {
         'تصدیق ہو جائے تو کلائنٹ کو پیکج بتائیں اور "پیکج منتخب کریں" دبائیں۔',
       ],
       careful: [
-        'تصدیقی فیس آپ لے سکتے ہیں: "فیس کی رسید اپ لوڈ کریں" دبا کر TID اور صاف تصویر لگائیں۔ CR چیک کرتی ہے، ایڈمن تصدیق کرتا ہے۔',
+        'تصدیقی فیس آپ لے سکتے ہیں: "فیس کی رسید اپ لوڈ کریں" دبا کر رسید کی صاف تصویر لگائیں (TID اختیاری)۔ CR چیک کرتی ہے، ایڈمن تصدیق کرتا ہے۔',
         'لیڈ بند کرنی ہو تو وجہ لکھیں — ایڈمن کی منظوری تک لیڈ کھلی رہتی ہے۔',
         'کلائنٹ کا شناختی کارڈ یا تصویر خود نہ مانگیں۔',
       ],
@@ -204,7 +204,7 @@ class StepHelpContent {
         'Once verified, tell the client about the packages and press "Select package".',
       ],
       careful: [
-        'You may collect the verification fee: press "Upload fee receipt", add the TID and a clear photo. CR checks it, the admin verifies.',
+        'You may collect the verification fee: press "Upload fee receipt" and add a clear photo (the TID is optional). CR checks it, the admin verifies.',
         'To close a lead, write the reason. It stays open until the admin approves.',
         "Don't ask the client for their CNIC or photo yourself.",
       ],
