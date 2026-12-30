@@ -51,6 +51,9 @@ class ApiClient {
           options.headers['X-Locale'] = locale;
         }
         options.headers['X-App-Build'] = await _appBuild();
+        // 30 Dec 2026: our own name, not Dart's default "Dart/3.x (dart:io)",
+        // which the hosting firewall (Imunify360) can take for a bot.
+        options.headers['User-Agent'] = 'SallaamtiNikahCounselor/${options.headers['X-App-Build']} (Android)';
         handler.next(options);
       },
     ));
