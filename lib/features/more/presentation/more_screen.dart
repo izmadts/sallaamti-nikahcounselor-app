@@ -89,9 +89,11 @@ class MoreScreen extends ConsumerWidget {
             onTap: (user?.hasFeature('referral') ?? true) ? () => context.push('/referral') : () => _showLockedMessage(context, l10n),
           ),
           _MoreTile(icon: Icons.verified_outlined, label: l10n.applicationTitle, onTap: () => context.push('/application')),
-          // Always reachable, at every stage — "re-read the guide and see
-          // your score any time" (owner's explicit ask).
-          _MoreTile(icon: Icons.school_outlined, label: l10n.moreTrainingGuide, onTap: () => context.push('/training-guide')),
+          // Owner, 1 Jan 2027: the old training guide & quiz only while the
+          // counselor is still in Training; everyone else has the Nikah
+          // Counselor Guide above.
+          if (user?.ncStage == 'training')
+            _MoreTile(icon: Icons.school_outlined, label: l10n.moreTrainingGuide, onTap: () => context.push('/training-guide')),
           _MoreTile(icon: Icons.account_balance_outlined, label: l10n.paymentAccountsTitle, onTap: () => context.push('/payment-accounts')),
           const Divider(height: 32),
           _MoreTile(

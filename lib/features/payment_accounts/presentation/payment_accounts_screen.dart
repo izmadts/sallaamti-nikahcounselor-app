@@ -34,6 +34,23 @@ class PaymentAccountsScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(16),
             children: [
               Text(l10n.paymentAccountsSubtitle, style: TextStyle(color: Colors.grey.shade600, fontSize: 13)),
+              const SizedBox(height: 12),
+              // Owner, 1 Jan 2027: every account in one tap, ready to paste on WhatsApp.
+              FilledButton.icon(
+                style: FilledButton.styleFrom(
+                  backgroundColor: MatchmakerTheme.plum,
+                  padding: const EdgeInsets.symmetric(vertical: 14),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                ),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: _allDetails(accounts)));
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.paymentAccountsAllCopied)));
+                  }
+                },
+                icon: const Icon(Icons.copy_all_rounded),
+                label: Text(l10n.paymentAccountsCopyAll, style: const TextStyle(fontWeight: FontWeight.w800)),
+              ),
               const SizedBox(height: 16),
               if ((accounts.jazzcashNumber ?? '').isNotEmpty)
                 _AccountCard(
@@ -66,6 +83,31 @@ class PaymentAccountsScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// All accounts as one WhatsApp-ready text.
+String _allDetails(PaymentAccounts a) {
+  final lines = <String>['Sallaamti – Payment Details'];
+  bool has(String? v) => (v ?? '').isNotEmpty;
+  if (has(a.jazzcashNumber)) {
+    lines.add('');
+    lines.add('📱 JazzCash');
+    if (has(a.jazzcashAccountTitle)) lines.add('Account Title: ${a.jazzcashAccountTitle}');
+    lines.add('Number: ${a.jazzcashNumber}');
+  }
+  if (has(a.easypaisaNumber)) {
+    lines.add('');
+    lines.add('📱 EasyPaisa');
+    lines.add('Number: ${a.easypaisaNumber}');
+  }
+  if (has(a.bankAccountNumber) || has(a.bankAccountIban)) {
+    lines.add('');
+    lines.add('🏦 ${has(a.bankName) ? a.bankName : 'Bank Transfer'}');
+    if (has(a.bankAccountTitle)) lines.add('Account Title: ${a.bankAccountTitle}');
+    if (has(a.bankAccountNumber)) lines.add('Account No.: ${a.bankAccountNumber}');
+    if (has(a.bankAccountIban)) lines.add('IBAN: ${a.bankAccountIban}');
+  }
+  return lines.join('\n');
 }
 
 class _AccountCard extends StatelessWidget {

@@ -654,5 +654,7 @@
   "factsCompleteProfile": "پروفائل مکمل کریں",
   "newNikahProfile": "نیا نکاح پروفائل",
   "newNikahProfileSteps": "پہلا قدم: کلائنٹ کون ہے۔ دوسرا قدم: پروفائل وزرڈ کھلے گا، یہ تفصیل پہلے سے بھری ہوگی، اور پروفائل اسی کلائنٹ سے جڑ جائے گی۔",
-  "newNikahProfileNext": "آگے: پروفائل وزرڈ ←"
+  "newNikahProfileNext": "آگے: پروفائل وزرڈ ←",
+  "paymentAccountsCopyAll": "تمام اکاؤنٹ تفصیلات کاپی کریں",
+  "paymentAccountsAllCopied": "تمام اکاؤنٹ تفصیلات کاپی ہو گئیں۔ واٹس ایپ پر پیسٹ کریں۔"
 }
