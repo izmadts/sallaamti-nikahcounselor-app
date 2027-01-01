@@ -3715,6 +3715,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next: profile wizard →'**
   String get newNikahProfileNext;
+
+  /// No description provided for @paymentAccountsCopyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy all account details'**
+  String get paymentAccountsCopyAll;
+
+  /// No description provided for @paymentAccountsAllCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'All account details copied. Paste them on WhatsApp.'**
+  String get paymentAccountsAllCopied;
 }
 
 class _AppLocalizationsDelegate

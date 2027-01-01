@@ -1989,4 +1989,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get newNikahProfileNext => 'آگے: پروفائل وزرڈ ←';
+
+  @override
+  String get paymentAccountsCopyAll => 'تمام اکاؤنٹ تفصیلات کاپی کریں';
+
+  @override
+  String get paymentAccountsAllCopied =>
+      'تمام اکاؤنٹ تفصیلات کاپی ہو گئیں۔ واٹس ایپ پر پیسٹ کریں۔';
 }

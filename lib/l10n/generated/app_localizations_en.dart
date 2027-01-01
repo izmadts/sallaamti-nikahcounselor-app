@@ -1988,4 +1988,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newNikahProfileNext => 'Next: profile wizard →';
+
+  @override
+  String get paymentAccountsCopyAll => 'Copy all account details';
+
+  @override
+  String get paymentAccountsAllCopied =>
+      'All account details copied. Paste them on WhatsApp.';
 }
