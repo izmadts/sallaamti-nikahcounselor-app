@@ -8,6 +8,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../clients/data/client_repository.dart';
 import '../../clients/presentation/client_list_screen.dart';
 import '../state/attendance_providers.dart';
+import 'daily_report_sheet.dart';
 
 // Owner, 28 Dec 2026 (NC attendance, Hissa 1): Online / Break / Offline at
 // the top of "Today", like a rider app, and today's own figures under it.
@@ -58,6 +59,19 @@ class _PresenceCardState extends ConsumerState<PresenceCard> {
       }
       lat = pos.latitude;
       lng = pos.longitude;
+    }
+
+    // Owner, 1 Jan 2027: today's report goes before Offline.
+    if (state == 'offline') {
+      try {
+        if (!await ensureDailyReport(context, ref)) return;
+      } on ApiException catch (e) {
+        setState(() => _error = e.displayMessage);
+        return;
+      } catch (_) {
+        setState(() => _error = l10n.errorGeneric);
+        return;
+      }
     }
 
     final tracker = ref.read(activityTrackerProvider);

@@ -25,6 +25,9 @@ class AppUser {
   // Customer service (CR, 29 Dec 2026): checks receipts in the Verify
   // queue; the admin gives the final verify.
   final bool isCsr;
+  // Signed up with a password (not Google / phone-OTP only): Delete
+  // account asks for it; without one they type DELETE.
+  final bool hasRealPassword;
 
   AppUser({
     required this.id,
@@ -39,6 +42,7 @@ class AppUser {
     this.ncLeadCap,
     this.canCollectVerificationFee = false,
     this.isCsr = false,
+    this.hasRealPassword = true,
   });
 
   // 'matchmaker' meant "fully certified" before this addendum and still
@@ -63,6 +67,7 @@ class AppUser {
         ncLeadCap: json['nc_lead_cap'] as int?,
         canCollectVerificationFee: json['can_collect_verification_fee'] == true,
         isCsr: json['is_csr'] == true,
+        hasRealPassword: json['has_real_password'] != false,
       );
 
   // Round-trips through SecureStore so a restored session has something to
@@ -82,5 +87,6 @@ class AppUser {
         'nc_lead_cap': ncLeadCap,
         'can_collect_verification_fee': canCollectVerificationFee,
         'is_csr': isCsr,
+        'has_real_password': hasRealPassword,
       };
 }

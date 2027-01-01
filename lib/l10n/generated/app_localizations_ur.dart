@@ -1996,4 +1996,131 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get paymentAccountsAllCopied =>
       'تمام اکاؤنٹ تفصیلات کاپی ہو گئیں۔ واٹس ایپ پر پیسٹ کریں۔';
+
+  @override
+  String get okLabel => 'ٹھیک ہے';
+
+  @override
+  String get deleteAccountTitle => 'اکاؤنٹ ڈیلیٹ کریں';
+
+  @override
+  String get deleteAccountWarningTitle => 'آپ کا اکاؤنٹ ڈیلیٹ ہو جائے گا';
+
+  @override
+  String get deleteAccountWarningBody =>
+      'آپ ہر ڈیوائس سے لاگ آؤٹ ہو جائیں گے اور اس اکاؤنٹ سے نکاح کاؤنسلر کا کام نہیں کر سکیں گے۔ آپ کا ڈیٹا 30 دن محفوظ رہے گا: اس دوران دوبارہ لاگ اِن کریں تو اکاؤنٹ واپس آ جائے گا۔ 30 دن بعد یہ ہمیشہ کے لیے ڈیلیٹ ہو جائے گا۔ ڈیلیٹ کرنے سے پہلے اپنا منظور شدہ کمیشن نکلوا لیں۔';
+
+  @override
+  String get deleteAccountPasswordLabel => 'آپ کا پاس ورڈ';
+
+  @override
+  String get deleteAccountTypeDeleteLabel => 'تصدیق کے لیے DELETE لکھیں';
+
+  @override
+  String get deleteAccountPasswordNeeded => 'تصدیق کے لیے اپنا پاس ورڈ لکھیں۔';
+
+  @override
+  String get deleteAccountTypeDelete => 'تصدیق کے لیے DELETE لکھیں۔';
+
+  @override
+  String get deleteAccountConfirmTitle => 'اپنا اکاؤنٹ ڈیلیٹ کریں؟';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      '30 دن کے اندر لاگ اِن کر کے آپ اسے واپس لا سکتے ہیں۔';
+
+  @override
+  String get deleteAccountButton => 'میرا اکاؤنٹ ڈیلیٹ کریں';
+
+  @override
+  String get deleteAccountDoneTitle => 'اکاؤنٹ ڈیلیٹ ہو گیا';
+
+  @override
+  String get dailyReportTitle => 'آج کی رپورٹ';
+
+  @override
+  String get dailyReportSub =>
+      'آج کا کام خود بخود بھر گیا ہے۔ اپنے دن کے بارے میں ایک لائن لکھیں، پھر آپ آف لائن ہو جائیں گے۔';
+
+  @override
+  String get dailyReportNoteLabel => 'اپنے دن کے بارے میں ایک لائن';
+
+  @override
+  String get dailyReportNoteHint =>
+      'مثلاً 12 کلائنٹس کو کال کی، 2 کل فیس بھیجیں گے';
+
+  @override
+  String get dailyReportNoteNeeded => 'اپنے دن کے بارے میں ایک لائن لکھیں۔';
+
+  @override
+  String get dailyReportSendAndGoOffline => 'رپورٹ بھیجیں اور آف لائن ہوں';
+
+  @override
+  String get withdrawTitle => 'کمیشن نکلوائیں';
+
+  @override
+  String withdrawAvailable(String amount) {
+    return 'نکلوانے کے لیے تیار: $amount';
+  }
+
+  @override
+  String withdrawMinimum(String amount) {
+    return '$amount ہونے پر آپ رقم نکلوا سکتے ہیں۔';
+  }
+
+  @override
+  String withdrawRemaining(String amount) {
+    return 'کم از کم رقم تک پہنچنے میں $amount باقی ہیں۔';
+  }
+
+  @override
+  String withdrawButton(String amount) {
+    return '$amount نکلوائیں';
+  }
+
+  @override
+  String withdrawWaiting(String amount) {
+    return 'آپ کی $amount کی درخواست دفتر کے پاس ہے۔ رقم جلد بھیج دی جائے گی۔';
+  }
+
+  @override
+  String get withdrawHistory => 'پچھلی ادائیگیاں';
+
+  @override
+  String withdrawPaidRef(String ref) {
+    return 'ادا ہو گئی · حوالہ: $ref';
+  }
+
+  @override
+  String withdrawRejected(String reason) {
+    return 'منظور نہیں ہوئی: $reason';
+  }
+
+  @override
+  String get withdrawWhereToSend => 'رقم کہاں بھیجیں؟';
+
+  @override
+  String get withdrawMethod => 'طریقہ';
+
+  @override
+  String get withdrawBank => 'بینک ٹرانسفر';
+
+  @override
+  String get withdrawAccountTitle => 'اکاؤنٹ ٹائٹل (نام)';
+
+  @override
+  String get withdrawAccountNumber => 'اکاؤنٹ / موبائل نمبر';
+
+  @override
+  String get withdrawBankName => 'بینک کا نام';
+
+  @override
+  String get withdrawDetailsNeeded =>
+      'براہ کرم طریقہ، نام اور اکاؤنٹ نمبر بھریں۔';
+
+  @override
+  String get withdrawSend => 'درخواست بھیجیں';
+
+  @override
+  String get withdrawSent => 'درخواست بھیج دی گئی۔';
 }

@@ -3727,6 +3727,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All account details copied. Paste them on WhatsApp.'**
   String get paymentAccountsAllCopied;
+
+  /// No description provided for @okLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okLabel;
+
+  /// No description provided for @deleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccountTitle;
+
+  /// No description provided for @deleteAccountWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted'**
+  String get deleteAccountWarningTitle;
+
+  /// No description provided for @deleteAccountWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You are logged out on every device and can no longer work as a Nikah Counselor with this account. Your data is kept safe for 30 days: log in again in that time to bring your account back. After 30 days it is deleted for good. Ask for any approved commission before you delete.'**
+  String get deleteAccountWarningBody;
+
+  /// No description provided for @deleteAccountPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get deleteAccountPasswordLabel;
+
+  /// No description provided for @deleteAccountTypeDeleteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm'**
+  String get deleteAccountTypeDeleteLabel;
+
+  /// No description provided for @deleteAccountPasswordNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to confirm.'**
+  String get deleteAccountPasswordNeeded;
+
+  /// No description provided for @deleteAccountTypeDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Type DELETE to confirm.'**
+  String get deleteAccountTypeDelete;
+
+  /// No description provided for @deleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteAccountConfirmTitle;
+
+  /// No description provided for @deleteAccountConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You can still bring it back by logging in within 30 days.'**
+  String get deleteAccountConfirmMessage;
+
+  /// No description provided for @deleteAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccountButton;
+
+  /// No description provided for @deleteAccountDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted'**
+  String get deleteAccountDoneTitle;
+
+  /// No description provided for @dailyReportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s report'**
+  String get dailyReportTitle;
+
+  /// No description provided for @dailyReportSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s work is filled in by itself. Write one line about your day, then you go Offline.'**
+  String get dailyReportSub;
+
+  /// No description provided for @dailyReportNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'One line about your day'**
+  String get dailyReportNoteLabel;
+
+  /// No description provided for @dailyReportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Called 12 clients, 2 will send the fee tomorrow'**
+  String get dailyReportNoteHint;
+
+  /// No description provided for @dailyReportNoteNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Write one line about your day.'**
+  String get dailyReportNoteNeeded;
+
+  /// No description provided for @dailyReportSendAndGoOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report & go Offline'**
+  String get dailyReportSendAndGoOffline;
+
+  /// No description provided for @withdrawTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw commission'**
+  String get withdrawTitle;
+
+  /// No description provided for @withdrawAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to withdraw: {amount}'**
+  String withdrawAvailable(String amount);
+
+  /// No description provided for @withdrawMinimum.
+  ///
+  /// In en, this message translates to:
+  /// **'You can withdraw once it reaches {amount}.'**
+  String withdrawMinimum(String amount);
+
+  /// No description provided for @withdrawRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more to reach the minimum.'**
+  String withdrawRemaining(String amount);
+
+  /// No description provided for @withdrawButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw {amount}'**
+  String withdrawButton(String amount);
+
+  /// No description provided for @withdrawWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request for {amount} is with the office. The money will be sent soon.'**
+  String withdrawWaiting(String amount);
+
+  /// No description provided for @withdrawHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Past withdrawals'**
+  String get withdrawHistory;
+
+  /// No description provided for @withdrawPaidRef.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid · Ref: {ref}'**
+  String withdrawPaidRef(String ref);
+
+  /// No description provided for @withdrawRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved: {reason}'**
+  String withdrawRejected(String reason);
+
+  /// No description provided for @withdrawWhereToSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Where should we send the money?'**
+  String get withdrawWhereToSend;
+
+  /// No description provided for @withdrawMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Method'**
+  String get withdrawMethod;
+
+  /// No description provided for @withdrawBank.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank transfer'**
+  String get withdrawBank;
+
+  /// No description provided for @withdrawAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account title (name)'**
+  String get withdrawAccountTitle;
+
+  /// No description provided for @withdrawAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account / mobile number'**
+  String get withdrawAccountNumber;
+
+  /// No description provided for @withdrawBankName.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank name'**
+  String get withdrawBankName;
+
+  /// No description provided for @withdrawDetailsNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in the method, name and account number.'**
+  String get withdrawDetailsNeeded;
+
+  /// No description provided for @withdrawSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get withdrawSend;
+
+  /// No description provided for @withdrawSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent.'**
+  String get withdrawSent;
 }
 
 class _AppLocalizationsDelegate

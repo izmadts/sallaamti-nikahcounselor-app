@@ -6,6 +6,7 @@ import '../../../shared/widgets/async_value_view.dart';
 import '../../../shared/widgets/status_chip.dart';
 import '../../auth/state/auth_controller.dart';
 import '../data/commission_repository.dart';
+import 'withdraw_card.dart';
 
 final commissionRepositoryProvider = Provider((ref) => CommissionRepository(ref.watch(apiClientProvider)));
 
@@ -31,7 +32,10 @@ class CommissionScreen extends ConsumerWidget {
           final totals = Map<String, dynamic>.from(data['totals'] as Map);
 
           return RefreshIndicator(
-            onRefresh: () => ref.refresh(commissionProvider.future),
+            onRefresh: () {
+              ref.invalidate(withdrawalsProvider);
+              return ref.refresh(commissionProvider.future);
+            },
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
@@ -44,6 +48,7 @@ class CommissionScreen extends ConsumerWidget {
                     Expanded(child: _TotalTile(label: l10n.commissionPaid, value: totals['paid'], color: Colors.green)),
                   ],
                 ),
+                const WithdrawCard(),
                 const SizedBox(height: 20),
                 if (entries.isEmpty)
                   Padding(

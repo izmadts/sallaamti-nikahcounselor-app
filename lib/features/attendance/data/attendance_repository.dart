@@ -18,6 +18,12 @@ class AttendanceRepository {
         if (lng != null) 'lng': lng,
       });
 
+  /// Today's report (owner, 1 Jan 2027): figures fill in by themselves, the
+  /// counselor adds one line. 404 on an older backend.
+  Future<Map<String, dynamic>> dailyReport() => _client.get('/matchmaker/daily-report');
+
+  Future<Map<String, dynamic>> submitDailyReport(String note) => _client.post('/matchmaker/daily-report', data: {'note': note});
+
   Future<Map<String, dynamic>> uploadActivity(List<Map<String, dynamic>> events) =>
       _client.post('/matchmaker/activity/batch', data: {'events': events});
 }

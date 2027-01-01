@@ -1995,4 +1995,131 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get paymentAccountsAllCopied =>
       'All account details copied. Paste them on WhatsApp.';
+
+  @override
+  String get okLabel => 'OK';
+
+  @override
+  String get deleteAccountTitle => 'Delete account';
+
+  @override
+  String get deleteAccountWarningTitle => 'Your account will be deleted';
+
+  @override
+  String get deleteAccountWarningBody =>
+      'You are logged out on every device and can no longer work as a Nikah Counselor with this account. Your data is kept safe for 30 days: log in again in that time to bring your account back. After 30 days it is deleted for good. Ask for any approved commission before you delete.';
+
+  @override
+  String get deleteAccountPasswordLabel => 'Your password';
+
+  @override
+  String get deleteAccountTypeDeleteLabel => 'Type DELETE to confirm';
+
+  @override
+  String get deleteAccountPasswordNeeded => 'Enter your password to confirm.';
+
+  @override
+  String get deleteAccountTypeDelete => 'Type DELETE to confirm.';
+
+  @override
+  String get deleteAccountConfirmTitle => 'Delete your account?';
+
+  @override
+  String get deleteAccountConfirmMessage =>
+      'You can still bring it back by logging in within 30 days.';
+
+  @override
+  String get deleteAccountButton => 'Delete my account';
+
+  @override
+  String get deleteAccountDoneTitle => 'Account deleted';
+
+  @override
+  String get dailyReportTitle => 'Today\'s report';
+
+  @override
+  String get dailyReportSub =>
+      'Today\'s work is filled in by itself. Write one line about your day, then you go Offline.';
+
+  @override
+  String get dailyReportNoteLabel => 'One line about your day';
+
+  @override
+  String get dailyReportNoteHint =>
+      'e.g. Called 12 clients, 2 will send the fee tomorrow';
+
+  @override
+  String get dailyReportNoteNeeded => 'Write one line about your day.';
+
+  @override
+  String get dailyReportSendAndGoOffline => 'Send report & go Offline';
+
+  @override
+  String get withdrawTitle => 'Withdraw commission';
+
+  @override
+  String withdrawAvailable(String amount) {
+    return 'Ready to withdraw: $amount';
+  }
+
+  @override
+  String withdrawMinimum(String amount) {
+    return 'You can withdraw once it reaches $amount.';
+  }
+
+  @override
+  String withdrawRemaining(String amount) {
+    return '$amount more to reach the minimum.';
+  }
+
+  @override
+  String withdrawButton(String amount) {
+    return 'Withdraw $amount';
+  }
+
+  @override
+  String withdrawWaiting(String amount) {
+    return 'Your request for $amount is with the office. The money will be sent soon.';
+  }
+
+  @override
+  String get withdrawHistory => 'Past withdrawals';
+
+  @override
+  String withdrawPaidRef(String ref) {
+    return 'Paid · Ref: $ref';
+  }
+
+  @override
+  String withdrawRejected(String reason) {
+    return 'Not approved: $reason';
+  }
+
+  @override
+  String get withdrawWhereToSend => 'Where should we send the money?';
+
+  @override
+  String get withdrawMethod => 'Method';
+
+  @override
+  String get withdrawBank => 'Bank transfer';
+
+  @override
+  String get withdrawAccountTitle => 'Account title (name)';
+
+  @override
+  String get withdrawAccountNumber => 'Account / mobile number';
+
+  @override
+  String get withdrawBankName => 'Bank name';
+
+  @override
+  String get withdrawDetailsNeeded =>
+      'Please fill in the method, name and account number.';
+
+  @override
+  String get withdrawSend => 'Send request';
+
+  @override
+  String get withdrawSent => 'Request sent.';
 }

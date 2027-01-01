@@ -13,6 +13,7 @@ import '../../../core/theme/matchmaker_theme.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../shared/widgets/brand_top_bar.dart';
 import '../../auth/state/auth_controller.dart';
+import 'delete_account_screen.dart';
 
 void _showLockedMessage(BuildContext context, AppLocalizations l10n) {
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.featureLockedMessage)));
@@ -58,7 +59,6 @@ class MoreScreen extends ConsumerWidget {
                 onTap: () => context.push('/verify-queue'),
               ),
             ),
-          _MoreTile(icon: Icons.person_add_alt_1_rounded, label: '💍 ${l10n.newNikahProfile}', color: const Color(0xFFBE185D), onTap: () => context.push('/clients/new?profile=1')),
           _MoreTile(icon: Icons.menu_book_outlined, label: l10n.guideTitle, onTap: () => context.push('/guide')),
           _MoreTile(
             icon: Icons.touch_app_rounded,
@@ -96,6 +96,13 @@ class MoreScreen extends ConsumerWidget {
             _MoreTile(icon: Icons.school_outlined, label: l10n.moreTrainingGuide, onTap: () => context.push('/training-guide')),
           _MoreTile(icon: Icons.account_balance_outlined, label: l10n.paymentAccountsTitle, onTap: () => context.push('/payment-accounts')),
           const Divider(height: 32),
+          // Google Play account-deletion policy (1 Jan 2027).
+          _MoreTile(
+            icon: Icons.delete_forever_outlined,
+            label: l10n.deleteAccountTitle,
+            color: Colors.red.shade700,
+            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const DeleteAccountScreen())),
+          ),
           _MoreTile(
             icon: Icons.logout,
             label: l10n.logout,

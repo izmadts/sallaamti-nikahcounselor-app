@@ -85,7 +85,6 @@ class MyWorkCard extends ConsumerWidget {
         ];
     final r = data?['range'] is Map ? Map<String, dynamic>.from(data!['range'] as Map) : const <String, dynamic>{};
     final period = (data?['period'] as List?)?.map((e) => Map<String, dynamic>.from(e as Map)).toList() ?? const [];
-    final now = data?['now'] is Map ? Map<String, dynamic>.from(data!['now'] as Map) : const <String, dynamic>{};
     final target = data?['target'] is Map ? Map<String, dynamic>.from(data!['target'] as Map) : const <String, dynamic>{};
     final verified = period.firstWhere((p) => p['key'] == 'verified', orElse: () => const {'count': 0});
     final goal = ((target['daily'] as num?) ?? 0).toInt() * ((target['days'] as num?) ?? 1).toInt();
@@ -187,34 +186,69 @@ class MyWorkCard extends ConsumerWidget {
                 ],
               ),
             ],
-            if (now.isNotEmpty) ...[
-              const SizedBox(height: 14),
-              Text(l10n.myWorkRightNow, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 6,
-                runSpacing: 6,
-                children: [
-                  _NowChip(label: l10n.clientsAll, count: now['total'], bg: MatchmakerTheme.plum, fg: Colors.white, onTap: () => _openClients(context, ref, '')),
-                  _NowChip(label: '⏰ ${l10n.clientsCallsDue}', count: now['calls_due_today'], bg: Colors.red.shade600, fg: Colors.white,
-                      onTap: () => _openClients(context, ref, ClientRepository.dueFilter)),
-                  for (final s in (now['statuses'] as List? ?? const []).map((e) => Map<String, dynamic>.from(e as Map)))
-                    _NowChip(
-                      label: s['label'] as String? ?? '',
-                      count: s['count'],
-                      bg: hexColor(s['bg'] as String?, Colors.grey.shade200),
-                      fg: hexColor(s['fg'] as String?, Colors.black87),
-                      onTap: () => _openClients(context, ref, s['key'] as String),
-                    ),
-                ],
+            // Owner, 1 Jan 2027: "right now" moved up into "My leads"
+            // (MyLeadsNowCard); this card shows the period's work only.
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Owner, 1 Jan 2027 ("aik hi section"): the old four lead boxes and the
+/// "right now" chips were the same numbers twice. One "My leads" card now:
+/// every status with its count (Active batches too); a tap opens the list.
+class MyLeadsNowCard extends ConsumerWidget {
+  const MyLeadsNowCard({super.key});
+
+  void _open(BuildContext context, WidgetRef ref, String status) {
+    ref.read(clientListFilterProvider.notifier).state = (status: status, search: '');
+    context.go('/clients');
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context)!;
+    final data = ref.watch(myWorkProvider).valueOrNull;
+    final now = data?['now'] is Map ? Map<String, dynamic>.from(data!['now'] as Map) : const <String, dynamic>{};
+    if (now.isEmpty) return const SizedBox.shrink();
+
+    return Card(
+      margin: const EdgeInsets.fromLTRB(16, 10, 16, 4),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('👥 ${l10n.dashMyLeads}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+            Text(l10n.dashTapToSee, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                _NowChip(label: l10n.clientsAll, count: now['total'], bg: MatchmakerTheme.plum, fg: Colors.white, onTap: () => _open(context, ref, '')),
+                _NowChip(label: '⏰ ${l10n.clientsCallsDue}', count: now['calls_due_today'], bg: Colors.red.shade600, fg: Colors.white,
+                    onTap: () => _open(context, ref, ClientRepository.dueFilter)),
+                for (final s in (now['statuses'] as List? ?? const []).map((e) => Map<String, dynamic>.from(e as Map)))
+                  _NowChip(
+                    label: s['label'] as String? ?? '',
+                    count: s['count'],
+                    bg: hexColor(s['bg'] as String?, Colors.grey.shade200),
+                    fg: hexColor(s['fg'] as String?, Colors.black87),
+                    onTap: () => _open(context, ref, s['key'] as String),
+                  ),
+                if (now['active_batches'] != null)
+                  _NowChip(label: '📦 ${l10n.statActiveBatches}', count: now['active_batches'], bg: MatchmakerTheme.gold, fg: Colors.white,
+                      onTap: () => _open(context, ref, ClientRepository.activeBatchesFilter)),
+              ],
+            ),
+            if (((now['overdue'] as num?) ?? 0) > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(l10n.myWorkOverdue((now['overdue'] as num).toInt()),
+                    style: TextStyle(color: Colors.red.shade700, fontWeight: FontWeight.w700)),
               ),
-              if (((now['overdue'] as num?) ?? 0) > 0)
-                Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text(l10n.myWorkOverdue((now['overdue'] as num).toInt()),
-                      style: TextStyle(color: Colors.red.shade700, fontWeight: FontWeight.w700)),
-                ),
-            ],
           ],
         ),
       ),

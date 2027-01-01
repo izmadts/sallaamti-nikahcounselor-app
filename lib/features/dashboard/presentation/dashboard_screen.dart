@@ -15,10 +15,6 @@ import '../../attendance/presentation/presence_card.dart';
 import '../../attendance/state/attendance_providers.dart';
 import '../../auth/state/auth_controller.dart';
 import '../../guide/domain/step_help_content.dart';
-import '../../../core/api/api_exception.dart';
-import '../../clients/data/client_repository.dart';
-import '../../clients/presentation/client_list_screen.dart';
-import '../../clients/presentation/lead_follow_up.dart';
 import '../data/dashboard_repository.dart';
 import 'my_work_card.dart';
 
@@ -55,10 +51,19 @@ class DashboardScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             children: [
               KeyedSubtree(key: keys[0], child: const StepHelpStrip(step: HelpStep.today)),
+              // Owner, 1 Jan 2027 ("aik hi section"): greeting on top, then
+              // Online / Offline, My leads (right now), today's tasks, and
+              // "My work" (the period's performance) below them.
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+                child: Text(
+                  user != null ? l10n.todayGreeting(user.name) : l10n.navToday,
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+                ),
+              ),
               // Online / Break / Offline and today's figures (28 Dec 2026).
               const PresenceCard(),
-              // "My work" with periods, like the website (29 Dec 2026).
-              const MyWorkCard(),
+              const MyLeadsNowCard(),
               // Owner, 29 Dec 2026: a new client and their profile in one go.
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 10, 16, 0),
@@ -83,13 +88,6 @@ class DashboardScreen extends ConsumerWidget {
                   ),
                 ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                child: Text(
-                  user != null ? l10n.todayGreeting(user.name) : l10n.navToday,
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-                ),
-              ),
-              Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                 child: Text(
                   data.tasks.isEmpty ? l10n.todayNoTasks : l10n.todayTaskCount(data.tasks.length),
@@ -109,9 +107,6 @@ class DashboardScreen extends ConsumerWidget {
                     onTap: () => context.push('/training-guide'),
                   ),
                 ),
-              // Owner, 24 Dec 2026: the lead cards sit on top; tapping one
-              // lists its clients right below (calls due first by default).
-              _LeadPanels(stats: data.stats),
               if (data.tasks.isEmpty) const _AllDoneCard(),
               for (final (i, task) in data.tasks.indexed) _TaskCard(task: task, buttonKey: i == 0 ? keys[1] : null),
               // Older backend (no tasks yet): keep the follow-ups list.
@@ -130,6 +125,8 @@ class DashboardScreen extends ConsumerWidget {
                     ),
                   ),
               ],
+              // "My work" with periods, like the website (29 Dec 2026).
+              const MyWorkCard(),
               const SizedBox(height: 8),
               _ReportSection(data: data),
               const SizedBox(height: 24),
@@ -347,25 +344,14 @@ class _StatTile extends StatelessWidget {
   final String label;
   final int value;
   final Color color;
-  final bool selected;
-  final VoidCallback? onTap;
 
-  const _StatTile({required this.label, required this.value, required this.color, this.selected = false, this.onTap});
+  const _StatTile({required this.label, required this.value, required this.color});
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
+    return Container(
       padding: const EdgeInsets.all(12),
-      transform: selected ? Matrix4.translationValues(0, -3, 0) : Matrix4.identity(),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(14),
-        border: selected ? Border.all(color: Colors.black87, width: 2.5) : null,
-        boxShadow: selected ? [BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 10, offset: const Offset(0, 4))] : null,
-      ),
+      decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(14)),
       // Two-line labels could overflow this fixed-aspect-ratio tile on
       // narrower devices or larger font scales — scale down rather than clip.
       child: FittedBox(
@@ -382,104 +368,6 @@ class _StatTile extends StatelessWidget {
           ],
         ),
       ),
-      ),
-    );
-  }
-}
-
-final _dashPanelSelectedProvider = StateProvider<DashPanel?>((ref) => DashPanel.due);
-
-class _LeadPanels extends ConsumerWidget {
-  final Map<String, int> stats;
-  const _LeadPanels({required this.stats});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final selected = ref.watch(_dashPanelSelectedProvider);
-
-    void toggle(DashPanel p) => ref.read(_dashPanelSelectedProvider.notifier).state = selected == p ? null : p;
-
-    final tiles = [
-      (DashPanel.due, l10n.statFollowUpsDue, stats['follow_ups_due'] ?? 0, Colors.red.shade600),
-      (DashPanel.fresh, l10n.statNewLeads, stats['new_leads'] ?? 0, Colors.blue.shade600),
-      (DashPanel.registered, l10n.statRegistered, stats['registered_leads'] ?? 0, Colors.green.shade600),
-      (DashPanel.batches, l10n.statActiveBatches, stats['active_batches'] ?? 0, MatchmakerTheme.gold),
-    ];
-
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(l10n.dashMyLeads, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-          Text(l10n.dashTapToSee, style: TextStyle(color: Colors.grey.shade600, fontSize: 12)),
-          const SizedBox(height: 8),
-          GridView.count(
-            crossAxisCount: 2,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            mainAxisSpacing: 10,
-            crossAxisSpacing: 10,
-            childAspectRatio: 2.1,
-            children: [
-              for (final (panel, label, value, color) in tiles)
-                _StatTile(label: label, value: value, color: color, selected: selected == panel, onTap: () => toggle(panel)),
-            ],
-          ),
-          if (selected != null) ...[
-            const SizedBox(height: 12),
-            _PanelList(panel: selected),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _PanelList extends ConsumerWidget {
-  final DashPanel panel;
-  const _PanelList({required this.panel});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context)!;
-    final async = ref.watch(dashboardPanelProvider(panel));
-
-    return async.when(
-      loading: () => const Padding(
-        padding: EdgeInsets.all(16),
-        child: Center(child: CircularProgressIndicator(strokeWidth: 2, color: MatchmakerTheme.plum)),
-      ),
-      error: (e, _) => InlineErrorBanner(message: e is ApiException ? e.displayMessage : l10n.errorGeneric),
-      data: (clients) {
-        if (clients.isEmpty) {
-          return Padding(
-            padding: const EdgeInsets.all(12),
-            child: Text(l10n.dashPanelEmpty, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey.shade600)),
-          );
-        }
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            for (final c in clients) LeadCard(client: c, margin: const EdgeInsets.only(bottom: 8)),
-            TextButton.icon(
-              icon: const Icon(Icons.list_alt_rounded),
-              label: Text(l10n.dashSeeAll, style: const TextStyle(fontWeight: FontWeight.w700)),
-              onPressed: () {
-                final filter = switch (panel) {
-                  DashPanel.due => ClientRepository.dueFilter,
-                  DashPanel.fresh => 'new',
-                  DashPanel.registered => ClientRepository.registeredFilter,
-                  DashPanel.batches => ClientRepository.activeBatchesFilter,
-                };
-                ref.read(clientListFilterProvider.notifier).state = (status: filter, search: '');
-                context.go('/clients');
-              },
-            ),
-          ],
-        );
-      },
     );
   }
 }
