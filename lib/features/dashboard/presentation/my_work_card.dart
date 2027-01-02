@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,6 +23,18 @@ final myWorkRangeProvider = StateProvider<MyWorkRange>((ref) => (key: 'today', f
 /// null when the backend is older than /matchmaker/overview.
 final myWorkProvider = FutureProvider.autoDispose<Map<String, dynamic>?>((ref) async {
   final range = ref.watch(myWorkRangeProvider);
+  // Owner, 2 Jan 2027 ("instant today Verified show hona chahy"): fetch again
+  // when the app comes back to the screen, and every 2 minutes while it is
+  // on screen, so a client verified by the office shows without pulling down.
+  final listener = AppLifecycleListener(onResume: ref.invalidateSelf);
+  final timer = Timer(const Duration(minutes: 2), () {
+    final state = WidgetsBinding.instance.lifecycleState;
+    if (state == null || state == AppLifecycleState.resumed) ref.invalidateSelf();
+  });
+  ref.onDispose(() {
+    timer.cancel();
+    listener.dispose();
+  });
   try {
     return await ref.watch(clientRepositoryProvider).overview(range: range.key, from: range.from, to: range.to);
   } on ApiException catch (e) {
